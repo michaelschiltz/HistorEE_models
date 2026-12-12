@@ -2,7 +2,11 @@
 
 Versions follow semantic versioning: a change of minor version may move reference results, and the release notes say which; a patch release never does.
 
+Each release has a DOI of its own, given under its heading. The concept DOI [10.5281/zenodo.25125926](https://doi.org/10.5281/zenodo.25125926) resolves to the latest release.
+
 ## 0.2.0 — 2026-12-13
+
+Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).
 
 Adds total-loss jumps to the core, the calibration sources for loss at sea, a second pre-registered analysis, and nine doctrine rows read on the page. No reference result of 0.1.0 moves: with `jump_rate = 0` every 0.1.0 reference file reproduces byte for byte. One reference file is new (`reference/calibrated_regions.csv`). The JavaScript port must add the jump to reproduce it.
 
@@ -40,6 +44,8 @@ Adds total-loss jumps to the core, the calibration sources for loss at sea, a se
 - The new script adds about six minutes to CI.
 
 ## 0.1.0 — 2026-12-12
+
+Zenodo: [10.5281/zenodo.25125927](https://doi.org/10.5281/zenodo.25125927).
 
 First release. The core is frozen at this version for the JavaScript port of the public widgets, which must reproduce `reference/` within simulation error.
 
