@@ -4,6 +4,7 @@
 # wealths agree to rounding (1e-9 on the scale of starting wealth), and every
 # survival outcome must agree exactly.
 include(joinpath(@__DIR__, "..", "scripts", "sharing_rules.jl"))
+include(joinpath(@__DIR__, "..", "scripts", "communities.jl"))
 using Test
 
 const P0 = Params(0.05, 0.3, 1.0, 100.0, 0.1)
@@ -59,4 +60,26 @@ end
     @test all(minimum(settle(c, 1.0, 1.0, rng, p)) ≥ 0 for _ in 1:10_000)
     @test_throws ArgumentError Contract(loss_rule = :whatever)
     @test_throws ArgumentError history(Contract(term = 3), rng, p; replaceA = false, replaceB = false)
+end
+
+@testset "labour: skill premium and outside wage" begin
+    p0 = Params(0.05, 0.3, 1.0, 100.0, 0.1)
+    pδ = Params(0.05, 0.3, 1.0, 100.0, 0.1; δ = 0.02)
+    # the premium multiplies every B-managed venture by exp(δΔt) on the same draws
+    for rule in (Pool(), ProfitShare(0.75), Contract(gain_rule = :fixed, φB = 0.25))
+        a0, b0 = settle(rule, 1.0, 1.0, Xoshiro(3), p0)
+        aδ, bδ = settle(rule, 1.0, 1.0, Xoshiro(3), pδ)
+        @test (aδ + bδ) / (a0 + b0) ≈ exp(0.02) rtol = 1e-12
+    end
+    # A trading alone does not get it; B trading alone does
+    a0, b0 = settle(Solo(), 1.0, 1.0, Xoshiro(4), p0)
+    aδ, bδ = settle(Solo(), 1.0, 1.0, Xoshiro(4), pδ)
+    @test aδ == a0
+    @test bδ / b0 ≈ exp(0.02) rtol = 1e-12
+    # an idle B (below kmin) earns the wage; a trading B does not
+    pw = Params(0.05, 0.3, 1.0, 100.0, 0.1; xB0 = 0.2, kmin = 0.5, w_out = 0.01)
+    @test aloneB(0.2, Xoshiro(5), pw) ≈ 0.21
+    @test aloneB(0.6, Xoshiro(5), pw) == 0.6 * ventureB(Xoshiro(5), pw)
+    # communities refuse the new terms rather than mis-assign them
+    @test_throws ArgumentError simulate_community(Pool(), Pool(), Xoshiro(1), pδ, 4)
 end

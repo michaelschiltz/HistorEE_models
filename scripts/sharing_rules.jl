@@ -37,7 +37,7 @@ function history(rule::SharingRule, rng::AbstractRNG, p::Params;
             t += periods(rule)
         else
             aliveA && (xA = aloneA(xA, rng, p))
-            aliveB && (xB = alone(xB, rng, p))
+            aliveB && (xB = aloneB(xB, rng, p))
             t += 1
         end
         if aliveA && xA < floorA(p)

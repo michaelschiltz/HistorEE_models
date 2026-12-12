@@ -35,6 +35,8 @@ fair member (defector in the A role). Returns final wealths and statuses.
 function simulate_community(stranger_rule::SharingRule, insider_rule::SharingRule,
                             rng::AbstractRNG, p::Params, N::Int;
                             outsiders::Int = 0, defectors::Int = 0, detect::Float64 = 0.0)
+    p.δ == 0 && p.w_out == 0 ||
+        throw(ArgumentError("communities are made of equal members: a skill premium or outside wage for one role is not supported yet"))
     periods(stranger_rule) == 1 && periods(insider_rule) == 1 ||
         throw(ArgumentError("communities settle every period: contract terms longer than one period are not supported yet"))
     nsteps   = round(Int, p.T / p.Δt)

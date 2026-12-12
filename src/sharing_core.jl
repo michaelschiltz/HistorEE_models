@@ -59,6 +59,11 @@ defaults reproduce the symmetric model (equal endowments, everyone can trade):
   any capital A does not lend, sits idle.
 - `r0`: per-period rate earned by idle capital (a safe store).
 - `nv`: the number of independent ventures a partnership's capital is spread over.
+- `δ`: the working partner's skill premium: extra drift on every venture B manages
+  (the partnership's pool and B's own ventures), not on A's. It prices B's labour:
+  a pool B runs earns more than A's capital could alone.
+- `w_out`: B's outside wage per period, earned (additively) while his capital sits
+  idle outside a partnership. It is what B gives up by bringing his labour in.
 """
 Base.@kwdef struct Params
     μ::Float64
@@ -72,6 +77,8 @@ Base.@kwdef struct Params
     a_trades::Bool = true
     r0::Float64 = 0.0
     nv::Int = 2
+    δ::Float64 = 0.0
+    w_out::Float64 = 0.0
 end
 
 Params(μ, σ, Δt, T, ρ; kw...) = Params(; μ, σ, Δt, T, ρ, kw...)
@@ -80,11 +87,15 @@ Params(μ, σ, Δt, T, ρ; kw...) = Params(; μ, σ, Δt, T, ρ, kw...)
 venture(rng::AbstractRNG, p::Params) =
     exp((p.μ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
 
-"Growth factor of a partnership's capital spread equally over nv ventures."
+"Growth factor of one venture managed by B, with his skill premium δ."
+ventureB(rng::AbstractRNG, p::Params) =
+    exp((p.μ + p.δ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
+
+"Growth factor of a partnership's capital, managed by B, spread equally over nv ventures."
 function pooled(rng::AbstractRNG, p::Params)
     s = 0.0
     for _ in 1:p.nv
-        s += venture(rng, p)
+        s += ventureB(rng, p)
     end
     return s / p.nv
 end
@@ -98,11 +109,18 @@ alone(x, rng::AbstractRNG, p::Params) = x ≥ p.kmin ? x * venture(rng, p) : idl
 "A's capital outside the partnership: alone if A can trade, otherwise idle."
 aloneA(x, rng::AbstractRNG, p::Params) = p.a_trades ? alone(x, rng, p) : idle(x, p)
 
+"""
+B outside a partnership for one period: a venture of his own, with his skill premium,
+if his capital reaches kmin; otherwise his capital sits idle and he earns the wage.
+"""
+aloneB(x, rng::AbstractRNG, p::Params) =
+    x ≥ p.kmin ? x * ventureB(rng, p) : idle(x, p) + p.w_out * p.Δt
+
 "Ruin floors of the two roles."
 floorA(p::Params) = p.ρ * p.xA0
 floorB(p::Params) = p.ρ * p.xB0
 
-settle(::Solo, xA, xB, rng, p) = (aloneA(xA, rng, p), alone(xB, rng, p))
+settle(::Solo, xA, xB, rng, p) = (aloneA(xA, rng, p), aloneB(xB, rng, p))
 
 function settle(::Pool, xA, xB, rng, p)
     R = pooled(rng, p)

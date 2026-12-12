@@ -45,6 +45,8 @@ The rule that follows: **a change to a model that alters its results commits the
 
 `Contract` describes an arrangement between a capital-holder A and a working partner B by the terms the doctrines regulate: how much of his wealth B commits (none, for a partner who brings only labour), B's share of a gain, B's share of a loss (pro rata to capital, fixed, or the same as his gain share), whether that share can reach beyond his stake into his estate, a wage, and the term over which capital stays invested before profit is divided. Pool, profit share and the leonine partnership are special cases, and `test/equivalences.jl` checks that the Contract reproduces them history by history.
 
+The working partner's labour enters in two ways: a skill premium `δ` on every venture he manages, so that a pool he runs earns more than the capital-holder's money could alone, and an outside wage `w_out`, earned while his capital sits idle outside a partnership, which is what he gives up by bringing his labour in. With both at zero the model is the one in which labour has no price, and equal pooling then looks like the fair benchmark; it is not one where labour has value.
+
 ## Doctrine and practice
 
 Doctrine enters as regions: what each tradition permits the terms of a contract to be, and what it puts in place of a term it does not permit (the contract as drafted, struck down, or the term set aside). Practice enters as points: the terms of individual deeds. A point outside a region is a norm–deed conflict, recorded and not resolved, and a deed can be run both as drafted and as each doctrine would enforce it.
@@ -64,9 +66,13 @@ The models are kept out of `HistorEE_codebooks` on purpose. That repository's bl
 - In `communities.jl`, partnerships last until a partner is ruined or expelled, so two defectors who pair early are never detected; this caps expulsion at about 77%.
 - The brother community in `sharing_rules.jl` has no rematching; `communities.jl` has it.
 - Detection of a defector is a fixed probability per period.
-- Communities are made of equal members; unequal endowments (`xA0`, `xB0`, `kmin`, `a_trades`) are so far used only for two-partner histories.
+- Communities are made of equal members; unequal endowments (`xA0`, `xB0`, `kmin`, `a_trades`) and the labour terms (`δ`, `w_out`) are so far used only for two-partner histories, and `communities.jl` refuses the labour terms.
 - Communities settle every period: a Contract with a longer term is not yet supported there.
 - Fault, breach of the contract's conditions and the timing of a loss within a term (Cino's distinction) are outside the model.
+
+## Releases
+
+Releases are archived on Zenodo; see `CHANGELOG.md`. The concept DOI, which always resolves to the latest release, is added here at the first release.
 
 ## Licence
 
