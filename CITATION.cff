@@ -8,6 +8,7 @@ authors:
     affiliation: London Mathematical Laboratory (incoming)
     orcid: "https://orcid.org/0000-0001-9776-7918"
     role: Maintainer
+doi: 10.5281/zenodo.25125926
 repository-code: "https://github.com/michaelschiltz/HistorEE_models"
 license: MIT
 version: 0.1.0

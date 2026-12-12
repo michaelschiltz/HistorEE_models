@@ -1,5 +1,7 @@
 # HistorEE_models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25125926.svg)](https://doi.org/10.5281/zenodo.25125926)
+
 Simulation models for the project HistorEE: how the terms of a cooperative arrangement (pooling, profit shares, fixed claims, sea loans, the *societas leonina*) distribute variability between partners, and what that does to the survival of each partner, of the partnership, of the institution and of the community.
 
 The models are written in Julia, using only its standard library. They are the reference implementation for HistorEE's public widgets: any browser version of a model must reproduce the summary statistics committed in `reference/`.
@@ -72,7 +74,7 @@ The models are kept out of `HistorEE_codebooks` on purpose. That repository's bl
 
 ## Releases
 
-Releases are archived on Zenodo; see `CHANGELOG.md`. The concept DOI, which always resolves to the latest release, is added here at the first release.
+Releases are archived on Zenodo; see `CHANGELOG.md`. The concept DOI [10.5281/zenodo.25125926](https://doi.org/10.5281/zenodo.25125926) always resolves to the latest release; each release also has a DOI of its own.
 
 ## Licence
 
