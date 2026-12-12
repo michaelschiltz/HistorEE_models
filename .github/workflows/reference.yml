@@ -1,0 +1,35 @@
+name: reference-results
+
+# Every push and PR reruns every model and fails if any file in reference/
+# changes. A change that alters a model's results must commit the new reference
+# files with it; a change that should not alter results is proven not to.
+# The Julia version is pinned: Julia does not promise the same random stream
+# across versions, and the reference files depend on it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13.5"
+
+      - name: Instantiate the pinned environment
+        run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
+
+      - name: Run every model
+        run: |
+          julia --project=. scripts/pooling_peters_adamou.jl
+          julia --project=. scripts/sharing_rules.jl
+          julia --project=. scripts/communities.jl
+          julia --project=. scripts/endowments.jl
+
+      - name: Reference results unchanged
+        run: git diff --exit-code -- reference/
