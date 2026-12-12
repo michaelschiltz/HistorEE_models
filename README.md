@@ -17,7 +17,8 @@ HistorEE_models/
 │   ├── pooling_peters_adamou.jl  check against Peters & Adamou: time-average growth of N pooled agents
 │   ├── sharing_rules.jl          two partners under each rule: individuals, institution, brother/stranger communities
 │   ├── communities.jl            communities of members: a finite supply of strangers; ostracism of defectors
-│   └── endowments.jl             the commenda situation: unequal endowments, a minimum capital for trading
+│   ├── endowments.jl             the commenda situation: unequal endowments, a minimum capital for trading
+│   └── doctrinal_regions.jl      survival inside and outside the doctrinal regions (predictions/2026-12-12-*)
 ├── reference/                    the results each script writes, committed; CI checks that they still reproduce
 ├── Project.toml, Manifest.toml   the Julia environment, pinned
 ├── .github/workflows/reference.yml   CI: rerun every script, fail if any reference file changes

@@ -30,11 +30,12 @@ jobs:
           julia --project=. test/doctrine.jl
 
       - name: Run every model
+        # Every script in scripts/, so that a new model is checked without editing this file.
         run: |
-          julia --project=. scripts/pooling_peters_adamou.jl
-          julia --project=. scripts/sharing_rules.jl
-          julia --project=. scripts/communities.jl
-          julia --project=. scripts/endowments.jl
+          for f in scripts/*.jl; do
+            echo "== $f"
+            julia --project=. "$f"
+          done
 
       - name: Reference results unchanged
         run: git diff --exit-code -- reference/
