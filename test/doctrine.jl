@@ -37,7 +37,8 @@ end
     @test permitted(byid["hanafi-inan"], pool, psym)
     @test permitted(byid["hanafi-inan"], profit75, psym)
     @test !permitted(byid["hanafi-inan"], leonine, psym)
-    @test enforce(byid["hanafi-inan"], leonine, psym) === nothing
+    e = enforce(byid["hanafi-inan"], leonine, psym)                     # the loss term is struck,
+    @test e isa Contract && e.loss_rule === :prorata && e.φB == leonine.φB  # the contract stands
     # muḍāraba: a loss share for the agent is struck, the contract stands
     e = enforce(byid["hanafi-mudaraba"], adsoc, pcom)
     @test e isa Contract && loss_share(e, 0.0) == 0.0 && e.φB == 0.25
@@ -66,5 +67,6 @@ end
 
 @testset "active rows" begin
     @test [r["id"] for r in active_regions()] ==
-          ["consolat-comanda", "roman-equal-default", "roman-servius", "roman-leonina"]
+          ["consolat-comanda", "hanafi-inan", "hanafi-mudaraba",
+           "roman-equal-default", "roman-servius", "roman-leonina"]
 end
