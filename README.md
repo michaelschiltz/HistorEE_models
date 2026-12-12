@@ -8,7 +8,11 @@ The models are written in Julia, using only its standard library. They are the r
 
 ```
 HistorEE_models/
-├── src/sharing_core.jl           parameters, venture returns, and one `settle` method per sharing rule
+├── src/sharing_core.jl           parameters, venture returns, one `settle` method per sharing rule, and the general Contract
+├── src/doctrine.jl               reads doctrine/regions.csv: which contracts each tradition permits, and how it enforces the rest
+├── doctrine/regions.csv          provisional doctrinal regions, with locators; only rows read on the page are active
+├── predictions/                  predictions committed before an analysis is run, and their scoring
+├── test/                         the Contract reproduces the special rules; the doctrine file parses and says what the notes say
 ├── scripts/
 │   ├── pooling_peters_adamou.jl  check against Peters & Adamou: time-average growth of N pooled agents
 │   ├── sharing_rules.jl          two partners under each rule: individuals, institution, brother/stranger communities
@@ -36,9 +40,23 @@ Every script fixes its random seed, so a run reproduces its reference files byte
 
 The rule that follows: **a change to a model that alters its results commits the new reference files in the same commit, and the commit message says why the numbers moved.** A change that should not alter results (a refactor, a new parameter whose default reproduces the old model) must leave `reference/` untouched, and CI enforces it.
 
+## The general contract
+
+`Contract` describes an arrangement between a capital-holder A and a working partner B by the terms the doctrines regulate: how much of his wealth B commits (none, for a partner who brings only labour), B's share of a gain, B's share of a loss (pro rata to capital, fixed, or the same as his gain share), whether that share can reach beyond his stake into his estate, a wage, and the term over which capital stays invested before profit is divided. Pool, profit share and the leonine partnership are special cases, and `test/equivalences.jl` checks that the Contract reproduces them history by history.
+
+## Doctrine and practice
+
+Doctrine enters as regions: what each tradition permits the terms of a contract to be, and what it puts in place of a term it does not permit (the contract as drafted, struck down, or the term set aside). Practice enters as points: the terms of individual deeds. A point outside a region is a norm–deed conflict, recorded and not resolved, and a deed can be run both as drafted and as each doctrine would enforce it.
+
+`doctrine/regions.csv` is provisional. A row counts as doctrine (`active = yes`) only if its source has been read on the page; rows resting on a study's summary or quotation are kept, with their locators, as `secondary` and inactive. Doctrinal regions are coded evidence, and their proper home is `HistorEE_codebooks`, as `primary-normative` evidence; once the census codes the same material, this file gives way to a pinned codebooks release.
+
+## Predictions before analysis
+
+An analysis that tests a hypothesis about doctrine (for instance, that a tradition's permitted region is the one compatible with survival at its trade's venture risk) is preceded by a predictions file in `predictions/`, committed and pushed before the analysis script exists, so that the research-ledger anchors it. The file is not edited afterwards; the scoring goes in a separate file. Results the author had already seen are disclosed and not counted.
+
 ## Relation to HistorEE_codebooks
 
-The models are kept out of `HistorEE_codebooks` on purpose. That repository's blind bundles are cut from its whole tree, and these models state hypotheses about which contract forms ruin which partner, which is the kind of prior a blind coder must not hold. Nothing from this repository goes into a blind bundle. In the other direction, when the models come to read coded forms, they will read a pinned release of the codebooks, cited by its DOI.
+The models are kept out of `HistorEE_codebooks` on purpose. That repository's blind bundles are cut from its whole tree, and these models state hypotheses about which contract forms ruin which partner, which is the kind of prior a blind coder must not hold. Nothing from this repository goes into a blind bundle, and a blind coder does not consult this repository during a batch. In the other direction, when the models come to read coded forms, they will read a pinned release of the codebooks, cited by its DOI.
 
 ## Known limits of the current models
 
@@ -46,6 +64,8 @@ The models are kept out of `HistorEE_codebooks` on purpose. That repository's bl
 - The brother community in `sharing_rules.jl` has no rematching; `communities.jl` has it.
 - Detection of a defector is a fixed probability per period.
 - Communities are made of equal members; unequal endowments (`xA0`, `xB0`, `kmin`, `a_trades`) are so far used only for two-partner histories.
+- Communities settle every period: a Contract with a longer term is not yet supported there.
+- Fault, breach of the contract's conditions and the timing of a loss within a term (Cino's distinction) are outside the model.
 
 ## Licence
 

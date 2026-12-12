@@ -24,6 +24,11 @@ jobs:
       - name: Instantiate the pinned environment
         run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
 
+      - name: Run the tests
+        run: |
+          julia --project=. test/equivalences.jl
+          julia --project=. test/doctrine.jl
+
       - name: Run every model
         run: |
           julia --project=. scripts/pooling_peters_adamou.jl

@@ -28,12 +28,17 @@ function history(rule::SharingRule, rng::AbstractRNG, p::Params;
     xA, xB = p.xA0, p.xB0
     aliveA, aliveB, intact = true, true, true
     ruinsA, ruinsB = 0, 0
-    for _ in 1:nsteps
+    nsteps % periods(rule) == 0 ||
+        throw(ArgumentError("T/Δt must be a whole number of contract terms"))
+    t = 0
+    while t < nsteps
         if intact
             xA, xB = settle(rule, xA, xB, rng, p)
+            t += periods(rule)
         else
             aliveA && (xA = aloneA(xA, rng, p))
             aliveB && (xB = alone(xB, rng, p))
+            t += 1
         end
         if aliveA && xA < floorA(p)
             ruinsA += 1

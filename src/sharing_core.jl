@@ -58,6 +58,7 @@ defaults reproduce the symmetric model (equal endowments, everyone can trade):
   the means to trade, as in a commenda), A's capital outside the partnership, and
   any capital A does not lend, sits idle.
 - `r0`: per-period rate earned by idle capital (a safe store).
+- `nv`: the number of independent ventures a partnership's capital is spread over.
 """
 Base.@kwdef struct Params
     μ::Float64
@@ -70,6 +71,7 @@ Base.@kwdef struct Params
     kmin::Float64 = 0.0
     a_trades::Bool = true
     r0::Float64 = 0.0
+    nv::Int = 2
 end
 
 Params(μ, σ, Δt, T, ρ; kw...) = Params(; μ, σ, Δt, T, ρ, kw...)
@@ -78,7 +80,14 @@ Params(μ, σ, Δt, T, ρ; kw...) = Params(; μ, σ, Δt, T, ρ, kw...)
 venture(rng::AbstractRNG, p::Params) =
     exp((p.μ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
 
-pooled(rng::AbstractRNG, p::Params) = (venture(rng, p) + venture(rng, p)) / 2
+"Growth factor of a partnership's capital spread equally over nv ventures."
+function pooled(rng::AbstractRNG, p::Params)
+    s = 0.0
+    for _ in 1:p.nv
+        s += venture(rng, p)
+    end
+    return s / p.nv
+end
 
 "Capital sitting idle for one period, in the safe store."
 idle(x, p::Params) = x * exp(p.r0 * p.Δt)
@@ -130,6 +139,101 @@ function settle(s::SeaLoan, xA, xB, rng, p)
     paid = R ≥ 1 ? loan * exp(s.q * p.Δt) : loan * R
     xB′  = (xB + loan) * R - paid
     return xB′ ≥ 0 ? (own′ + paid, xB′) : (own′ + paid + xB′, 0.0)
+end
+
+# --- the general contract ---------------------------------------------------------
+
+"""
+    Contract(; b_commits, gain_rule, φB, loss_rule, sL, liability, wage, term)
+
+One contract between a capital-holder A and a working partner B, described by the
+terms the doctrines regulate. A commits all his wealth; B commits a fraction
+`b_commits` of his (0: labour only) and keeps the rest outside, running alone.
+B's capital share is cB = B's committed capital / the partnership's capital.
+
+- `gain_rule`: `:prorata` (B takes cB of a net gain) or `:fixed` (B takes φB).
+- `loss_rule`: B's share of a net loss: `:prorata` (cB, loss follows capital),
+  `:fixed` (sL), or `:as_gain` (the same share as of a gain).
+- `liability`: what B's share of a loss can reach: `:stake` (his committed capital;
+  any excess falls on A) or `:estate` (his whole wealth, outside capital included).
+- `wage`: paid by A to B at settlement, per period, as a fraction of A's capital.
+- `term`: periods per contract. The capital stays invested for the whole term and
+  is divided only at its end, on the net result: losses within a term are made
+  good out of later gains before anything counts as profit.
+
+Pool, ProfitShare and Leonine are special cases (tested in test/equivalences.jl).
+"""
+struct Contract <: SharingRule
+    b_commits::Float64
+    gain_rule::Symbol
+    φB::Float64
+    loss_rule::Symbol
+    sL::Float64
+    liability::Symbol
+    wage::Float64
+    term::Int
+    function Contract(b_commits, gain_rule, φB, loss_rule, sL, liability, wage, term)
+        0 ≤ b_commits ≤ 1 || throw(ArgumentError("b_commits must lie in [0, 1]"))
+        gain_rule in (:prorata, :fixed) || throw(ArgumentError("gain_rule: :prorata or :fixed"))
+        loss_rule in (:prorata, :fixed, :as_gain) || throw(ArgumentError("loss_rule: :prorata, :fixed or :as_gain"))
+        liability in (:stake, :estate) || throw(ArgumentError("liability: :stake or :estate"))
+        0 ≤ φB ≤ 1 && 0 ≤ sL ≤ 1 || throw(ArgumentError("φB and sL must lie in [0, 1]"))
+        wage ≥ 0 && term ≥ 1 || throw(ArgumentError("wage ≥ 0 and term ≥ 1 required"))
+        new(b_commits, gain_rule, φB, loss_rule, sL, liability, wage, term)
+    end
+end
+
+Contract(; b_commits = 1.0, gain_rule = :prorata, φB = 0.0, loss_rule = :prorata, sL = 0.0,
+           liability = :stake, wage = 0.0, term = 1) =
+    Contract(b_commits, gain_rule, φB, loss_rule, sL, liability, wage, term)
+
+label(c::Contract) = @sprintf("contract cB*=%g gain=%s%s loss=%s%s %s w=%g t=%d",
+    c.b_commits, c.gain_rule, c.gain_rule === :fixed ? @sprintf("(%g)", c.φB) : "",
+    c.loss_rule, c.loss_rule === :fixed ? @sprintf("(%g)", c.sL) : "", c.liability, c.wage, c.term)
+
+"Periods one settlement covers: one for every rule except a Contract with a longer term."
+periods(::SharingRule) = 1
+periods(c::Contract) = c.term
+
+"B's share of a net gain and of a net loss, given his capital share cB."
+gain_share(c::Contract, cB) = c.gain_rule === :prorata ? cB : c.φB
+loss_share(c::Contract, cB) = c.loss_rule === :prorata ? cB :
+                              c.loss_rule === :as_gain ? gain_share(c, cB) : c.sL
+
+function settle(c::Contract, xA, xB, rng, p)
+    KA, KB = xA, c.b_commits * xB
+    out    = xB - KB                       # B's wealth outside the partnership
+    K      = KA + KB
+    P      = K
+    for _ in 1:c.term
+        P *= pooled(rng, p)
+        out > 0 && (out = alone(out, rng, p))
+    end
+    cB = KB / K
+    G  = P - K
+    if G ≥ 0
+        b = KB + gain_share(c, cB) * G
+        a = P - b
+    else
+        L     = -G
+        cap   = c.liability === :stake ? KB : KB + out
+        lossB = min(loss_share(c, cB) * L, cap)
+        if lossB ≤ KB
+            b = KB - lossB                  # computed directly, not as P - a, so that
+            a = KA - (L - lossB)            # a B who loses his whole stake holds exactly 0
+            if a < 0                        # A cannot lose more than he put in: the
+                b += a                      # excess comes out of B's stake
+                a = 0.0
+            end
+        else                                # B's share reaches beyond his stake:
+            a, b = P, 0.0                   # the pool goes to A, and B pays the
+            t = lossB - KB                  # rest out of his outside wealth
+            out -= t
+            a += t
+        end
+    end
+    w = min(c.wage * KA * c.term, a)
+    return (a - w, b + w + out)
 end
 
 "Time-average growth rate from x0 to x over T; ruined histories floored, so medians stay finite."
