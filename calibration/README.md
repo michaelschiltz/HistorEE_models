@@ -1,0 +1,19 @@
+# Calibration sources
+
+`premium_sources.csv` collects what the sources say about the price and frequency of losses at sea, before any calibrated run of the models. It is data, not a result: no model reads it yet. The calibration that will use it, and the predictions it will test, are to be committed in `predictions/` first.
+
+One row per observation or summary statistic. Columns:
+
+- `id`, `source`, `zotero` (item key), `locator` (printed page, with the PDF page in brackets), `page_read` (whether the figure was read on the page in this session).
+- `period`, `place`, `object`.
+- `kind`: `cargo_voyage` (premium for one voyage of goods); `hull_time` (premium for a ship insured for a period); `sea_loan` (bottomry premium, interest and risk together); `conditional` (a price set on bad news); `underwriter_result` (claims against premiums); `shipwreck_frequency`; `recovery`; `partial_damage`; `land`; `excluded`.
+- `n`, `low`, `central`, `high`, `unit`: blank where the source gives no figure.
+- `use`: `calibrate` (an unconditional premium usable for the jump hazard), `bound`, `context` or `exclude`.
+
+Points to keep in mind when mapping premiums to `jump_rate` and `recovery`:
+
+- A premium is a price per voyage (cargo) or per period (hull). Converting a voyage premium to a rate per year needs the number of voyages a year, which the premiums do not give.
+- Premiums cover partial losses (damage, jettison, general average) as well as total loss, and capture as well as shipwreck, and they include the underwriter's margin. Read as total-loss probabilities, they are upper bounds.
+- The evidence on the margin points to its being small: Iodice calls Genoese underwriting a zero-sum game, and Bracci's ledgers show outgoings of 0.91 and 1.66 times income in two runs of years.
+- Hull time policies (Heers 1485) give a rate per year directly, which avoids the voyages-per-year problem.
+- Recovery after a total loss is thinly documented; the one Geniza case (8 of 13 loads raised by divers) is not a rate. Madurell doc. 97 (about 17 % recovered) concerns an agent's death and flight, not a sea loss, and is excluded.
