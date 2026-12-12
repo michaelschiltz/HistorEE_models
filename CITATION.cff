@@ -11,15 +11,16 @@ authors:
 doi: 10.5281/zenodo.25125926
 repository-code: "https://github.com/michaelschiltz/HistorEE_models"
 license: MIT
-version: 0.1.0
-date-released: 2026-12-12
+version: 0.2.0
+date-released: 2026-12-13
 abstract: >-
   Julia simulation models of cooperative pooling and loss sharing for the HistorEE
   project: how the terms of a partnership (pooling, profit shares, fixed claims, sea
   loans, the societas leonina) distribute variability between partners, and what that
   does to the survival of each partner, the partnership, the institution and the
-  community; with doctrinal regions coded from sources read on the page, and
-  predictions committed before each analysis.
+  community; with total-loss jumps calibrated from historical insurance premiums,
+  doctrinal regions coded from sources read on the page, and predictions committed
+  before each analysis.
 keywords:
   - economic history
   - ergodicity economics

@@ -13,6 +13,7 @@ HistorEE_models/
 ├── src/sharing_core.jl           parameters, venture returns, one `settle` method per sharing rule, and the general Contract
 ├── src/doctrine.jl               reads doctrine/regions.csv: which contracts each tradition permits, and how it enforces the rest
 ├── doctrine/regions.csv          provisional doctrinal regions, with locators; only rows read on the page are active
+├── calibration/                  sources for calibration (premiums and losses at sea), with page locators; data only
 ├── predictions/                  predictions committed before an analysis is run, and their scoring
 ├── test/                         the Contract reproduces the special rules; the doctrine file parses and says what the notes say
 ├── scripts/
@@ -20,7 +21,8 @@ HistorEE_models/
 │   ├── sharing_rules.jl          two partners under each rule: individuals, institution, brother/stranger communities
 │   ├── communities.jl            communities of members: a finite supply of strangers; ostracism of defectors
 │   ├── endowments.jl             the commenda situation: unequal endowments, a minimum capital for trading
-│   └── doctrinal_regions.jl      survival inside and outside the doctrinal regions (predictions/2026-12-12-*)
+│   ├── doctrinal_regions.jl      survival inside and outside the doctrinal regions (predictions/2026-12-12-*)
+│   └── calibrated_regions.jl     the regions under mean-preserving total-loss jumps (predictions/2026-12-13-*)
 ├── reference/                    the results each script writes, committed; CI checks that they still reproduce
 ├── Project.toml, Manifest.toml   the Julia environment, pinned
 ├── .github/workflows/reference.yml   CI: rerun every script, fail if any reference file changes
