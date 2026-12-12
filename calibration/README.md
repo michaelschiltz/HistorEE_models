@@ -16,4 +16,5 @@ Points to keep in mind when mapping premiums to `jump_rate` and `recovery`:
 - Premiums cover partial losses (damage, jettison, general average) as well as total loss, and capture as well as shipwreck, and they include the underwriter's margin. Read as total-loss probabilities, they are upper bounds.
 - The evidence on the margin points to its being small: Iodice calls Genoese underwriting a zero-sum game, and Bracci's ledgers show outgoings of 0.91 and 1.66 times income in two runs of years.
 - Hull time policies (Heers 1485) give a rate per year directly, which avoids the voyages-per-year problem.
+- Puttevils and Deloof (Antwerp, 1562–63) give claims beside premiums: total losses on 2.6 % of policies against a mean premium of 7.7 %, and claims paid at about 58 % of premiums. A premium read as a total-loss probability overstates it by a factor of about three.
 - Recovery after a total loss is thinly documented; the one Geniza case (8 of 13 loads raised by divers) is not a rate. Madurell doc. 97 (about 17 % recovered) concerns an agent's death and flight, not a sea loss, and is excluded.

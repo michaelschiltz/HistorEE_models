@@ -67,6 +67,41 @@ An analysis that tests a hypothesis about doctrine (for instance, that a traditi
 
 The models are kept out of `HistorEE_codebooks` on purpose. That repository's blind bundles are cut from its whole tree, and these models state hypotheses about which contract forms ruin which partner, which is the kind of prior a blind coder must not hold. Nothing from this repository goes into a blind bundle, and a blind coder does not consult this repository during a batch. In the other direction, when the models come to read coded forms, they will read a pinned release of the codebooks, cited by its DOI.
 
+## Related work, and what is and is not new here
+
+A literature check in December 2026 (a web search and a deep search of the scholarly literature) found no study that combines historical partnership rules with simulated partner-level survival and time-average growth. Each ingredient has precedents:
+
+- **Ergodicity economics of pooling and insurance.** Peters and Adamou, "The ergodicity solution of the cooperation puzzle" (*Phil. Trans. R. Soc. A*, 2022), and "Insurance makes wealth grow faster" (arXiv 1507.04655), which treats a shipowner and an insurer analytically, with illustrative parameters.
+- **Simulation of historical risk-sharing institutions and growth.** Greif, Iyigun and Sasson, "Risk, Institutions and Growth: Why England and Not China?" (SSRN 1801664, 2011). This is an overlapping-generations model of the Poor Law and lineage insurance; it has no merchant contracts and no ruin.
+- **Cooperative rules compared by simulated survival, outside commerce.** Aktipis et al., *Human Ecology* 44 (2016), on Maasai need-based transfers.
+- **Agent-based models of historical trading societies**, on cheating and incentives rather than ruin:
+  - Frantz, Purvis and Nowostawski, *Social Science Computer Review* (2014), on the Genoese and Maghribi traders;
+  - Afshar Sedigh et al., MABS 2018, on the EIC and New-Julfa;
+  - Ewert and Sunder, *Historical Social Research* 43 (2018), on Hanseatic trade.
+- **Formal models of the commenda, sea loan, ʿisqa and muḍāraba**, through enforcement and information:
+  - González de Lara (2001–2008);
+  - Williamson (1999, 2002);
+  - Callen (2010).
+
+  Williamson's Venetian evidence that riskier ventures saw *less* commercial risk-sharing is the main alternative explanation that the survival account has to meet.
+
+What this repository adds is the combination:
+
+- historically specified gain-and-loss rules from several legal traditions;
+- doctrine coded only from texts read on the page and kept apart from deeds;
+- repeated stochastic histories of each partner's wealth, with both absorbing ruin and time-average growth as outcomes;
+- maritime risk calibrated from historical premiums and claims (`calibration/`);
+- predictions anchored before each run (`predictions/`).
+
+It does not claim to be the first to:
+
+- model historical risk-sharing;
+- simulate its growth effects;
+- apply growth-optimal reasoning to shipping insurance;
+- compare cooperative rules by survival.
+
+A result that a permitted rule improves survival under stated assumptions is kept distinct from the historical claim that lawmakers adopted the rule for that reason.
+
 ## Known limits of the current models
 
 - In `communities.jl`, partnerships last until a partner is ruined or expelled, so two defectors who pair early are never detected; this caps expulsion at about 77%.
