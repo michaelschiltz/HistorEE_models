@@ -17,7 +17,7 @@ commenda  = Contract(b_commits = 0.0, gain_rule = :fixed, φB = 0.25, loss_rule 
 adsoc     = Contract(b_commits = 0.0, gain_rule = :fixed, φB = 0.25, loss_rule = :as_gain, liability = :estate)
 
 @testset "regions.csv parses" begin
-    @test length(regions) == 16
+    @test length(regions) == 17
     @test all(r["kind"] in ("constraint", "default", "permission", "unmodelled") for r in regions)
     @test all(r["page_read"] in ("yes", "no", "unverified") for r in regions)
     @test all(r["active"] == "no" || r["page_read"] == "yes" for r in regions)   # active only if read on the page
@@ -45,6 +45,13 @@ end
     # ʿisqa: a loss exemption is excluded; the Maimonidean default is inside it
     @test !permitted(byid["isqa-no-exemption"], commenda, pcom)
     @test permitted(byid["isqa-no-exemption"], preset(byid["isqa-default-maimonides"]), pcom)
+    # Maimonides: a larger share of profit than of loss, or a wage
+    @test permitted(byid["isqa-maimonides-labour"], preset(byid["isqa-default-maimonides"]), pcom)
+    @test permitted(byid["isqa-maimonides-labour"], commenda, pcom)
+    @test !permitted(byid["isqa-maimonides-labour"], Contract(b_commits = 0.0, gain_rule = :fixed, φB = 0.5,
+                                                              loss_rule = :fixed, sL = 0.5), pcom)
+    @test permitted(byid["isqa-maimonides-labour"], Contract(b_commits = 0.0, gain_rule = :fixed, φB = 0.5,
+                                                             loss_rule = :fixed, sL = 0.5, wage = 0.01), pcom)
     # Castile: a loss share no larger than the profit share may be agreed
     @test permitted(byid["castile-pact"], adsoc, pcom)
     # Roman law: the leonine partnership is void, the others stand
@@ -68,5 +75,6 @@ end
 @testset "active rows" begin
     @test [r["id"] for r in active_regions()] ==
           ["consolat-comanda", "hanafi-inan", "hanafi-mudaraba",
+           "isqa-maimonides-labour", "isqa-default-maimonides",
            "roman-equal-default", "roman-servius", "roman-leonina"]
 end

@@ -8,6 +8,8 @@ Versions follow semantic versioning: a change of minor version may move referenc
 - `test/doctrine.jl`: tests for the Roman rows; four rows are now active.
 - `doctrine/regions.csv`: the two Ḥanafī rows read on the page in Sarakhsī, *Mabsūṭ* (Cairo 1324–31 H.) and made active: `hanafi-inan` (11:156–157; 22:28) and `hanafi-mudaraba` (22:28; 11:157). For `hanafi-inan`, `on_breach` changes from `void` to striking the loss term (`set loss_rule=prorata`): Sarakhsī holds the loss stipulation void and the contract standing, since a fāsid condition outside the essence of the contract does not invalidate a sharika or a muḍāraba (22:28). No reference result moves.
 - `test/doctrine.jl`: the ʿinān test follows the new `on_breach`; six rows are now active.
+- `doctrine/regions.csv`: Maimonides, *Mishneh Torah*, Sheluḥin ve-shutafin 6–7, read on the page (Vilna 1900, vol. 4). `isqa-default-maimonides` (6:3: two thirds of the profit, a third of the loss) is confirmed and made active. A new active row, `isqa-maimonides-labour` (6:2, 6:4), requires a larger share of profit than of loss or a wage. `isqa-no-exemption` stays secondary: these halakhot do not say that a loss exemption is forbidden. No reference result moves.
+- `test/doctrine.jl`: tests for the new row; seventeen rows, eight active.
 
 ## 0.1.0 — 2026-12-12
 
