@@ -2,6 +2,11 @@
 
 Versions follow semantic versioning: a change of minor version may move reference results, and the release notes say which; a patch release never does.
 
+## Unreleased
+
+- `doctrine/regions.csv`: the three Roman rows read on the page and made active: `roman-equal-default` (Inst. 3.25.1, 3; Gai. 3.150; D. 17.2.29 pr.), `roman-servius` (Gai. 3.149; Inst. 3.25.2; D. 17.2.29.1, 30) and `roman-leonina` (D. 17.2.29.2), in Krueger and Mommsen, *Corpus iuris civilis* I (1889) and Seckel and Kübler, *Gai Institutiones* (1903), with page locators. `roman-servius` is widened from s = 0 to s ≤ φ, since the texts permit any smaller share of loss than of gain. No reference result moves: the analysis scripts do not read the `active` flag.
+- `test/doctrine.jl`: tests for the Roman rows; four rows are now active.
+
 ## 0.1.0 — 2026-12-12
 
 First release. The core is frozen at this version for the JavaScript port of the public widgets, which must reproduce `reference/` within simulation error.

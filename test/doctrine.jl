@@ -50,8 +50,21 @@ end
     @test !permitted(byid["roman-leonina"], leonine, psym)
     @test permitted(byid["roman-leonina"], profit75, psym)
     @test permitted(byid["roman-leonina"], commenda, pcom)
+    # Roman law: equal shares where none were stated
+    d = preset(byid["roman-equal-default"])
+    @test gain_share(d, 0.0) == 0.5 && loss_share(d, 0.0) == 0.5
+    # Servius: a permission prohibits nothing; its region is a smaller share of loss
+    # than of gain, down to none
+    inside(r, c, p) = holds(r["requires"], effective(c, p))
+    @test permitted(byid["roman-servius"], leonine, psym)
+    @test inside(byid["roman-servius"], commenda, pcom)
+    @test inside(byid["roman-servius"], adsoc, pcom)
+    @test !inside(byid["roman-servius"], Contract(b_commits = 0.0, gain_rule = :fixed, φB = 0.25,
+                                                  loss_rule = :fixed, sL = 0.5), pcom)
+    @test !inside(byid["roman-servius"], leonine, psym)
 end
 
 @testset "active rows" begin
-    @test [r["id"] for r in active_regions()] == ["consolat-comanda"]
+    @test [r["id"] for r in active_regions()] ==
+          ["consolat-comanda", "roman-equal-default", "roman-servius", "roman-leonina"]
 end
