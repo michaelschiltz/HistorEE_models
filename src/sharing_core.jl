@@ -64,6 +64,15 @@ defaults reproduce the symmetric model (equal endowments, everyone can trade):
   a pool B runs earns more than A's capital could alone.
 - `w_out`: B's outside wage per period, earned (additively) while his capital sits
   idle outside a partnership. It is what B gives up by bringing his labour in.
+- `jump_rate`: hazard rate of the total loss of a venture (shipwreck, capture): each
+  venture, every period, is lost with probability 1 - exp(-jump_rate Δt), on top of
+  its diffusion. This is the risk insurance premiums priced. The jump is not
+  compensated in the drift: it lowers the venture's expected return.
+- `recovery`: the fraction of a lost venture's value that is recovered (salvage,
+  jettisoned goods paid for, part of a cargo saved).
+
+With `jump_rate = 0` no jump is drawn at all, so the random-number stream, and with
+it every reference result, is exactly that of the model without jumps.
 """
 Base.@kwdef struct Params
     μ::Float64
@@ -79,17 +88,38 @@ Base.@kwdef struct Params
     nv::Int = 2
     δ::Float64 = 0.0
     w_out::Float64 = 0.0
+    jump_rate::Float64 = 0.0
+    recovery::Float64 = 0.0
+    function Params(μ, σ, Δt, T, ρ, xA0, xB0, kmin, a_trades, r0, nv, δ, w_out, jump_rate, recovery)
+        jump_rate ≥ 0 || throw(ArgumentError("jump_rate must be ≥ 0"))
+        0 ≤ recovery ≤ 1 || throw(ArgumentError("recovery must lie in [0, 1]"))
+        new(μ, σ, Δt, T, ρ, xA0, xB0, kmin, a_trades, r0, nv, δ, w_out, jump_rate, recovery)
+    end
 end
 
 Params(μ, σ, Δt, T, ρ; kw...) = Params(; μ, σ, Δt, T, ρ, kw...)
 
-"Growth factor of one venture over one period (exact GBM step)."
-venture(rng::AbstractRNG, p::Params) =
-    exp((p.μ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
+"Probability that a venture is lost in one period."
+jump_prob(p::Params) = -expm1(-p.jump_rate * p.Δt)
+
+"""
+Factor applied to a venture for a possible total loss in one period: `recovery` if
+it is lost, 1 otherwise. Draws from the generator only if `jump_rate > 0`.
+"""
+jump(rng::AbstractRNG, p::Params) =
+    p.jump_rate > 0 && rand(rng) < jump_prob(p) ? p.recovery : 1.0
+
+"Growth factor of one venture over one period (exact GBM step, then a possible total loss)."
+function venture(rng::AbstractRNG, p::Params)
+    g = exp((p.μ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
+    return g * jump(rng, p)
+end
 
 "Growth factor of one venture managed by B, with his skill premium δ."
-ventureB(rng::AbstractRNG, p::Params) =
-    exp((p.μ + p.δ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
+function ventureB(rng::AbstractRNG, p::Params)
+    g = exp((p.μ + p.δ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
+    return g * jump(rng, p)
+end
 
 "Growth factor of a partnership's capital, managed by B, spread equally over nv ventures."
 function pooled(rng::AbstractRNG, p::Params)

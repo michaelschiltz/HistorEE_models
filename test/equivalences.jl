@@ -83,3 +83,27 @@ end
     # communities refuse the new terms rather than mis-assign them
     @test_throws ArgumentError simulate_community(Pool(), Pool(), Xoshiro(1), pδ, 4)
 end
+
+@testset "total-loss jumps" begin
+    p0 = Params(0.05, 0.3, 1.0, 100.0, 0.1)
+    # jump_rate = 0 draws nothing: the stream is that of the model without jumps
+    pz = Params(0.05, 0.3, 1.0, 100.0, 0.1; jump_rate = 0.0, recovery = 0.5)
+    r1, r2 = Xoshiro(7), Xoshiro(7)
+    @test [venture(r1, p0) for _ in 1:1000] == [venture(r2, pz) for _ in 1:1000]
+    @test rand(r1) == rand(r2)
+    # a certain loss multiplies the diffusion step by the recovery, nothing else
+    pc = Params(0.05, 0.3, 1.0, 100.0, 0.1; jump_rate = 1e9, recovery = 0.17)
+    @test venture(Xoshiro(8), pc) ≈ 0.17 * venture(Xoshiro(8), p0) rtol = 1e-12
+    @test ventureB(Xoshiro(8), pc) ≈ 0.17 * ventureB(Xoshiro(8), p0) rtol = 1e-12
+    # losses occur at the stated rate
+    pj = Params(0.0, 0.0, 1.0, 100.0, 0.1; jump_rate = 0.05, recovery = 0.0)
+    q  = jump_prob(pj)
+    n  = 200_000
+    rj = Xoshiro(9)
+    f  = count(_ -> iszero(venture(rj, pj)), 1:n) / n
+    @test abs(f - q) < 4 * sqrt(q * (1 - q) / n)
+    @test q ≈ 1 - exp(-0.05)
+    # bad parameters are refused
+    @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; jump_rate = -0.1)
+    @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; recovery = 1.5)
+end

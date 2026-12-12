@@ -49,6 +49,8 @@ The rule that follows: **a change to a model that alters its results commits the
 
 The working partner's labour enters in two ways: a skill premium `δ` on every venture he manages, so that a pool he runs earns more than the capital-holder's money could alone, and an outside wage `w_out`, earned while his capital sits idle outside a partnership, which is what he gives up by bringing his labour in. With both at zero the model is the one in which labour has no price, and equal pooling then looks like the fair benchmark; it is not one where labour has value.
 
+Ventures can also be lost outright. `jump_rate` is the hazard rate of a total loss (shipwreck, capture), applied to each venture every period on top of its diffusion, and `recovery` is the fraction of a lost venture's value that is saved. This is the risk that marine insurance premiums priced, and a diffusion alone cannot produce it: under geometric Brownian motion losses come gradually. The jump is not compensated in the drift, so it lowers a venture's expected return. With `jump_rate = 0` no jump is drawn, the random-number stream is unchanged, and every reference result reproduces byte for byte. A Contract's `term` already nets gains and losses over the whole partnership before division, as Inst. 3.25.2, D. 17.2.30 and Sarakhsī require; jumps are where netting and settlement venture by venture part company.
+
 ## Doctrine and practice
 
 Doctrine enters as regions: what each tradition permits the terms of a contract to be, and what it puts in place of a term it does not permit (the contract as drafted, struck down, or the term set aside). Practice enters as points: the terms of individual deeds. A point outside a region is a norm–deed conflict, recorded and not resolved, and a deed can be run both as drafted and as each doctrine would enforce it.
@@ -70,6 +72,7 @@ The models are kept out of `HistorEE_codebooks` on purpose. That repository's bl
 - Detection of a defector is a fixed probability per period.
 - Communities are made of equal members; unequal endowments (`xA0`, `xB0`, `kmin`, `a_trades`) and the labour terms (`δ`, `w_out`) are so far used only for two-partner histories, and `communities.jl` refuses the labour terms.
 - Communities settle every period: a Contract with a longer term is not yet supported there.
+- Jumps are independent across ventures. A storm or a war that takes several ships of one season together is not modelled.
 - Fault, breach of the contract's conditions and the timing of a loss within a term (Cino's distinction) are outside the model.
 
 ## Releases
