@@ -54,6 +54,9 @@ end
                                                              loss_rule = :fixed, sL = 0.5, wage = 0.01), pcom)
     # Castile: a loss share no larger than the profit share may be agreed
     @test permitted(byid["castile-pact"], adsoc, pcom)
+    # Hevia: by default the industrial bears no loss of capital
+    d = preset(byid["castile-hevia"])
+    @test loss_share(d, 0.0) == 0.0
     # Roman law: the leonine partnership is void, the others stand
     @test !permitted(byid["roman-leonina"], leonine, psym)
     @test permitted(byid["roman-leonina"], profit75, psym)
@@ -75,6 +78,6 @@ end
 @testset "active rows" begin
     @test [r["id"] for r in active_regions()] ==
           ["consolat-comanda", "hanafi-inan", "hanafi-mudaraba",
-           "isqa-maimonides-labour", "isqa-default-maimonides",
+           "isqa-maimonides-labour", "isqa-default-maimonides", "castile-hevia",
            "roman-equal-default", "roman-servius", "roman-leonina"]
 end

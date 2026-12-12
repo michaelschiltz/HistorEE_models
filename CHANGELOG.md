@@ -10,6 +10,8 @@ Versions follow semantic versioning: a change of minor version may move referenc
 - `test/doctrine.jl`: the ʿinān test follows the new `on_breach`; six rows are now active.
 - `doctrine/regions.csv`: Maimonides, *Mishneh Torah*, Sheluḥin ve-shutafin 6–7, read on the page (Vilna 1900, vol. 4). `isqa-default-maimonides` (6:3: two thirds of the profit, a third of the loss) is confirmed and made active. A new active row, `isqa-maimonides-labour` (6:2, 6:4), requires a larger share of profit than of loss or a wage. `isqa-no-exemption` stays secondary: these halakhot do not say that a loss exemption is forbidden. No reference result moves.
 - `test/doctrine.jl`: tests for the new row; seventeen rows, eight active.
+- `doctrine/regions.csv`: `castile-hevia` read on the page in Hevia Bolaños, *Curia filípica*, 2.ª parte (Valladolid 1629), lib. I, cap. 3, n. 13, and made active: in a capital–labour compañía each partner bears what he lost, unless custom or an express pact communicates the loss. `castile-pact` stays secondary. No reference result moves.
+- `test/doctrine.jl`: a test for the Castilian default; nine rows are now active.
 
 ## 0.1.0 — 2026-12-12
 
