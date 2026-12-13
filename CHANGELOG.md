@@ -8,6 +8,7 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 - `calibration/premium_sources.csv`: four rows from Puttevils and Deloof 2017 (Antwerp, 1562–63), the first source with claims beside premiums. The mean premium was 7.70 % (n = 1,471); total losses fell on 2.6 % of policies (33 of 1,259); damage claims averaged 7.26 % of insured value; and claims paid came to about 58 % of premiums. The calibration README notes that premiums read as total-loss probabilities overstate them by about three times.
 - README: a section on related work and on what is and is not new here, from the literature check of December 2026.
+- `scripts/recalibrated_hazard.jl` and `reference/recalibrated_hazard.csv`: the third pre-registered analysis (`predictions/2026-12-13-recalibrated-hazard.md`, `9dfbc7b`), at the hazard implied by the Antwerp claims (λ = 0.03 central, grid 0–0.05). No existing reference file moves; the cells at λ = 0 and 0.05 reproduce `reference/calibrated_regions.csv` exactly. Scored in `-SCORED.md`: four of seven hit; Brier ai 0.131, MS 0.175.
 
 ## 0.2.0 — 2026-12-13
 
