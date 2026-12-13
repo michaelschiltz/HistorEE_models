@@ -114,3 +114,30 @@ With r = 0, survival falls steeply at the smallest hazards and levels off at 0.3
 ## What the run does not show
 
 This is the model behaving as specified, not a test of history. The hazard transfers a sixteenth-century Antwerp frequency to fourteenth-century Barcelona, at an assumed one voyage a year. Recovery, now the deciding parameter, is uncalibrated, and so is land σ. Losses are independent across ventures. The mechanism behind the region closing at the smallest hazards is a conjecture until it is checked.
+
+## Erratum, 2026-12-13 (after this file's commit, `2ac9d97`)
+
+The scores above stand. Two readings are withdrawn:
+- the mechanism offered under Q2 (the pool outgrowing the partner's savings);
+- the first bullet of "What the run shows" (the main result survives, with its weight shifted to recovery).
+
+**What produces the closing.** The working partner's outside wealth runs with `alone` in `settle(::Contract)`. Once it reaches `kmin` = 0.5, it is a single venture of his own each period, and with recovery 0 one total loss of it ruins him. This explains, without the loss rule, each pattern reported above:
+- **Closing at every hazard above zero.** Under Z, which has no loss share, his survival at σ = 0.20, nv = 2, φB = 0.10 is 0.851 at λ = 0.005, 0.721 at 0.01, 0.447 at 0.03 and 0.367 at 0.05. Under G it is 0.820, 0.690, 0.423 and 0.362.
+- **Recovery 0.5 opening the region.** A lost venture of his own then halves his savings and does not ruin him. Z keeps him alive in every history at every hazard with r = 0.5.
+- **The flat stretch from λ = 0.05 to 0.10.** More losses in the pool slow the growth of his savings, so fewer of them reach `kmin`.
+
+The Q2 warning therefore applied in a stronger form than stated. The result followed from the construction, and specifically from how the partner's savings are invested.
+
+**What survives.** The loss rule still matters above a 10 % share. At λ = 0.03, σ = 0.20, his survival is:
+
+| Contract | His survival | Z at the same profit share |
+|---|---|---|
+| G, φB = 0.25 | 0.190 | 0.382 |
+| Roman default | 0.122 | 0.328 |
+| Maimonidean default | 0.246 | 0.30 |
+
+The netting result (Q5) compares two terms of the same loss-sharing contract, so it is not withdrawn. It is still bounded by the same ceiling.
+
+**Also affected: the investor's break-even shares.** When the working partner is ruined, the partnership dissolves (no replacement), and the investor's capital sits idle for the rest of the century (`a_trades = false`, `r0 = 0`). Every φA\* at nv ≥ 2 therefore also reflects the partner's ruin through his own venture. The break-even tables and the bracketing of the three-to-one division are withdrawn as statements about the loss rule, pending the rerun. The single-venture result (no break-even at nv = 1 with r = 0) does not depend on this mechanism. It follows from the investor's own capital being lost outright.
+
+**Next.** As in the erratum to the second round: an idle-savings option in the core, and a fourth pre-registered round under it.

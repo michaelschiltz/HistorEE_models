@@ -70,6 +70,12 @@ defaults reproduce the symmetric model (equal endowments, everyone can trade):
   compensated in the drift: it lowers the venture's expected return.
 - `recovery`: the fraction of a lost venture's value that is recovered (salvage,
   jettisoned goods paid for, part of a cargo saved).
+- `b_outside`: what B does with his wealth outside a partnership while it lasts:
+  `:trades` (it runs alone, as any trader's capital does) or `:idle` (it sits in the
+  safe store). After the partnership has dissolved he trades alone in either case.
+- `solo_ventures`: how a trader running alone spreads his capital: `:one` (a single
+  venture, whatever his wealth) or `:by_capital` (one venture for each `kmin` he owns,
+  up to `nv`; with `kmin = 0`, `nv` ventures). It applies to A and to B alike.
 
 With `jump_rate = 0` no jump is drawn at all, so the random-number stream, and with
 it every reference result, is exactly that of the model without jumps.
@@ -90,10 +96,16 @@ Base.@kwdef struct Params
     w_out::Float64 = 0.0
     jump_rate::Float64 = 0.0
     recovery::Float64 = 0.0
-    function Params(μ, σ, Δt, T, ρ, xA0, xB0, kmin, a_trades, r0, nv, δ, w_out, jump_rate, recovery)
+    b_outside::Symbol = :trades
+    solo_ventures::Symbol = :one
+    function Params(μ, σ, Δt, T, ρ, xA0, xB0, kmin, a_trades, r0, nv, δ, w_out, jump_rate, recovery,
+                    b_outside, solo_ventures)
         jump_rate ≥ 0 || throw(ArgumentError("jump_rate must be ≥ 0"))
         0 ≤ recovery ≤ 1 || throw(ArgumentError("recovery must lie in [0, 1]"))
-        new(μ, σ, Δt, T, ρ, xA0, xB0, kmin, a_trades, r0, nv, δ, w_out, jump_rate, recovery)
+        b_outside in (:trades, :idle) || throw(ArgumentError("b_outside: :trades or :idle"))
+        solo_ventures in (:one, :by_capital) || throw(ArgumentError("solo_ventures: :one or :by_capital"))
+        new(μ, σ, Δt, T, ρ, xA0, xB0, kmin, a_trades, r0, nv, δ, w_out, jump_rate, recovery,
+            b_outside, solo_ventures)
     end
 end
 
@@ -133,8 +145,26 @@ end
 "Capital sitting idle for one period, in the safe store."
 idle(x, p::Params) = x * exp(p.r0 * p.Δt)
 
-"Wealth x run alone for one period: a venture if x ≥ kmin, otherwise idle."
-alone(x, rng::AbstractRNG, p::Params) = x ≥ p.kmin ? x * venture(rng, p) : idle(x, p)
+"Number of ventures a trader with wealth x ≥ kmin runs alone (see `solo_ventures`)."
+solo_n(x, p::Params) = p.solo_ventures === :one ? 1 :
+                       p.kmin > 0 ? min(floor(Int, x / p.kmin), p.nv) : p.nv
+
+"""
+Wealth x run alone for one period over `solo_n` ventures drawn with `draw`. With one
+venture this is `x * draw(rng, p)`, the same draws as before `solo_ventures` existed.
+"""
+function solo(x, rng::AbstractRNG, p::Params, draw)
+    n = solo_n(x, p)
+    n == 1 && return x * draw(rng, p)
+    s = 0.0
+    for _ in 1:n
+        s += draw(rng, p)
+    end
+    return x * s / n
+end
+
+"Wealth x run alone for one period: ventures if x ≥ kmin, otherwise idle."
+alone(x, rng::AbstractRNG, p::Params) = x ≥ p.kmin ? solo(x, rng, p, venture) : idle(x, p)
 
 "A's capital outside the partnership: alone if A can trade, otherwise idle."
 aloneA(x, rng::AbstractRNG, p::Params) = p.a_trades ? alone(x, rng, p) : idle(x, p)
@@ -144,7 +174,7 @@ B outside a partnership for one period: a venture of his own, with his skill pre
 if his capital reaches kmin; otherwise his capital sits idle and he earns the wage.
 """
 aloneB(x, rng::AbstractRNG, p::Params) =
-    x ≥ p.kmin ? x * ventureB(rng, p) : idle(x, p) + p.w_out * p.Δt
+    x ≥ p.kmin ? solo(x, rng, p, ventureB) : idle(x, p) + p.w_out * p.Δt
 
 "Ruin floors of the two roles."
 floorA(p::Params) = p.ρ * p.xA0
@@ -255,7 +285,7 @@ function settle(c::Contract, xA, xB, rng, p)
     P      = K
     for _ in 1:c.term
         P *= pooled(rng, p)
-        out > 0 && (out = alone(out, rng, p))
+        out > 0 && (out = p.b_outside === :trades ? alone(out, rng, p) : idle(out, p))
     end
     cB = KB / K
     G  = P - K

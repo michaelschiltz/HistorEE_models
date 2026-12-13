@@ -10,6 +10,12 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 - README: a section on related work and on what is and is not new here, from the literature check of December 2026.
 - `scripts/recalibrated_hazard.jl` and `reference/recalibrated_hazard.csv`: the third pre-registered analysis (`predictions/2026-12-13-recalibrated-hazard.md`, `9dfbc7b`), at the hazard implied by the Antwerp claims (λ = 0.03 central, grid 0–0.05). No existing reference file moves; the cells at λ = 0 and 0.05 reproduce `reference/calibrated_regions.csv` exactly. Scored in `-SCORED.md`: four of seven hit; Brier ai 0.131, MS 0.175.
 
+- `src/sharing_core.jl`: two options in `Params` for what a trader does with capital he runs alone.
+  - `b_outside` (`:trades`, the default, or `:idle`): whether the working partner's wealth outside a partnership runs alone or sits in the safe store while the partnership lasts.
+  - `solo_ventures` (`:one`, the default, or `:by_capital`): whether a solo trader runs one venture, or one for each `kmin` he owns up to `nv`.
+  - With the defaults the draws are those of 0.2.0. Every reference file reproduces byte for byte; seven were rerun to check. `test/equivalences.jl` gains a test set for both options.
+- Errata to `predictions/2026-12-13-calibrated-jumps-SCORED.md` and `-recalibrated-hazard-SCORED.md`. The closing of the agent-loss region at sea is produced by the working partner's savings running as a single venture of his own (`alone` in `settle(::Contract)`), not by the loss rule. Under the *Consolat* rule, which has no loss share, his survival falls with the hazard in the same way. The readings that rested on it are withdrawn, among them the investor's break-even shares, since the partner's ruin leaves the investor's capital idle. The scores stand.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).

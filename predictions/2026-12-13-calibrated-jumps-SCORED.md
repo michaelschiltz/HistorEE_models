@@ -94,3 +94,28 @@ Brier scores over the eight counted items (lower is better; 0.25 for answering 0
 ## What the run does not show
 
 As in the first round, this is the model behaving as specified, not a test of history. The calibration of λ rests on premiums read as loss probabilities, which makes it an upper bound. The land contrast rests on an assumed σ. The equal-mean construction is a modelling choice that isolates the shape of the risk. It does not say that sea and land trade earned the same.
+
+## Erratum, 2026-12-13 (after the third round, `2ac9d97`)
+
+The scores above stand: they were forecasts of the model's output, and the output is as reported. Two readings in "What the run shows" are withdrawn: the first bullet ("Lumpiness alone closes the agent-loss region"), and the clause of the second that only the zero-agent-loss contracts keep the labour partner alive at sea.
+
+**What produces the closing.** In `settle(::Contract)` the working partner's wealth outside the partnership runs with `alone`. Once it reaches `kmin` = 0.5, it is traded as a single venture of his own each period, exposed to the same total-loss jump as the pool. With recovery 0, one loss of that venture ruins him. Under Z (no loss share, `stake` liability, labour only), that venture is the only route to his ruin, and his survival still falls with the hazard. At σ = 0.20, nv = 2, r = 0, φB = 0.10:
+
+| λ | Z (no loss share) | G (loss as profit share) |
+|---|---|---|
+| 0 | 1.000 | 0.985 |
+| 0.05 | 0.367 | 0.362 |
+| 0.10 | 0.409 | 0.413 |
+
+With recovery 0.5, Z keeps him alive in every history at every hazard. The agent-loss region's best cells lie at φB = 0.10, where G and Z coincide. So the region closes because of how the model invests the partner's savings, not because of the loss rule. No contract tested, Z included, keeps him at 0.9 or above at sea with r = 0.
+
+**What survives.** A loss share still costs him survival beyond that ceiling, and more as the share grows:
+- At φB = 0.25 and λ = 0.10 (σ = 0.20), his survival is 0.009 under G against 0.314 under Z.
+- Under the Maimonidean default it is 0.086 against 0.30 under Z at the same profit share.
+- Under the Roman default it is 0.002 against 0.29.
+
+These comparisons, not the closing of the region, are what the run shows about loss rules. They too are bounded by the savings mechanism.
+
+**Also affected: the investor's break-even shares.** When the working partner is ruined, the partnership dissolves (no replacement), and the investor's capital sits idle for the rest of the century (`a_trades = false`, `r0 = 0`). Every φA\* at nv ≥ 2 therefore also reflects the partner's ruin through his own venture. The break-even tables and the bracketing of the three-to-one division are withdrawn as statements about the loss rule, pending the rerun. The single-venture result (no break-even at nv = 1 with r = 0) does not depend on this mechanism. It follows from the investor's own capital being lost outright.
+
+**Next.** The core gains an option that holds the partner's outside wealth idle during a partnership. The fourth pre-registered round reruns these contracts under it. Handoff item 6 (`alone` against `aloneB` in `settle(::Contract)`) concerns this same line.

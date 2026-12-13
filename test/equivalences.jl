@@ -107,3 +107,35 @@ end
     @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; jump_rate = -0.1)
     @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; recovery = 1.5)
 end
+
+@testset "the working partner's savings: b_outside and solo_ventures" begin
+    kw = (xB0 = 0.2, kmin = 0.5, a_trades = false, jump_rate = 0.05)
+    pd = Params(0.05, 0.3, 1.0, 100.0, 0.1; kw...)
+    # the defaults are the model as it was: the same draws, history by history
+    pe = Params(0.05, 0.3, 1.0, 100.0, 0.1; kw..., b_outside = :trades, solo_ventures = :one)
+    z  = Contract(b_commits = 0.0, gain_rule = :fixed, φB = 0.25, loss_rule = :fixed, sL = 0.0)
+    r1, r2 = Xoshiro(3), Xoshiro(3)
+    @test all(settle(z, 1.0, 0.8, r1, pd) == settle(z, 1.0, 0.8, r2, pe) for _ in 1:1000)
+    @test [alone(1.7, r1, pd) for _ in 1:1000] == [alone(1.7, r2, pe) for _ in 1:1000]
+    # :idle: with no loss share and r0 = 0, savings above kmin never fall during the partnership
+    pidle = Params(0.05, 0.3, 1.0, 100.0, 0.1; kw..., b_outside = :idle)
+    rng = Xoshiro(4)
+    @test all(settle(z, 1.0, 0.8, rng, pidle)[2] ≥ 0.8 - 1e-12 for _ in 1:10_000)
+    # under :trades the same savings can fall, through B's own venture
+    @test any(settle(z, 1.0, 0.8, rng, pd)[2] < 0.8 for _ in 1:10_000)
+    # :by_capital: one venture for each kmin, up to nv; below kmin the capital is idle
+    pc = Params(0.05, 0.3, 1.0, 100.0, 0.1; kw..., nv = 4, solo_ventures = :by_capital)
+    @test solo_n(0.6, pc) == 1 && solo_n(1.2, pc) == 2 && solo_n(1.99, pc) == 3 && solo_n(50.0, pc) == 4
+    @test solo_n(50.0, pd) == 1
+    @test alone(0.4, Xoshiro(5), pc) == idle(0.4, pc)
+    # one venture's draws are those of :one
+    @test alone(0.6, Xoshiro(5), pc) == alone(0.6, Xoshiro(5), pd)
+    # spreading lowers the variance of a solo trader's log return
+    v(p, x) = (r = Xoshiro(6); var([log(alone(x, r, p) / x) for _ in 1:20_000]))
+    pn = Params(0.05, 0.3, 1.0, 100.0, 0.1; kmin = 0.5, nv = 4)
+    pn4 = Params(0.05, 0.3, 1.0, 100.0, 0.1; kmin = 0.5, nv = 4, solo_ventures = :by_capital)
+    @test v(pn4, 2.0) < 0.5 * v(pn, 2.0)
+    # bad values are refused
+    @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; b_outside = :hoards)
+    @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; solo_ventures = :two)
+end
