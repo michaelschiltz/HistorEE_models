@@ -36,6 +36,13 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - Main result: goods on board and a share of loss are survivable apart and lethal together.
   - A non-pre-registered diagnostic, given in the scoring file, finds that after the partnership dissolves the solo rule favours a poorer partner. That is added to open item 6.
 
+- `scripts/capital_in_venture.jl` and `reference/capital_in_venture.csv` (41,328 rows): the sixth pre-registered analysis (`predictions/2026-12-13-capital-in-venture.md`, `dc16a9f`).
+  - The working partner's capital committed to the joint venture, half or all of his savings. Two loss rules: loss following contribution (Venetian, *societas maris*) and loss following the profit share out of his estate (Catalan *ad societatem*). Benchmarks: savings at home and half his savings aboard.
+  - Horizons of 25 and 100 years. New measures: B's median growth, and B's survival with the investor replaced on ruin.
+  - The benchmarks reproduce the earlier reference files exactly.
+  - Scored in `-SCORED.md`: five of six hit. Brier ai 0.098; MS first reading 0.386, revised 0.110.
+  - Main results: loss following contribution makes the agent's capital safe in the venture. Under the Catalan rule, where his capital sits does not help. Carrying his own goods aboard pays the typical agent over 25 years and leaves him poorer over a century.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).
