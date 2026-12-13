@@ -108,3 +108,21 @@ The table is in the vault note "A forecast from the record pitted against a fore
 ## What the run does not show
 
 This is the model behaving as specified, not a test of history. The hazard transfers the Antwerp frequency; recovery and land σ are assumed; losses are independent, including those of the partner's own goods, which the record often puts on the same ship as the comanda (docs. 203, 222). After the partnership dissolves, a solo trader still runs one venture under S1, and his outside venture carries no skill premium (handoff item 6).
+
+## Addendum, 2026-12-13 (after `0d19047`): Q7 had no historical counterpart
+
+The score of Q7 stands: it was a forecast of the model's output, and the output is as reported. The reading given under Q7 and in "What the run shows" is withdrawn as a statement about history: "the one-ship rule, not too little capital, did most of the damage".
+
+**What Q7 measured.** In the model, letting the working partner spread his savings over ships as his capital allows (S2) wins back 87 % of the survival that keeping them at home (S1) wins back. That is a property of the model's counterfactual. It does not show that the option was open to him.
+
+**What the record shows of a working partner's own goods**, from the record brief of 2026-12-13:
+- **They travelled with the comanda** (practice). Madurell doc. 222 requires the agent's own goods to travel with the investor's. In doc. 203 the investor's share is invested in the same goods as the agent's own. That is one ship shared with the investor, not one ship of his own and not several.
+- **Spreading over ships appears for men with capital** (practice): Cisa, docs. 132, 133 and 139; doc. 187; doc. 204. In doc. 204 the agent holds 17.4 % of a pool spread over five ships. He shares in its spread by committing capital to the joint venture, which is the bilateral form, not by trading on his own. No case of a working partner spreading his own goods over ships of his own has been found in the project's material.
+- **He could carry nothing** (doctrine): *Consolat* cap. 211, where the commendataries carry nothing of their own. That is S1.
+- **He could shift the peril** (practice): by sea loan or exchange (Madurell docs. 93 and 191), and from the fifteenth century by insurance (docs. 224, 245, 255).
+
+**The defect was in the design, not the forecasts.** Q7 asked about a setting without a historical counterpart. The guardrail "cells without counterparts" in the vault method note applied and was not flagged when the question was set. A forecast from the record had nothing to stand on. MS's 0.65 is recorded as scored, and this note records why its miss carries no information about the record.
+
+**The historical question** compares three cases: his goods on the comanda's ship (correlated loss, open item 5), his savings at home, and the peril shifted by a sea loan. It is a later pre-registered round.
+
+**The asymmetry the counterfactual exposes.** Access to diversification is set by capital. In S2 a trader can spread only once he holds twice `kmin`, and the record puts the spreading with the men who had capital. A working partner who cannot spread is ruined sooner, and the investor who can spread is not. Read this way, the partnership's pool is the one diversified position open to a man without capital. This is a reading for the next round to test, not a result of this one.
