@@ -139,3 +139,40 @@ end
     @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; b_outside = :hoards)
     @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; solo_ventures = :two)
 end
+
+@testset "the working partner's goods on the comanda's ship: :same_ship and :sea_loan" begin
+    base = (xB0 = 0.2, kmin = 0.5, a_trades = false)
+    z = Contract(b_commits = 0.0, gain_rule = :fixed, φB = 0.25, loss_rule = :fixed, sL = 0.0)
+    # pooled_parts takes pooled's draws, in the same order, and returns the same factor
+    pj = Params(0.05, 0.3, 1.0, 100.0, 0.1; base..., jump_rate = 0.2, recovery = 0.3, nv = 3)
+    r1, r2 = Xoshiro(11), Xoshiro(11)
+    @test all(pooled(r1, pj) == pooled_parts(r2, pj)[1] for _ in 1:2000)
+    @test rand(r1) == rand(r2)
+    # a certain loss: goods on the ship are lost with it; under a sea loan the lender bears it
+    kw = (base..., jump_rate = 1e9, recovery = 0.0)
+    ps1 = Params(0.05, 0.3, 1.0, 100.0, 0.1; kw..., b_outside = :same_ship, b_ride = 1.0)
+    psh = Params(0.05, 0.3, 1.0, 100.0, 0.1; kw..., b_outside = :same_ship, b_ride = 0.5)
+    psl = Params(0.05, 0.3, 1.0, 100.0, 0.1; kw..., b_outside = :sea_loan, b_ride = 1.0)
+    @test settle(z, 1.0, 0.8, Xoshiro(12), ps1)[2] == 0.0
+    @test settle(z, 1.0, 0.8, Xoshiro(12), psh)[2] ≈ 0.4
+    @test settle(z, 1.0, 0.8, Xoshiro(12), psl)[2] == 0.8
+    # with no jumps the sea loan costs nothing and its goods grow as the ship's goods do
+    k0 = (base..., jump_rate = 0.0)
+    pa = Params(0.05, 0.3, 1.0, 100.0, 0.1; k0..., b_outside = :same_ship, b_ride = 0.6)
+    pb = Params(0.05, 0.3, 1.0, 100.0, 0.1; k0..., b_outside = :sea_loan, b_ride = 0.6)
+    @test sea_premium(pb) == 0.0
+    ra, rb = Xoshiro(13), Xoshiro(13)
+    @test all(isapprox(settle(z, 1.0, 0.8, ra, pa)[2], settle(z, 1.0, 0.8, rb, pb)[2]; rtol = 1e-12) for _ in 1:2000)
+    # the fair premium lets the lender break even on the peril; the load multiplies it
+    for r in (0.0, 0.5)
+        pf = Params(0.05, 0.3, 1.0, 100.0, 0.1; jump_rate = 0.03, recovery = r, b_outside = :sea_loan)
+        q = jump_prob(pf)
+        @test (1 - q) * (1 + sea_premium(pf)) + q * r ≈ 1.0
+        p3 = Params(0.05, 0.3, 1.0, 100.0, 0.1; jump_rate = 0.03, recovery = r, b_outside = :sea_loan,
+                    sea_loan_load = 3.0)
+        @test sea_premium(p3) ≈ 3 * sea_premium(pf)
+    end
+    # bad values are refused
+    @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; b_ride = 1.5)
+    @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; sea_loan_load = -1.0)
+end

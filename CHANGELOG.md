@@ -24,6 +24,11 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - The investor's break-even shares barely move across the settings and are reinstated for these cells.
   - Running every script in `scripts/`, as CI does, now takes about 40 minutes on two cores.
 
+- `src/sharing_core.jl`: `b_outside` gains `:same_ship` and `:sea_loan`, with `b_ride` and `sea_loan_load`.
+  - **`:same_ship`.** A share `b_ride` of the working partner's savings rides as goods of his own on the partnership's first venture, the comanda's ship. It takes that venture's diffusion step and its total loss. This is correlated loss between his goods and the comanda.
+  - **`:sea_loan`.** He ships goods bought with a sea loan of `b_ride` times his savings. The lender bears the wreck. On arrival he repays with `sea_loan_load` times the fair premium.
+  - The new branches draw nothing unless chosen. All reference files reproduce byte for byte: the five short scripts were rerun on macOS, and `savings_settings.jl` on Linux. `test/equivalences.jl` gains a test set.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).

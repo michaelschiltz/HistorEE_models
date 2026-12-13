@@ -70,9 +70,22 @@ defaults reproduce the symmetric model (equal endowments, everyone can trade):
   compensated in the drift: it lowers the venture's expected return.
 - `recovery`: the fraction of a lost venture's value that is recovered (salvage,
   jettisoned goods paid for, part of a cargo saved).
-- `b_outside`: what B does with his wealth outside a partnership while it lasts:
-  `:trades` (it runs alone, as any trader's capital does) or `:idle` (it sits in the
-  safe store). After the partnership has dissolved he trades alone in either case.
+- `b_outside`: what B does with his wealth outside a partnership while it lasts.
+  After the partnership has dissolved he trades alone in every case.
+  - `:trades`: it runs alone, as any trader's capital does.
+  - `:idle`: it sits in the safe store.
+  - `:same_ship`: a fraction `b_ride` of it rides as goods of his own on the
+    partnership's first venture (the comanda's ship), whatever its size. It takes that
+    venture's diffusion step and its total loss; the rest sits idle.
+  - `:sea_loan`: he borrows `b_ride` times his outside wealth on a sea loan and
+    ships goods bought with it on the comanda's ship; his own wealth sits idle. If
+    the ship arrives, he gains the goods' growth and repays the loan with a premium.
+    If it is lost, the debt is discharged: the lender bears the loss and takes the
+    salvage, and B owes nothing. The premium is `sea_loan_load` times the fair
+    premium jump_prob·(1 − recovery)/(1 − jump_prob), at which the lender breaks even
+    on the peril at no interest.
+- `b_ride`: the fraction of B's outside wealth in `:same_ship` and `:sea_loan`.
+- `sea_loan_load`: the premium of `:sea_loan` as a multiple of the fair premium.
 - `solo_ventures`: how a trader running alone spreads his capital: `:one` (a single
   venture, whatever his wealth) or `:by_capital` (one venture for each `kmin` he owns,
   up to `nv`; with `kmin = 0`, `nv` ventures). It applies to A and to B alike.
@@ -98,14 +111,19 @@ Base.@kwdef struct Params
     recovery::Float64 = 0.0
     b_outside::Symbol = :trades
     solo_ventures::Symbol = :one
+    b_ride::Float64 = 1.0
+    sea_loan_load::Float64 = 1.0
     function Params(μ, σ, Δt, T, ρ, xA0, xB0, kmin, a_trades, r0, nv, δ, w_out, jump_rate, recovery,
-                    b_outside, solo_ventures)
+                    b_outside, solo_ventures, b_ride, sea_loan_load)
         jump_rate ≥ 0 || throw(ArgumentError("jump_rate must be ≥ 0"))
         0 ≤ recovery ≤ 1 || throw(ArgumentError("recovery must lie in [0, 1]"))
-        b_outside in (:trades, :idle) || throw(ArgumentError("b_outside: :trades or :idle"))
+        b_outside in (:trades, :idle, :same_ship, :sea_loan) ||
+            throw(ArgumentError("b_outside: :trades, :idle, :same_ship or :sea_loan"))
         solo_ventures in (:one, :by_capital) || throw(ArgumentError("solo_ventures: :one or :by_capital"))
+        0 ≤ b_ride ≤ 1 || throw(ArgumentError("b_ride must lie in [0, 1]"))
+        sea_loan_load ≥ 0 || throw(ArgumentError("sea_loan_load must be ≥ 0"))
         new(μ, σ, Δt, T, ρ, xA0, xB0, kmin, a_trades, r0, nv, δ, w_out, jump_rate, recovery,
-            b_outside, solo_ventures)
+            b_outside, solo_ventures, b_ride, sea_loan_load)
     end
 end
 
@@ -132,6 +150,33 @@ function ventureB(rng::AbstractRNG, p::Params)
     g = exp((p.μ + p.δ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
     return g * jump(rng, p)
 end
+
+"""
+One venture managed by B, as its diffusion step and whether it was lost. The draws
+are those of `ventureB`, in the same order.
+"""
+function ventureB_parts(rng::AbstractRNG, p::Params)
+    g = exp((p.μ + p.δ - p.σ^2 / 2) * p.Δt + p.σ * sqrt(p.Δt) * randn(rng))
+    lost = p.jump_rate > 0 && rand(rng) < jump_prob(p)
+    return g, lost
+end
+
+"""
+`pooled`, also returning the first venture's diffusion step and whether it was lost
+(the ship B's own goods ride on under `:same_ship` and `:sea_loan`). The draws are
+those of `pooled`, in the same order.
+"""
+function pooled_parts(rng::AbstractRNG, p::Params)
+    g1, lost1 = ventureB_parts(rng, p)
+    s = g1 * (lost1 ? p.recovery : 1.0)
+    for _ in 2:p.nv
+        s += ventureB(rng, p)
+    end
+    return s / p.nv, g1, lost1
+end
+
+"Premium of the sea loan per unit borrowed: `sea_loan_load` times the fair premium."
+sea_premium(p::Params) = (q = jump_prob(p); p.sea_loan_load * q * (1 - p.recovery) / (1 - q))
 
 "Growth factor of a partnership's capital, managed by B, spread equally over nv ventures."
 function pooled(rng::AbstractRNG, p::Params)
@@ -284,8 +329,21 @@ function settle(c::Contract, xA, xB, rng, p)
     K      = KA + KB
     P      = K
     for _ in 1:c.term
-        P *= pooled(rng, p)
-        out > 0 && (out = p.b_outside === :trades ? alone(out, rng, p) : idle(out, p))
+        if p.b_outside === :same_ship || p.b_outside === :sea_loan
+            f, g1, lost1 = pooled_parts(rng, p)
+            P *= f
+            if out > 0
+                ride = p.b_ride * out
+                if p.b_outside === :same_ship
+                    out = idle(out - ride, p) + ride * g1 * (lost1 ? p.recovery : 1.0)
+                else                        # sea loan: his own wealth stays at home
+                    out = idle(out, p) + (lost1 ? 0.0 : ride * (g1 - 1 - sea_premium(p)))
+                end
+            end
+        else
+            P *= pooled(rng, p)
+            out > 0 && (out = p.b_outside === :trades ? alone(out, rng, p) : idle(out, p))
+        end
     end
     cB = KB / K
     G  = P - K
