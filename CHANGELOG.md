@@ -29,6 +29,13 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - **`:sea_loan`.** He ships goods bought with a sea loan of `b_ride` times his savings. The lender bears the wreck. On arrival he repays with `sea_loan_load` times the fair premium.
   - The new branches draw nothing unless chosen. All reference files reproduce byte for byte: the five short scripts were rerun on macOS, and `savings_settings.jl` on Linux. `test/equivalences.jl` gains a test set.
 
+- `scripts/same_ship.jl` and `reference/same_ship.csv` (49,160 rows): the fifth pre-registered analysis (`predictions/2026-12-13-same-ship.md`, committed in `e88bb9b` and `df618c5`).
+  - The working partner's own goods at home, on the comanda's ship (half or all of his savings), or shipped under a sea loan at the fair premium or three times it.
+  - The H0 cells reproduce the S1 rows of `reference/savings_settings.csv` exactly.
+  - Scored in `-SCORED.md`: six of seven hit; Brier ai 0.174, MS 0.202.
+  - Main result: goods on board and a share of loss are survivable apart and lethal together.
+  - A non-pre-registered diagnostic, given in the scoring file, finds that after the partnership dissolves the solo rule favours a poorer partner. That is added to open item 6.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).
