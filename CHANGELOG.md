@@ -16,6 +16,14 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - With the defaults the draws are those of 0.2.0. Every reference file reproduces byte for byte; seven were rerun to check. `test/equivalences.jl` gains a test set for both options.
 - Errata to `predictions/2026-12-13-calibrated-jumps-SCORED.md` and `-recalibrated-hazard-SCORED.md`. The closing of the agent-loss region at sea is produced by the working partner's savings running as a single venture of his own (`alone` in `settle(::Contract)`), not by the loss rule. Under the *Consolat* rule, which has no loss share, his survival falls with the hazard in the same way. The readings that rested on it are withdrawn, among them the investor's break-even shares, since the partner's ruin leaves the investor's capital idle. The scores stand.
 
+- `scripts/savings_settings.jl` and `reference/savings_settings.csv` (29,496 rows): the fourth pre-registered analysis (`predictions/2026-12-13-savings-settings.md`, `56813d9`). It is the first round with a forecast from the record (MS) beside one from the code (ai).
+  - Three settings for the working partner's savings: the 0.2.0 construction, savings idle during the partnership, and solo ventures set by capital.
+  - The S0 cells reproduce `reference/recalibrated_hazard.csv` exactly, across machines (macOS run, Linux reference).
+  - Scored in `-SCORED.md`: four of seven hit; Brier ai 0.236, MS 0.273.
+  - Main result: with his savings safe, outright loss narrows the share of loss a working partner can survive at sea (up to 0.19–0.25 at λ = 0.03, against up to 0.45–0.50 on land). It does not close it.
+  - The investor's break-even shares barely move across the settings and are reinstated for these cells.
+  - Running every script in `scripts/`, as CI does, now takes about 40 minutes on two cores.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).
