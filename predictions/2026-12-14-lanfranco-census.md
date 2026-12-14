@@ -36,6 +36,7 @@ A blind chat codes every act it finds to be a partnership (commenda, societas or
   - `agent`: the act obliges him to restore the capital whatever befalls it, for instance an unconditional promise to repay, or *salvum in terra*.
   - `shared`: loss divided between the parties, pro rata or in fixed shares.
 - **PC, whether the act treats total loss and partial loss or damage differently:** `yes | no | no-clause`.
+- **PCT and PCP, where PC = `yes`: who bears total loss, and who bears partial loss or damage:** each `investor | agent | shared | not-stated`.
 - **OG1, the trading party's own capital:** `joint-stock | alongside | both | none-carried | not-stated | .IL`, as defined in the first test (`HistorEE_codebooks/records/BUNDLE-README-own-goods-2026-12-14.md`).
 - **OG2, terrain:** `sea | land | not-stated`, as in the first test.
 - **Flags:** `not-a-partnership`, `duplicate` and the rest as in the first test.
@@ -69,12 +70,16 @@ The operator brief uses these definitions verbatim.
 
 **Q7. Goods alongside avoided where he bears loss at sea.** Among `sea` acts, the share alongside is lower where A than where not A. This is the first test's question. (Scored if there are at least 8 sea acts with A.)
 
+**Q8. Where total and partial loss are told apart, total loss stays off the agent.** In every act coded PC = `yes`, PCT = `investor`. (Scored if at least one act is coded PC = `yes`. Added on 2026-12-14, before the commit, after ai pointed out that Q6 scores the distinction whatever its direction; the time-average signature is the direction.)
+
 ## Probabilities
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 |
-|---|---|---|---|---|---|---|---|
-| ai (code) | 0.60 | 0.75 | 0.50 | 0.60 | 0.65 | 0.35 | 0.50 |
-| MS (record) | 0.70 | 0.85 | 0.65 | 0.50 | 0.50 | 0.80 | 0.65 |
+| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 |
+|---|---|---|---|---|---|---|---|---|
+| ai (code) | 0.60 | 0.75 | 0.50 | 0.60 | 0.65 | 0.35 | 0.50 | 0.70 |
+| MS (record) | 0.70 | 0.85 | 0.65 | 0.50 | 0.50 | 0.80 | 0.65 | 0.75 |
+
+Q8 was added after MS had given Q1–Q7, and after ai's Q1–Q7 had been shown to him; ai's Q8 was written before MS gave his.
 
 **ai's row is not blind to the record.** It was written after the first test, whose exploratory finding (loss on the agent on land, 6 of 24 at sea) this round tests. It was also written after reading Balard 1973, pp. 37–41 and 51, on Caffa: the societas maris reserved for large sums and prominent families, and the land "accomendacio sive societas" read as disguised loans. ai has read nothing of Lanfranco beyond its structure.
 
