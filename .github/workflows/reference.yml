@@ -17,6 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check out the coded record the record tests read
+        # scripts/own_goods_test.jl reads two files from HistorEE_codebooks/records/ and
+        # refuses any bytes but those it was written for, so the branch head is safe:
+        # records/ is append-only.
+        uses: actions/checkout@v4
+        with:
+          repository: michaelschiltz/HistorEE_codebooks
+          path: HistorEE_codebooks
+
       - uses: julia-actions/setup-julia@v2
         with:
           version: "1.13.5"
@@ -31,6 +40,8 @@ jobs:
 
       - name: Run every model
         # Every script in scripts/, so that a new model is checked without editing this file.
+        env:
+          HISTOREE_CODEBOOKS: ${{ github.workspace }}/HistorEE_codebooks
         run: |
           for f in scripts/*.jl; do
             echo "== $f"

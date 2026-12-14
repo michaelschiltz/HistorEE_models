@@ -43,6 +43,11 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - Scored in `-SCORED.md`: five of six hit. Brier ai 0.098; MS first reading 0.386, revised 0.110.
   - Main results: loss following contribution makes the agent's capital safe in the venture. Under the Catalan rule, where his capital sits does not help. Carrying his own goods aboard pays the typical agent over 25 years and leaves him poorer over a century.
 
+- `scripts/own_goods_test.jl`, `reference/own_goods_test.csv` and `reference/own_goods_test_acts.csv`: the seventh pre-registered analysis (`predictions/2026-12-14-own-goods-record-test.md`, `a2a1ecc`), and the first against the record rather than the model. It reads a blind coding of 91 items (90 acts) in HistorEE_codebooks (`records/INSTANCES-own-goods-2026-12-14.csv`) and the key that assigns them to the loss group and the comparison group. It refuses other bytes. No core change and no reference file moves.
+  - Scored in `-SCORED.md`: Brier ai 0.133, MS 0.172.
+  - Only five loss acts are at sea, so the pre-registered result is exploratory. Among sea acts, the agent's own goods travel alongside in 1 of 5 loss acts and 9 of 44 comparison acts (p = 0.73).
+  - Exploratory, not pre-registered: loss acts are mostly on land (shops, fixed premises, sums kept "salvas in terra"), 6 of 24 at sea where the terrain is stated against 46 of 49 comparison acts. This agrees with the model's land–sea division, but the frames may build it in. A pre-registered replication on unread acts is proposed in the scoring file.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).

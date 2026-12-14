@@ -1,0 +1,92 @@
+og_id,group,own_capital_state,terrain_state,exposed,in_sample,reason
+OG-01,N,not-stated,sea,false,true,
+OG-02,N,not-stated,sea,false,true,
+OG-03,N,none-carried,sea,false,true,
+OG-04,N,alongside,not-stated,true,false,terrain not-stated
+OG-05,N,alongside,not-stated,true,false,terrain not-stated
+OG-06,N,not-stated,sea,false,true,
+OG-07,L,alongside,not-stated,true,false,terrain not-stated
+OG-08,N,not-stated,sea,false,true,
+OG-09,N,not-stated,sea,false,true,
+OG-10,N,not-stated,sea,false,true,
+OG-11,N,alongside,sea,true,true,
+OG-12,N,not-stated,sea,false,true,
+OG-13,N,not-stated,sea,false,true,
+OG-14,N,alongside,sea,true,true,
+OG-15,N,alongside,sea,true,true,
+OG-16,L,not-stated,land,false,false,terrain land
+OG-17,L,joint-stock,land,false,false,terrain land
+OG-18,L,not-stated,not-stated,false,false,terrain not-stated
+OG-19,N,not-stated,sea,false,false,not-a-partnership
+OG-20,L,joint-stock,land,false,false,terrain land
+OG-21,N,not-stated,sea,false,true,
+OG-22,L,joint-stock,land,false,false,terrain land
+OG-23,L,not-stated,land,false,false,terrain land
+OG-24,N,not-stated,sea,false,true,
+OG-25,L,joint-stock,land,false,false,terrain land
+OG-26,N,none-carried,sea,false,true,
+OG-27,L,alongside,sea,true,true,
+OG-28,N,not-stated,sea,false,true,
+OG-29,N,not-stated,sea,false,true,
+OG-30,N,alongside,not-stated,true,false,terrain not-stated
+OG-31,N,not-stated,sea,false,true,
+OG-32,N,not-stated,sea,false,true,
+OG-33,N,not-stated,land,false,false,terrain land
+OG-34,L,not-stated,land,false,false,terrain land
+OG-35,N,not-stated,not-stated,false,false,terrain not-stated
+OG-36,N,not-stated,sea,false,true,
+OG-37,N,not-stated,sea,false,true,
+OG-38,N,not-stated,sea,false,true,
+OG-39,L,joint-stock,land,false,false,terrain land
+OG-40,N,not-stated,sea,false,true,
+OG-41,N,alongside,sea,true,true,
+OG-42,N,not-stated,sea,false,true,
+OG-43,N,not-stated,sea,false,true,
+OG-44,N,not-stated,land,false,false,terrain land
+OG-45,N,not-stated,sea,false,true,
+OG-46,N,none-carried,not-stated,false,false,terrain not-stated
+OG-47,N,not-stated,sea,false,true,
+OG-48,L,none-carried,sea,false,true,
+OG-49,L,not-stated,sea,false,true,
+OG-50,N,not-stated,sea,false,true,
+OG-51,L,not-stated,land,false,false,terrain land
+OG-52,N,not-stated,sea,false,true,
+OG-53,N,joint-stock,not-stated,false,false,terrain not-stated
+OG-54,N,not-stated,sea,false,true,
+OG-55,N,not-stated,sea,false,true,
+OG-56,N,not-stated,not-stated,false,false,terrain not-stated
+OG-57,N,not-stated,sea,false,true,
+OG-58,N,not-stated,sea,false,true,
+OG-59,L,joint-stock,land,false,false,terrain land
+OG-60,L,not-stated,sea,false,true,
+OG-61,N,not-stated,sea,false,true,
+OG-62,N,alongside,sea,true,true,
+OG-63,N,alongside,sea,true,true,
+OG-64,L,joint-stock,land,false,false,terrain land
+OG-65,L,not-stated,not-stated,false,false,terrain not-stated
+OG-66,N,alongside,not-stated,true,false,terrain not-stated
+OG-67,N,not-stated,land,false,false,terrain land
+OG-68,N,alongside,sea,true,true,
+OG-69,L,not-stated,land,false,false,terrain land
+OG-70,N,alongside,sea,true,true,
+OG-71,L,joint-stock,land,false,false,terrain land
+OG-72,L,joint-stock,sea,false,true,
+OG-73,N,not-stated,sea,false,true,
+OG-74,N,not-stated,sea,false,true,
+OG-75,N,not-stated,not-stated,false,false,terrain not-stated
+OG-76,N,alongside,not-stated,true,false,terrain not-stated
+OG-77,L,not-stated,land,false,false,duplicate (ruling 3)
+OG-78,L,not-stated,land,false,false,terrain land
+OG-79,L,not-stated,sea,false,false,not-a-partnership
+OG-80,N,not-stated,sea,false,false,not-a-partnership
+OG-81,L,joint-stock,not-stated,false,false,terrain not-stated
+OG-82,N,not-stated,sea,false,true,
+OG-83,N,not-stated,not-stated,false,false,terrain not-stated
+OG-84,L,joint-stock,land,false,false,terrain land
+OG-85,L,not-stated,land,false,false,terrain land
+OG-86,L,not-stated,not-stated,false,false,not-a-partnership
+OG-87,L,not-stated,not-stated,false,false,not-a-partnership
+OG-88,L,not-stated,land,false,false,terrain land
+OG-89,N,not-stated,sea,false,true,
+OG-90,N,alongside,sea,true,true,
+OG-91,L,joint-stock,land,false,false,terrain land

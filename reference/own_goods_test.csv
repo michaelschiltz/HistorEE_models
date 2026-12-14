@@ -1,0 +1,5 @@
+variant,scored,nL_sea,xL_exposed,aL,nN_sea,xN_exposed,aN,p_fisher_one_sided
+as-coded,true,5,1,0.2,44,9,0.2045,0.7333
+V1,false,5,1,0.2,44,7,0.1591,0.8179
+V2,false,5,1,0.2,44,11,0.25,0.6442
+V1+V2,false,5,1,0.2,44,9,0.2045,0.7333
