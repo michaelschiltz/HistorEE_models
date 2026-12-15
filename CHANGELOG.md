@@ -52,6 +52,7 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - Scored in `-SCORED.md`: Q2–Q5 hit, Q1 and Q6 miss, Q7 and Q8 not scored. Brier ai 0.180, MS 0.296.
   - Main result: the loss falls on the agent in 13 of 455 acts. That is 1 of 363 sea acts and 7 of 34 land acts (p = 1.4 × 10⁻⁷), the land acts being shops and local trade under a guarantee formula. No act in the sample tells total loss from partial loss; only the two sea loans do, and they are not partnerships.
   - OG1 is scored as coded. The readings R1 and R2 of the codebooks' rulings are reported beside Q5 and Q7 and move no outcome.
+  - The input check accepts the LF form of the three instance files when its CRLF form has the quoted hash. The coders wrote CRLF, the codebooks store LF, and CI checks out LF (HistorEE_codebooks `records/CORRECTIONS-lanfranco-census-line-endings-2026-12-15.md`). No count changes.
 
 ## 0.2.0 — 2026-12-13
 

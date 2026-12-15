@@ -86,9 +86,18 @@ function readcsv(path)
     [Dict(zip(hdr, r)) for r in rows[2:end]]
 end
 
+# The coders wrote CRLF (Python's csv default); HistorEE_codebooks stores text as LF
+# (.gitattributes), so a fresh checkout, as in CI, holds the LF form. The hashes above are
+# of the files as the coders wrote them; the LF bytes are accepted when their CRLF form
+# has that hash, a round trip that is exact for these files (no lone CR or LF).
+# Added 2026-12-15, after the first CI run on a fresh checkout; no count changes.
 function checkhash(path, want)
-    got = bytes2hex(sha256(read(path)))
-    got == want || error("$path has sha256 $got, not the $want this analysis was written for")
+    data = read(path)
+    got = bytes2hex(sha256(data))
+    got == want && return
+    lf = replace(String(copy(data)), "\r\n" => "\n")
+    crlf = occursin('\r', lf) ? "" : bytes2hex(sha256(replace(lf, "\n" => "\r\n")))
+    crlf == want || error("$path has sha256 $got (CRLF form $crlf), not the $want this analysis was written for")
 end
 
 "P(X <= x1) for X hypergeometric: x1 successes among n1 drawn, x1 + x2 in n1 + n2."
