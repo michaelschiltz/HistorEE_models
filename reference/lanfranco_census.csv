@@ -1,0 +1,13 @@
+question,reading,scored,x1,n1,x2,n2,p_fisher_one_sided,outcome
+Q1,as-coded,true,13,455,0,0,NA,false
+Q2,as-coded,true,1,363,7,34,0.0,true
+Q3,as-coded,true,1,363,7,34,0.0,true
+Q4,as-coded,true,0,358,0,0,NA,true
+Q5,as-coded,true,1,5,0,358,0.0138,true
+Q7,as-coded,false,0,1,197,362,0.4573,true
+Q5,R1,false,1,5,0,358,0.0138,true
+Q7,R1,false,0,1,325,362,0.1047,true
+Q5,R2,false,1,5,0,358,0.0138,true
+Q7,R2,false,0,1,13,362,0.9642,true
+Q6,as-coded,true,0,457,0,0,NA,false
+Q8,as-coded,false,0,0,0,0,NA,false

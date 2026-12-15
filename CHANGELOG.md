@@ -48,6 +48,11 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - Only five loss acts are at sea, so the pre-registered result is exploratory. Among sea acts, the agent's own goods travel alongside in 1 of 5 loss acts and 9 of 44 comparison acts (p = 0.73).
   - Exploratory, not pre-registered: loss acts are mostly on land (shops, fixed premises, sums kept "salvas in terra"), 6 of 24 at sea where the terrain is stated against 46 of 49 comparison acts. This agrees with the model's land–sea division, but the frames may build it in. A pre-registered replication on unread acts is proposed in the scoring file.
 
+- `scripts/lanfranco_census.jl`, `reference/lanfranco_census.csv` and `reference/lanfranco_census_acts.csv`: the eighth pre-registered analysis (`predictions/2026-12-14-lanfranco-census.md`, `69367fc`), the second against the record and the replication the own-goods test proposed. It reads the blind census of Lanfranco's partnership acts in HistorEE_codebooks: three instance files (tomo I, tomo II, and a supplement of 96 acts the first frame left out, `records/CORRECTIONS-lanfranco-census-frame-2026-12-15.md`), 485 items, 457 in the sample. It refuses other bytes.
+  - Scored in `-SCORED.md`: Q2–Q5 hit, Q1 and Q6 miss, Q7 and Q8 not scored. Brier ai 0.180, MS 0.296.
+  - Main result: the loss falls on the agent in 13 of 455 acts. That is 1 of 363 sea acts and 7 of 34 land acts (p = 1.4 × 10⁻⁷), the land acts being shops and local trade under a guarantee formula. No act in the sample tells total loss from partial loss; only the two sea loans do, and they are not partnerships.
+  - OG1 is scored as coded. The readings R1 and R2 of the codebooks' rulings are reported beside Q5 and Q7 and move no outcome.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).
