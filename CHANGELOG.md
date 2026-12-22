@@ -71,6 +71,8 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - At the recorded 25% the loan is survivable in 0.881 of lives over 25 voyages. A check made after the fact gives 0.985 when the lender keeps the loan in proportion to the borrower's goods, so that verdict rests on the lender's behaviour.
   - No existing reference file moves. The script adds about a quarter of an hour of processor time to CI.
 
+- `src/second_start.jl` and `test/second_start.jl`: one investor with several travellers under the Genoese *societas* (two thirds and one third, profit halved), and what happens to a traveller who has lost his goods: he is dropped, lent his share again, or carries for a quarter of the profit. The terms come from Giovanni Scriba, with deed numbers in the file. Travellers spend half of their gains, a fitted figure. The core is unchanged and no reference file moves. CI runs the tests. No survival result has been computed with the new rule.
+
 - `src/compare.jl` and `test/compare.jl`: the arithmetic, with a design check that simulates whether a planned corpus could decide. The test reproduces the seven exact values of *K* printed in Jeffreys 1961, p. 433. CI runs it. No reference file changes.
 
 ## 0.2.0 — 2026-12-13

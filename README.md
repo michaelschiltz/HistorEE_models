@@ -12,11 +12,12 @@ The models are written in Julia, using only its standard library. They are the r
 HistorEE_models/
 ├── src/sharing_core.jl           parameters, venture returns, one `settle` method per sharing rule, and the general Contract
 ├── src/doctrine.jl               reads doctrine/regions.csv: which contracts each tradition permits, and how it enforces the rest
+├── src/second_start.jl           one investor with several travellers, and what happens to a traveller who has lost his goods
 ├── src/compare.jl                compares stated accounts on the same coded deeds (predictions/METHOD-comparing-accounts.md)
 ├── doctrine/regions.csv          provisional doctrinal regions, with locators; only rows read on the page are active
 ├── calibration/                  sources for calibration (premiums and losses at sea), with page locators; data only
 ├── predictions/                  predictions committed before an analysis is run, their scoring, and the method for comparing accounts
-├── test/                         the Contract reproduces the special rules; the doctrine file parses and says what the notes say; the comparison reproduces Jeffreys's table
+├── test/                         the Contract reproduces the special rules; the doctrine file parses and says what the notes say; the comparison reproduces Jeffreys's table; the second start agrees with cases worked by hand
 ├── scripts/
 │   ├── pooling_peters_adamou.jl  check against Peters & Adamou: time-average growth of N pooled agents
 │   ├── sharing_rules.jl          two partners under each rule: individuals, institution, brother/stranger communities

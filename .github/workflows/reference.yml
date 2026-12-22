@@ -38,6 +38,7 @@ jobs:
           julia --project=. test/equivalences.jl
           julia --project=. test/doctrine.jl
           julia --project=. test/compare.jl
+          julia --project=. test/second_start.jl
 
       - name: Run every model
         # Every script in scripts/, so that a new model is checked without editing this file.
