@@ -57,13 +57,15 @@ An account enters a test only when its rates are derived from its own literature
 - **Two accounts that coincide in the deeds cannot be separated.** If every land deed uses a guarantee formula and no sea deed does, terrain and genre make the same prediction. The number of deeds in each cell of formula by terrain is reported at step 3, from the parts of the deed that do not state the loss.
 - **One notary is one notary.** Deeds from one cartulary share a hand. A result is stated for that cartulary, and each further cartulary is scored separately from the original sealed accounts. The values of K are not multiplied across cartularies.
 - **The unit is the act.** Acts between the same parties on the same day count once.
+- **A silent deed is not scored.** K is computed only on deeds that state who bears the loss in question. Silence does not show that the investor bore it: custom or statute may have settled the matter. Silent deeds are counted and reported for every cell, with the default rule that applied where it is known. The number planned in step 3 is the number of deeds expected to state the clause, not the size of the corpus.
+- **Stated deeds may be the exceptions.** Parties have most reason to write a clause when they depart from custom. A result therefore holds for deeds that state the clause, and is not extended to the silent ones.
 - **No evidence is used twice.** Deeds that helped to set an account's rates cannot test it. This excludes Lanfranco, Cassinese, Scriba, Amalric, the Madurell census, and the Venetian, Seville and Geniza deeds already coded. It also excludes the deeds behind the information account's figures: Venice 1021–1261 and Venetian Crete 1278–1400.
 - **No *p*-value decides anything.** The counts are always printed, so anyone can compute one.
 - **Any change after the seal is listed in the scoring file with its reason.**
 
 ## An example with invented numbers
 
-Suppose one account holds that the clause occurs in 2% of sea deeds and 30% of land deeds, and another that it occurs in 10% of both. Each belief is worth 20 deeds. The deeds then show 1 in 60 at sea and 9 in 30 on land.
+Suppose that, among deeds that state who bears the loss, one account expects it to fall on the working partner in 2% of sea deeds and 30% of land deeds, and another expects 10% in both. Each belief is worth 20 deeds. The deeds then show 1 in 60 at sea and 9 in 30 on land.
 
 | Beliefs worth | K, first against second | K, first against open |
 |---|---|---|
@@ -99,6 +101,8 @@ Only the last corpus is large enough.
 ## Amendments
 
 **2026-12-22, before any test was designed.** The clause "loss on the working partner" was split into peril and commercial loss. Reading Williamson and González de Lara showed that their account explains who bears commercial loss, while peril falls on the investor in loans and share contracts alike: of 760 Cretan contracts of 1303–1351, one puts it on the agent (Williamson 2002, 15). The first version said that "hazard moves them away from sharing risk", which holds only for commercial risk. The Venetian and Cretan deeds behind their figures were added to the excluded evidence, and "watched" trade must now be coded from outside the contract.
+
+**2026-12-22, second amendment, before any test was designed.** Two rules on silent deeds were added. In Lanfranco, 361 of 363 sea acts and 27 of 34 land acts say nothing about who bears the loss, so the share of all acts that put loss on the agent mostly measures silence.
 
 ## References
 
