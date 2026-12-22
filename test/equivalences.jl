@@ -176,3 +176,27 @@ end
     @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; b_ride = 1.5)
     @test_throws ArgumentError Params(0.05, 0.3, 1.0, 100.0, 0.1; sea_loan_load = -1.0)
 end
+
+@testset "the sea loan of the deeds: MaritimeLoan" begin
+    P(; μ = 0.05, σ = 0.3, kw...) = Params(μ, σ, 1.0, 100.0, 0.1; xB0 = 0.2, a_trades = false, kw...)
+    # a certain wreck: the debt is discharged, B's goods at home are untouched
+    @test settle(MaritimeLoan(0.25, 1.0), 1.0, 0.2, Xoshiro(21), P(jump_rate = 1e9, nv = 1)) == (0.8, 0.2)
+    # no swings and no wreck: A gets loan and premium exactly, B the rest
+    a, b = settle(MaritimeLoan(0.25, 1.0), 1.0, 0.2, Xoshiro(22), P(μ = 0.4, σ = 0.0, nv = 1))
+    @test a ≈ 0.8 + 0.2 * 1.25 && b ≈ 0.2 + 0.2 * (exp(0.4) - 1.25)
+    # goods arrive and sell badly: B makes up the shortfall, unlike under SeaLoan
+    p = P(μ = log(0.9), σ = 0.0, nv = 1)
+    a, b = settle(MaritimeLoan(0.25, 1.0), 1.0, 0.2, Xoshiro(23), p)
+    @test a ≈ 0.8 + 0.25 && b ≈ 0.2 - 0.2 * (1.25 - 0.9)
+    # a shortfall beyond his goods leaves him nothing, and A bears the remainder
+    a, b = settle(MaritimeLoan(0.25, 5.0), 1.0, 0.2, Xoshiro(24), P(μ = log(0.5), σ = 0.0, nv = 1))
+    @test b == 0.0 && a ≈ 0.5 + 0.2
+    # nothing is created or destroyed: loan's proceeds, plus what stayed at home
+    for nv in (1, 3), s in 1:500
+        q = P(jump_rate = 0.3, recovery = 0.5, nv = nv)
+        a, b = settle(MaritimeLoan(0.25, 3.0), 1.0, 0.2, Xoshiro(s), q)
+        @test a ≥ 0 && b ≥ 0 && a + b ≈ 0.4 + 0.2 + 0.6 * pooled(Xoshiro(s), q)
+    end
+    @test_throws ArgumentError MaritimeLoan(-0.1, 1.0)
+    @test_throws ArgumentError MaritimeLoan(0.1, -1.0)
+end

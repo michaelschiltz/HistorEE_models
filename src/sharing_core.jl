@@ -34,10 +34,35 @@ end
 "Sea loan (bottomry), stylised: A lends B up to λ times B's wealth. If the venture
 does not lose money (pool factor ≥ 1) B repays the loan with premium q; if it loses,
 A recovers only the loan's share of what survives, with no premium. The lender bears
-the downside on the capital lent; the borrower pays the premium out of the upside."
+the downside on the capital lent; the borrower pays the premium out of the upside.
+This is not the contract of the medieval deeds, in which the lender bears shipwreck and
+seizure but not poor sales: for that, see `MaritimeLoan`."
 struct SeaLoan <: SharingRule
     q::Float64
     λ::Float64
+end
+
+"""
+    MaritimeLoan(π, λ)
+
+The sea loan of the Venetian deeds (González de Lara 2000, 242–243; 2011, 119 n. 2).
+A lends B up to λ times B's own goods, in equal parts on each of the `nv` ships.
+
+- A ship that is lost discharges its part of the debt. What is saved goes to A.
+- A ship that arrives makes its part due in full, with the premium π per voyage,
+  however the goods sell. B keeps the surplus or makes up the shortfall from his own
+  goods, which stay at home (idle). If they do not suffice, A takes what there is and
+  bears the rest.
+
+One period is one voyage. A's capital not lent stays with A.
+"""
+struct MaritimeLoan <: SharingRule
+    π::Float64
+    λ::Float64
+    function MaritimeLoan(π, λ)
+        π ≥ 0 && λ ≥ 0 || throw(ArgumentError("the premium and the loan ratio must be ≥ 0"))
+        new(π, λ)
+    end
 end
 
 label(::Solo)          = "solo"
@@ -46,6 +71,7 @@ label(s::ProfitShare)  = @sprintf("profit %g:%g, losses pro rata", round(100 * s
 label(::Leonine)       = "leonine (A gains, B losses)"
 label(d::Debt)         = @sprintf("fixed claim r=%g, loan<=%gx", d.r, d.λ)
 label(s::SeaLoan)      = @sprintf("sea loan q=%g, loan<=%gx", s.q, s.λ)
+label(s::MaritimeLoan) = @sprintf("maritime loan premium=%g, loan<=%gx", s.π, s.λ)
 
 """
 Model parameters. The first five are positional; the rest are keywords whose
@@ -262,6 +288,24 @@ function settle(s::SeaLoan, xA, xB, rng, p)
     paid = R ≥ 1 ? loan * exp(s.q * p.Δt) : loan * R
     xB′  = (xB + loan) * R - paid
     return xB′ ≥ 0 ? (own′ + paid, xB′) : (own′ + paid + xB′, 0.0)
+end
+
+function settle(s::MaritimeLoan, xA, xB, rng, p)
+    loan = min(xA, s.λ * xB)
+    ℓ    = loan / p.nv                       # the sum sent on each ship
+    got, net = 0.0, 0.0                      # what A is due; B's surplus or shortfall
+    for _ in 1:p.nv
+        g, lost = ventureB_parts(rng, p)
+        if lost
+            got += ℓ * g * p.recovery
+        else
+            got += ℓ * (1 + s.π)
+            net += ℓ * (g - (1 + s.π))
+        end
+    end
+    own′ = aloneA(xA - loan, rng, p)
+    xB′  = idle(xB, p) + net
+    return xB′ ≥ 0 ? (own′ + got, xB′) : (own′ + got + xB′, 0.0)
 end
 
 # --- the general contract ---------------------------------------------------------
