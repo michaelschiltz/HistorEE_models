@@ -57,6 +57,8 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 - README: a section "How we test". It sets out the two forecasters, the Brier scores and the four-case reading, explains the Monte Carlo runs and the difference between ensemble and time averages, says what the scores do and do not show (the method is not Bayesian updating), and gives the state of the evidence after eight analyses. No code or reference file changes.
 
+- README: "How we test" gains a subsection on where the method comes from (Jeffreys, de Finetti, Spencer Brown, Jaynes, Tucker), with page references and the points on which these authors disagree.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).
