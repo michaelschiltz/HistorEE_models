@@ -76,6 +76,7 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - Scored in `-SCORED.md`: all six answers were yes. Brier ai 0.129, MS 0.165 over the five items both answered.
   - Main result: a second start raises the share of travellers who end with at least half their first share from 0.459 to 0.606 (lent his share) or 0.673 (carries for a quarter). Taking a man back for a quarter costs the investor almost nothing; lending to him costs about a tenth of his median final money.
   - Whether the loan sinks more men than it saves depends on the settings: it does in the main case, and in only 37 of 324.
+  - Erratum in `-SCORED.md`: of the two men behind the loan, one (Pulpo) was already on his investor's credit in 1157, and the money of 1160 came from third parties. The scores stand.
   - No existing reference file moves.
 
 - `src/compare.jl` and `test/compare.jl`: the arithmetic, with a design check that simulates whether a planned corpus could decide. The test reproduces the seven exact values of *K* printed in Jeffreys 1961, p. 433. CI runs it. No reference file changes.

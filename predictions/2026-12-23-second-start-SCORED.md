@@ -98,3 +98,15 @@ Over the 324 settings with five or ten men and nothing saved from a wreck (ten m
 - **It does not explain Vento.** In the main case the quarter would have served him and his men better by the end, so in this model the loan needs another reason: interest hidden in the sum, family, an older debt to recover, or a wish to restore a partner quickly. The model has the loan without interest, which understates what he may have earned.
 - Whether a second start was usual, or whether men who were dropped could find another investor.
 - `living` = 0.5 is fitted to the 21 travellers. With nothing spent, recovery more than doubles.
+
+## Erratum, 2026-12-23 (after `8b7827d`): the historical basis of the loan
+
+The scores above stand: they were forecasts of the model's output, and the output is as reported. What changes is what the case "lent his share" can claim from the record. The deeds are in Giovanni Scriba, vol. I; the first was found only after the run.
+
+- **Baldo Pulpo is not a clear second start.** On 28 May 1157, three days after he put £75 into trade, he and his wife promised to repay whatever Guglielmo Vento took up to pay their debts (CLXXXII, pp. 96–97). He was already on Vento's credit, and part of the £75 may have been borrowed. His case is standing credit. Only the viscount's still reads as a man taken up again, and his earlier debts are unknown.
+- **The money of 1160 came from third parties.** Vento took up goods from two sellers, £54 in all, for which the two men were to pay (DCCXIX–DCCXX, pp. 388–389). The model has the investor lend from his own money at once. In the deeds he pays only if his man fails. The cost reported under Q5 therefore falls too early, and is probably somewhat too high.
+- **Withdrawn:** the remark in "What the run does not show" that a loan without interest "understates what he may have earned". No deed shows Vento earning interest from these men.
+
+**What this does to the forecasts.** Q1 and Q2 were labelled historical on the strength of two men. They now rest on one. The brief from which MS forecast gave Pulpo's debt as beginning in 1158 and did not mention the promise of 1157, because ai had not found it. His probabilities were therefore set on an incomplete record, and are kept as given.
+
+Not affected: the comparison of the three cases, the counts over the 324 settings, and Q3, Q4 and Q6 as results of the model. No code or reference file changes.
