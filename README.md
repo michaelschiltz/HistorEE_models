@@ -12,10 +12,11 @@ The models are written in Julia, using only its standard library. They are the r
 HistorEE_models/
 ├── src/sharing_core.jl           parameters, venture returns, one `settle` method per sharing rule, and the general Contract
 ├── src/doctrine.jl               reads doctrine/regions.csv: which contracts each tradition permits, and how it enforces the rest
+├── src/compare.jl                compares stated accounts on the same coded deeds (predictions/METHOD-comparing-accounts.md)
 ├── doctrine/regions.csv          provisional doctrinal regions, with locators; only rows read on the page are active
 ├── calibration/                  sources for calibration (premiums and losses at sea), with page locators; data only
-├── predictions/                  predictions committed before an analysis is run, and their scoring
-├── test/                         the Contract reproduces the special rules; the doctrine file parses and says what the notes say
+├── predictions/                  predictions committed before an analysis is run, their scoring, and the method for comparing accounts
+├── test/                         the Contract reproduces the special rules; the doctrine file parses and says what the notes say; the comparison reproduces Jeffreys's table
 ├── scripts/
 │   ├── pooling_peters_adamou.jl  check against Peters & Adamou: time-average growth of N pooled agents
 │   ├── sharing_rules.jl          two partners under each rule: individuals, institution, brother/stranger communities
@@ -99,7 +100,7 @@ The analyses therefore report two things: the share of histories in which a part
 
 - **A Brier score grades the forecaster.** It does not test a hypothesis about history, and it does not measure the model's fit to the sources.
 - **Two kinds of outcome are scored.** In the first six analyses the outcome is the model's own output, so a hit shows that the model was understood. In the seventh (own goods) and eighth (Lanfranco) the outcome is a count of deeds. Only this second kind tests the model's implications against the record.
-- **The method is not Bayesian updating.** The probabilities are degrees of belief, but no prior is set over rival hypotheses, no likelihood is computed and no posterior results. A Bayesian comparison would give the survival account and a rival, such as Williamson's information rents, explicit probabilities for the same deeds, then update the odds between them as deeds are read (this is on the project's agenda).
+- **The method is not Bayesian updating.** The probabilities are degrees of belief, but no prior is set over rival hypotheses, no likelihood is computed and no posterior results. A Bayesian comparison would give the survival account and a rival, such as Williamson's information rents, explicit probabilities for the same deeds, then update the odds between them as deeds are read (this is on the project's agenda). The method for it is fixed in `predictions/METHOD-comparing-accounts.md` and applies from the ninth analysis; it has not yet been used on deeds.
 - **The forecasters are not independent.** MS helped to design the model. *ai* assembles the brief of evidence from which MS forecasts, and also does the scoring. The predictions, scripts and results are public so that others can check them.
 - **Evidence is not used twice without notice.** Sources that informed a forecast cannot later serve as an independent test, and any overlap is declared in the predictions file.
 

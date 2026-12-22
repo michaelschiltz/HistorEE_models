@@ -59,6 +59,9 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 - README: "How we test" gains a subsection on where the method comes from (Jeffreys, de Finetti, Spencer Brown, Jaynes, Tucker), with page references and the points on which these authors disagree.
 
+- `predictions/METHOD-comparing-accounts.md`: the method for testing the survival account against stated rivals on the same deeds, fixed before any such test is designed. It replaces the Fisher tests of the seventh and eighth analyses from the ninth on; those two stand as scored. No deed has been scored with it.
+- `src/compare.jl` and `test/compare.jl`: the arithmetic, with a design check that simulates whether a planned corpus could decide. The test reproduces the seven exact values of *K* printed in Jeffreys 1961, p. 433. CI runs it. No reference file changes.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).

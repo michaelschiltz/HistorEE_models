@@ -1,0 +1,89 @@
+# Comparing accounts on the same deeds: the method, fixed 2026-12-22
+
+This is the method for testing the survival account against its rivals on coded deeds. It is fixed before any such test is designed and applies from the ninth analysis on. The first eight analyses stand as they were scored. The arithmetic is in `src/compare.jl`, tested in `test/compare.jl`.
+
+Drafted by ai (claude-opus-5-6) at MS's request.
+
+## Why the method changes
+
+The seventh and eighth analyses tested the record with one-sided Fisher exact tests. A small *p*-value says that the pattern would be rare if terrain made no difference. It does not say which account of the pattern is better. In Lanfranco the terrain difference is large, and both the survival account and the genre account expect it, so the test could not decide between them.
+
+Jeffreys (1961, 385, 390–391) makes both points: a hypothesis can be rejected for failing to predict results that did not occur, and rejecting it is of little use without a stated alternative. The remedy is to compare how well stated accounts foretold the same deeds.
+
+## The measure
+
+Each account says, before the deeds are read, how likely the clause in question is in each kind of deed. Its score is the probability it gave to what the deeds then show. **K** is the ratio of two accounts' scores: how many times better one foretold the deeds than the other (Jeffreys 1961, ch. V and App. B).
+
+K also updates belief. The odds between two accounts after the deeds are the odds before, multiplied by K. That is Bayes' theorem. K is what the project publishes; readers can supply their own odds.
+
+## The accounts
+
+| Account | What it claims about loss on the working partner | Source to be read on the page |
+|---|---|---|
+| Survival | He carries loss where he can survive it, so less often where total loss is likely | the models here, with the calibration sources |
+| Information | Contracts follow what the investor can verify, and hazard moves them away from sharing risk | Williamson 1999, 2002; González de Lara |
+| Genre | The clause belongs to a drafting formula, and terrain matters only through the formula | the formularies and the notary's own practice |
+| Open | No claim: every rate is equally likely in every cell | none |
+
+The open account is a yardstick. If it foretells the deeds better than all the others, none of them explains the deeds.
+
+An account enters a test only when its rates are derived from its own literature, with page references. None is given here, because Williamson has not yet been read for this purpose.
+
+## The steps
+
+1. **Fix the clause and the cells.** A cell is a kind of deed, such as sea or land, or a formula within one of these. It must be recognisable without reading the loss clause.
+2. **State the accounts.** For each cell or group of cells, give a rate and how firmly it is held, expressed as the number of deeds the belief is worth. No rate may be 0 or 1, since a single deed would then refute the account. The rival's rates are set to make its best case, and are checked by someone other than ai.
+3. **Check that the test can decide.** `design()` simulates corpora of the planned size. The test goes ahead only if each account, were it true, would be found right at least 80 times in 100. If not, more deeds are needed or another question.
+4. **Seal.** Commit and push the clause, the cells, the accounts, the deeds to be read, the counting unit and the variants of step 6. MS and ai also forecast whether K will reach 10, and those forecasts are scored by Brier's rule as before.
+5. **Code blind**, by the codebooks' batch procedure.
+6. **Report** the counts, K for every pair of accounts, and K again with every belief held four times less firmly and four times more firmly.
+
+## The rules
+
+- **K of 10 or more decides; K of 1/10 or less decides the other way.** Between them the deeds have not decided, and the report says so. Jeffreys calls evidence beyond 10 strong (1961, 432). An account that is true is misled this far at most one time in ten.
+- **The result must hold in all three versions of step 6.** If the firmness of the beliefs changes the verdict, the deeds have not decided.
+- **The favoured account must also beat the open account.**
+- **Two accounts that coincide in the deeds cannot be separated.** If every land deed uses a guarantee formula and no sea deed does, terrain and genre make the same prediction. The number of deeds in each cell of formula by terrain is reported at step 3, from the parts of the deed that do not state the loss.
+- **One notary is one notary.** Deeds from one cartulary share a hand. A result is stated for that cartulary, and each further cartulary is scored separately from the original sealed accounts. The values of K are not multiplied across cartularies.
+- **The unit is the act.** Acts between the same parties on the same day count once.
+- **No evidence is used twice.** Deeds that helped to set an account's rates cannot test it. This excludes Lanfranco, Cassinese, Scriba, Amalric, the Madurell census, and the Venetian, Seville and Geniza deeds already coded.
+- **No *p*-value decides anything.** The counts are always printed, so anyone can compute one.
+- **Any change after the seal is listed in the scoring file with its reason.**
+
+## An example with invented numbers
+
+Suppose one account holds that the clause occurs in 2% of sea deeds and 30% of land deeds, and another that it occurs in 10% of both. Each belief is worth 20 deeds. The deeds then show 1 in 60 at sea and 9 in 30 on land.
+
+| Beliefs worth | K, first against second | K, first against open |
+|---|---|---|
+| 5 deeds | 1,078 | 7.7 |
+| 20 deeds | 2,190 | 32 |
+| 80 deeds | 2,936 | 71 |
+
+The first account beats the second in every version. Against the open account it falls short of 10 when its beliefs are held loosely, so under these rules **the deeds have not decided**.
+
+The same two accounts show what step 3 is for:
+
+| Deeds planned | Found right if the first is true | Found right if the second is true |
+|---|---|---|
+| 10 sea, 10 land | 49% | 31% |
+| 50 sea, 20 land | 80% | 65% |
+| 100 sea, 30 land | 87% | 81% |
+
+Only the last corpus is large enough.
+
+## What K does not show
+
+- **That the favoured account is true.** It foretold these deeds better than the rivals that were stated. An account nobody stated may do better still.
+- **Why the parties wrote the clause.** A rule that improves survival may have been adopted for another reason.
+- **Anything beyond the kind of deed that was read.**
+
+## To settle before the ninth analysis
+
+1. Read Williamson (1999, 2002) and González de Lara on the page, and derive the information account's rates from them.
+2. Choose a corpus not yet read by the project, with deeds in enough cells of formula by terrain.
+3. Name the person who checks the rival's rates.
+
+## Reference
+
+Jeffreys, H. 1961. *Theory of Probability*. 3rd ed. Oxford: Clarendon Press.
