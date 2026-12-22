@@ -68,7 +68,7 @@ An analysis that tests a hypothesis about doctrine (for instance, that a traditi
 The method is pre-registered simulation with scored forecasts. Each analysis goes through four steps:
 
 1. **Forecast.** Yes/no predictions are written down with a probability for each, then committed and pushed before the analysis script exists. Two forecasters answer from different evidence. *ai* (Claude, the assistant that writes the code) forecasts from the logic of the model. *MS* (Michael Schiltz) forecasts from the historical record, reading a practice that held as a sign that it could be survived.
-2. **Run.** The script runs. In a model analysis, it puts contract terms through thousands of random histories and reports each partner's survival and growth. In an analysis against the record, it counts deeds that were coded blind in `HistorEE_codebooks`.
+2. **Run.** The script runs. In a model analysis, it puts contract terms through thousands of random histories and reports each partner's survival and growth. These are Monte Carlo simulations: each history is one random sample path, and ruin along it is final. In an analysis against the record, it counts deeds that were coded blind in `HistorEE_codebooks`.
 3. **Score.** Each forecast gets a Brier score: the mean squared gap between the stated probabilities and the outcomes (1 for yes, 0 for no). Lower is better, and answering 0.5 throughout scores 0.25.
 4. **Diagnose.** The two forecasts are read together, by which side of 0.5 each fell on:
 
@@ -80,6 +80,20 @@ The method is pre-registered simulation with scored forecasts. Each analysis goe
 | wrong | wrong | Nobody foresaw the result, and it says nothing about agreement. |
 
 The procedure settled over the first rounds. The first has probabilities from MS alone, and the paired forecasts from code and record begin with the fourth (`predictions/2026-12-13-savings-settings.md`).
+
+### Averages across histories and along one
+
+Wealth that grows by multiplication has two different growth rates. The *ensemble average* gives the rate at which mean wealth grows, taken across many parallel histories. The *time average* is the rate at which wealth grows along a single history in the long run; a history of finite length estimates it. Where the two differ, growth is non-ergodic, and the first says little about what any one partner lives through.
+
+Take a venture whose expected value grows at 5% a year, with yearly swings of 20% and no total losses. After a century:
+
+- average wealth across histories has multiplied about 148 times;
+- the median history has multiplied about 20 times, which is growth of 3% a year;
+- only about one history in six ends above the average.
+
+The average is carried by a few very fortunate histories, and no merchant can live in several at once. A merchant has one career, in which each year starts from what the last one left. Ruin sharpens the difference: an average across histories can keep growing while many of the partners in it are already ruined.
+
+The analyses therefore report two things: the share of histories in which a partner survives, and the median of the growth rates measured along each history. Both use many histories, but only to estimate what happens to a single partner. Neither averages wealth across histories. The distinction and its application to pooling are those of Peters and Adamou (see "Related work" below), and `scripts/pooling_peters_adamou.jl` checks the code against their result.
 
 ### What the scores do and do not show
 
