@@ -1,6 +1,6 @@
 # Predictions: a second start for the ruined traveller, 2026-12-23
 
-Written before any life has been run with `src/second_start.jl`. **This file is committed and pushed, so that the research-ledger anchors it, before `scripts/second_start.jl` exists.** The rule and its tests are committed before it. It is not edited after that commit. The scoring goes in `2026-12-23-second-start-SCORED.md`.
+Written before any life has been run with `src/second_start.jl`. **This file is committed and pushed, so that the research-ledger anchors it, before `scripts/second_start.jl` exists.** The rule, its tests and this file with ai's probabilities were committed together in `8a67af3`; MS's probabilities were added in the next commit. It is not edited after that. The scoring goes in `2026-12-23-second-start-SCORED.md`.
 
 *ai* (claude-opus-5-6) forecasts from the code, and MS from the record brief given in conversation on 2026-12-23. ai's probabilities were written in before MS gave his, and MS was asked not to read them first.
 
@@ -77,7 +77,9 @@ All with five men, one to a ship, λ = 0.03, nothing saved, growth 0.05, σ = 0.
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 |
 |---|---|---|---|---|---|---|
 | ai (code) | 0.42 | 0.93 | 0.50 | 0.82 | 0.75 | 0.85 |
-| MS (record) | | | | | | |
+| MS (record) | 0.50 | 0.65 | 0.70 | 0.60 | — | 0.55 |
+
+MS skipped Q5, which is model-only, as he was told he could. The two forecasters are compared on the other five; ai's score is also given over all six.
 
 ## Declarations
 
