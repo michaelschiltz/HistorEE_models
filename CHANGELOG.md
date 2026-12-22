@@ -55,6 +55,8 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - OG1 is scored as coded. The readings R1 and R2 of the codebooks' rulings are reported beside Q5 and Q7 and move no outcome.
   - The input check accepts the LF form of the three instance files when its CRLF form has the quoted hash. The coders wrote CRLF, the codebooks store LF, and CI checks out LF (HistorEE_codebooks `records/CORRECTIONS-lanfranco-census-line-endings-2026-12-15.md`). No count changes.
 
+- README: a section "How we test". It sets out the two forecasters, the Brier scores and the four-case reading, says what the scores do and do not show (the method is not Bayesian updating), and gives the state of the evidence after eight analyses. No code or reference file changes.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).

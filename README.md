@@ -63,6 +63,40 @@ Doctrine enters as regions: what each tradition permits the terms of a contract 
 
 An analysis that tests a hypothesis about doctrine (for instance, that a tradition's permitted region is the one compatible with survival at its trade's venture risk) is preceded by a predictions file in `predictions/`, committed and pushed before the analysis script exists, so that the research-ledger anchors it. The file is not edited afterwards; the scoring goes in a separate file. Results the author had already seen are disclosed and not counted.
 
+## How we test
+
+The method is pre-registered simulation with scored forecasts. Each analysis goes through four steps:
+
+1. **Forecast.** Yes/no predictions are written down with a probability for each, then committed and pushed before the analysis script exists. Two forecasters answer from different evidence. *ai* (Claude, the assistant that writes the code) forecasts from the logic of the model. *MS* (Michael Schiltz) forecasts from the historical record, reading a practice that held as a sign that it could be survived.
+2. **Run.** The script runs. In a model analysis, it puts contract terms through thousands of random histories and reports each partner's survival and growth. In an analysis against the record, it counts deeds that were coded blind in `HistorEE_codebooks`.
+3. **Score.** Each forecast gets a Brier score: the mean squared gap between the stated probabilities and the outcomes (1 for yes, 0 for no). Lower is better, and answering 0.5 throughout scores 0.25.
+4. **Diagnose.** The two forecasts are read together, by which side of 0.5 each fell on:
+
+| Forecast from the record | Forecast from the code | Reading |
+|---|---|---|
+| right | right | The model agrees with the record as MS reads it, and its author foresaw the result. |
+| wrong | right | Model and record part. The model has a defect, the record has a gap, or the record was misread. |
+| right | wrong | The record anticipated something in the model that its author did not foresee. |
+| wrong | wrong | Nobody foresaw the result, and it says nothing about agreement. |
+
+The procedure settled over the first rounds. The first has probabilities from MS alone, and the paired forecasts from code and record begin with the fourth (`predictions/2026-12-13-savings-settings.md`).
+
+### What the scores do and do not show
+
+- **A Brier score grades the forecaster.** It does not test a hypothesis about history, and it does not measure the model's fit to the sources.
+- **Two kinds of outcome are scored.** In the first six analyses the outcome is the model's own output, so a hit shows that the model was understood. In the seventh (own goods) and eighth (Lanfranco) the outcome is a count of deeds. Only this second kind tests the model's implications against the record.
+- **The method is not Bayesian updating.** The probabilities are degrees of belief, but no prior is set over rival hypotheses, no likelihood is computed and no posterior results. A Bayesian comparison would give the survival account and a rival, such as Williamson's information rents, explicit probabilities for the same deeds.
+- **The forecasters are not independent.** MS helped to design the model. *ai* assembles the brief of evidence from which MS forecasts, and also does the scoring. The predictions, scripts and results are public so that others can check them.
+- **Evidence is not used twice without notice.** Sources that informed a forecast cannot later serve as an independent test, and any overlap is declared in the predictions file.
+
+### Where this stands after eight analyses (December 2026)
+
+Over the 46 predictions that both forecasters gave and that were scored (analyses two to eight), the mean Brier score is 0.155 for *ai* and 0.254 for MS. With so few predictions, MS's score cannot be told apart from the 0.25 of answering 0.5 throughout. It is also sensitive to the sixth analysis, whose setting MS reported having misread: these figures use his first answers there, the only ones given before he saw *ai*'s. Without that analysis the scores are 0.164 and 0.234 over 40 predictions. With his revised answers, which are not independent of *ai*'s, MS's score over all 46 is 0.218. The order of the two forecasters is the same in each case.
+
+The two tests against the record do not yet confirm the model. The own-goods test had too few loss acts at sea to decide anything. In Lanfranco's cartulary the agent bears or shares the loss in 1 of 363 sea acts and 7 of 34 land acts, the direction the survival account predicts. Six of the seven land acts, however, turn on guarantee clauses or a promise to repay, so the kind of contract may explain the pattern as well as the risk does.
+
+Each scoring file in `predictions/` (`-SCORED.md`) quotes its predictions verbatim, reports the misses, and carries any later erratum. Readings that did not hold up are withdrawn there, and the scores stand.
+
 ## Relation to HistorEE_codebooks
 
 The models are kept out of `HistorEE_codebooks` on purpose. That repository's blind bundles are cut from its whole tree, and these models state hypotheses about which contract forms ruin which partner, which is the kind of prior a blind coder must not hold. Nothing from this repository goes into a blind bundle, and a blind coder does not consult this repository during a batch. In the other direction, when the models come to read coded forms, they will read a pinned release of the codebooks, cited by its DOI.
