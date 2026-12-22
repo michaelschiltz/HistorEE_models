@@ -30,7 +30,7 @@ A sea loan puts peril on the investor and commercial loss on the working partner
 | Account | Peril | Commercial loss | Sources |
 |---|---|---|---|
 | Survival | He carries it where he can survive it, so less often where total loss is likely | No claim yet: it has to come from a model run | the models here, with the calibration sources |
-| Information | It lies with the investor wherever it can be proved, whatever the terrain | It falls on the working partner, by a fixed repayment, where the investor cannot check his report; otherwise the investor bears or shares it | Williamson 1999, 50, 55; 2002, 4–6, 15; 2019, 176–178, 197, 200; González de Lara 2000, 101–108; 2011, 111–112, 117 |
+| Information | It lies with the investor wherever it can be proved, whatever the terrain. This is González de Lara's claim; Williamson assumes that the investor bears peril and does not explain it (1999, 10, 21) | It falls on the working partner, by a fixed repayment, where the investor cannot check his report; otherwise the investor bears or shares it | Williamson 1999, 50, 55; 2002, 4–6, 15; 2019, 176–178, 197, 200; González de Lara 2000, 101–108; 2011, 111–112, 117 |
 | Genre | The clause belongs to a drafting formula, and terrain matters only through the formula | The same | the formularies and the notary's own practice |
 | Open | No claim: every rate is equally likely in every cell | The same | none |
 
@@ -44,16 +44,16 @@ An account enters a test only when its rates are derived from its own literature
 
 1. **Fix the clause and the cells.** A cell is a kind of deed, such as sea or land, or a formula within one of these. It must be recognisable without reading the loss clause. Where cells turn on whether the investor could check the working partner's report, that is coded from evidence outside the contract, before its form is seen. Dangerous trade and unwatched trade are coded as separate properties, because a convoy both protected and allowed comparison.
 2. **State the accounts.** For each cell or group of cells, give a rate and how firmly it is held, expressed as the number of deeds the belief is worth. No rate may be 0 or 1, since a single deed would then refute the account. The rival's rates are set to make its best case, and are checked by someone other than ai.
-3. **Check that the test can decide.** `design()` simulates corpora of the planned size. The test goes ahead only if each account, were it true, would be found right at least 80 times in 100. If not, more deeds are needed or another question.
+3. **Check that the test can decide.** `design()` simulates corpora of the planned size. It applies every rule below, not K alone. The test goes ahead only if each account, were it true, would be found right at least 80 times in 100. If not, more deeds are needed or another question.
 4. **Seal.** Commit and push the clause, the cells, the accounts, the deeds to be read, the counting unit and the variants of step 6. MS and ai also forecast whether K will reach 10, and those forecasts are scored by Brier's rule as before.
 5. **Code blind**, by the codebooks' batch procedure.
-6. **Report** the counts, K for every pair of accounts, and K again with every belief held four times less firmly and four times more firmly.
+6. **Report** the counts, K for every pair of accounts, and K again with every belief held four times less firmly and four times more firmly. `verdict()` applies the rules.
 
 ## The rules
 
 - **K of 10 or more decides; K of 1/10 or less decides the other way.** Between them the deeds have not decided, and the report says so. Jeffreys calls evidence beyond 10 strong (1961, 432). An account that is true is misled this far at most one time in ten.
 - **The result must hold in all three versions of step 6.** If the firmness of the beliefs changes the verdict, the deeds have not decided.
-- **The favoured account must also beat the open account.**
+- **The favoured account must also beat the open account:** K against it must be above 1 with beliefs as stated. If that K is below 10, the report says that the favoured account is only the better of the two and is not itself well supported.
 - **Two accounts that coincide in the deeds cannot be separated.** If every land deed uses a guarantee formula and no sea deed does, terrain and genre make the same prediction. The number of deeds in each cell of formula by terrain is reported at step 3, from the parts of the deed that do not state the loss.
 - **One notary is one notary.** Deeds from one cartulary share a hand. A result is stated for that cartulary, and each further cartulary is scored separately from the original sealed accounts. The values of K are not multiplied across cartularies.
 - **The unit is the act.** Acts between the same parties on the same day count once.
@@ -73,15 +73,16 @@ Suppose that, among deeds that state who bears the loss, one account expects it 
 | 20 deeds | 2,190 | 32 |
 | 80 deeds | 2,936 | 71 |
 
-The first account beats the second in every version. Against the open account it falls short of 10 when its beliefs are held loosely, so under these rules **the deeds have not decided**.
+The first account beats the second in every version. Against the open account it has K = 32 with its beliefs as stated, so under these rules **the deeds decide for the first account**, and it is well supported.
 
 The same two accounts show what step 3 is for:
 
 | Deeds planned | Found right if the first is true | Found right if the second is true |
 |---|---|---|
-| 10 sea, 10 land | 49% | 31% |
-| 50 sea, 20 land | 80% | 65% |
-| 100 sea, 30 land | 87% | 81% |
+| 10 sea, 10 land | 48% | 0% |
+| 50 sea, 20 land | 74% | 37% |
+| 100 sea, 30 land | 85% | 61% |
+| 200 sea, 100 land | 93% | 81% |
 
 Only the last corpus is large enough.
 
@@ -93,7 +94,7 @@ Only the last corpus is large enough.
 
 ## To settle before the ninth analysis
 
-1. Finish reading the information account: Williamson 1999, ch. 1, and González de Lara's model chapters (2000) and 2008, 254–270, are still unread. Then set its rates.
+1. Finish reading the information account: González de Lara's model chapters (2000) and 2008, 254–270, are still unread. Then set its rates. Williamson has been read; his model gives a direction, not rates.
 2. Run the models for commercial loss under a fixed repayment, with peril on the investor, so that the survival account has a claim on that clause.
 3. Choose a corpus not yet read by the project, with deeds in enough cells of formula by terrain.
 4. Name the person who checks the rival's rates.
@@ -103,6 +104,8 @@ Only the last corpus is large enough.
 **2026-12-22, before any test was designed.** The clause "loss on the working partner" was split into peril and commercial loss. Reading Williamson and González de Lara showed that their account explains who bears commercial loss, while peril falls on the investor in loans and share contracts alike: of 760 Cretan contracts of 1303–1351, one puts it on the agent (Williamson 2002, 15). The first version said that "hazard moves them away from sharing risk", which holds only for commercial risk. The Venetian and Cretan deeds behind their figures were added to the excluded evidence, and "watched" trade must now be coded from outside the contract.
 
 **2026-12-22, second amendment, before any test was designed.** Two rules on silent deeds were added. In Lanfranco, 361 of 363 sea acts and 27 of 34 land acts say nothing about who bears the loss, so the share of all acts that put loss on the agent mostly measures silence.
+
+**2026-12-22, third amendment, before any test was designed.** The rule on the open account did not say by how much it must be beaten, and the example read it as 10 in all three versions. Beliefs held four times more loosely are close to the open account, so a true account could hardly ever pass. The rule is now K above 1 with beliefs as stated, with a warning below 10. `design()` checked K alone and now applies every rule; the example's figures were recomputed and the corpora needed are larger. The information account's claim about peril is credited to González de Lara, since Williamson assumes it.
 
 ## References
 

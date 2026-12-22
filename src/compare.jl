@@ -106,19 +106,52 @@ function simulate(rng, acc::Account, n::Dict{Symbol, Int})
     return d
 end
 
+"The open account: every rate equally likely in every cell. A yardstick, not a claim."
+open_account(cs) = Account("open", [[c] => Belief(1, 1) for c in cs])
+
+"The same account with every belief held f times as firmly. Stated rates do not change."
+firmer(r::Rate, f) = r
+firmer(r::Belief, f) = Belief(f * r.a, f * r.b)
+firmer(a::Account, f) = Account(a.name, [cs => firmer(r, f) for (cs, r) in a.groups])
+
+"How firmly the beliefs are held in the three versions of a test, relative to the stated one."
+const FIRMNESS = (1 / 4, 1, 4)
+
+"""
+    verdict(a, b, d; threshold = 10)
+
+What the counts `d` decide between a and b under the rules of the method:
+
+1. K must favour the same account by the threshold in all three versions of `FIRMNESS`.
+2. That account must also beat the open account (K above 1) with its beliefs as stated.
+
+Returns `favours` (`:a`, `:b` or `:none`), `K` in the three versions, `K_open` for each
+account as stated, and `backed`: whether the favoured account beats the open account by
+the threshold as well. If it does not, it is only the better of the two.
+"""
+function verdict(a::Account, b::Account, d::Counts; threshold = 10)
+    ks   = Tuple(K(firmer(a, f), firmer(b, f), d) for f in FIRMNESS)
+    o    = open_account(cells(a))
+    K_open = (a = K(a, o, d), b = K(b, o, d))
+    favours = all(≥(threshold), ks) && K_open.a > 1 ? :a :
+              all(≤(1 / threshold), ks) && K_open.b > 1 ? :b : :none
+    backed  = favours !== :none && K_open[favours] ≥ threshold
+    return (; favours, K = ks, K_open, backed)
+end
+
 """
     design(a, b, n; threshold = 10, M = 10_000, seed = 1)
 
-Before any deed is read: how often a corpus of `n` deeds per cell would settle the matter.
-Returns, for deeds drawn as a says and then as b says, the share of corpora in which K
-favours the true account by the threshold (`right`), favours the other by it (`wrong`),
-or does neither (`undecided`).
+Before any deed is read: how often a corpus of `n` deeds per cell would settle the matter
+under every rule of `verdict`. Returns, for deeds drawn as a says and then as b says, the
+share of corpora decided for the true account (`right`), for the other (`wrong`), or not
+at all (`undecided`).
 """
 function design(a::Account, b::Account, n; threshold = 10, M = 10_000, seed = 1)
     rng = Xoshiro(seed)
     function shares(truth, rival)
-        ks = [K(truth, rival, simulate(rng, truth, n)) for _ in 1:M]
-        right, wrong = count(≥(threshold), ks) / M, count(≤(1 / threshold), ks) / M
+        vs = [verdict(truth, rival, simulate(rng, truth, n); threshold).favours for _ in 1:M]
+        right, wrong = count(==(:a), vs) / M, count(==(:b), vs) / M
         return (; right, wrong, undecided = 1 - right - wrong)
     end
     return (; if_a = shares(a, b), if_b = shares(b, a))

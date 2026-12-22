@@ -43,6 +43,25 @@ end
     @test grade(1 / 20) == grade(20)
 end
 
+@testset "Verdict" begin
+    a = Account("terrain matters", [[:sea] => belief(0.02, 20), [:land] => belief(0.30, 20)])
+    b = Account("one rate",        [[:sea, :land] => belief(0.10, 20)])
+    v = verdict(a, b, sealand(1, 60, 9, 30))
+    @test v.favours == :a && v.backed
+    @test v.K[2] ≈ K(a, b, sealand(1, 60, 9, 30))       # the middle version is the stated one
+    @test verdict(b, a, sealand(1, 60, 9, 30)).favours == :b                 # order is immaterial
+    @test verdict(a, b, sealand(0, 0, 0, 0)).favours == :none
+    # K of 10 in the stated version is not enough if it fails in another
+    c = sealand(1, 20, 5, 20)
+    @test minimum(verdict(a, b, c).K) < 10 && verdict(a, b, c).favours == :none
+    # an account that beats its rival but not the open account explains nothing
+    lo, hi = Account("low", [[:x] => belief(0.02, 80)]), Account("middling", [[:x] => belief(0.30, 80)])
+    w = verdict(lo, hi, Counts(:x => (k = 60, n = 60)))
+    @test maximum(w.K) < 1 / 10 && w.K_open.b < 1 && w.favours == :none
+    # a rate stated as a value does not move with firmness
+    @test firmer(Rate(0.2), 4) == Rate(0.2) && firmer(belief(0.2, 10), 4) == belief(0.2, 40)
+end
+
 @testset "What an account may not say" begin
     @test_throws ArgumentError Rate(0.0)
     @test_throws ArgumentError Belief(0, 1)
