@@ -99,7 +99,7 @@ The analyses therefore report two things: the share of histories in which a part
 
 - **A Brier score grades the forecaster.** It does not test a hypothesis about history, and it does not measure the model's fit to the sources.
 - **Two kinds of outcome are scored.** In the first six analyses the outcome is the model's own output, so a hit shows that the model was understood. In the seventh (own goods) and eighth (Lanfranco) the outcome is a count of deeds. Only this second kind tests the model's implications against the record.
-- **The method is not Bayesian updating.** The probabilities are degrees of belief, but no prior is set over rival hypotheses, no likelihood is computed and no posterior results. A Bayesian comparison would give the survival account and a rival, such as Williamson's information rents, explicit probabilities for the same deeds.
+- **The method is not Bayesian updating.** The probabilities are degrees of belief, but no prior is set over rival hypotheses, no likelihood is computed and no posterior results. A Bayesian comparison would give the survival account and a rival, such as Williamson's information rents, explicit probabilities for the same deeds, then update the odds between them as deeds are read (this is on the project's agenda).
 - **The forecasters are not independent.** MS helped to design the model. *ai* assembles the brief of evidence from which MS forecasts, and also does the scoring. The predictions, scripts and results are public so that others can check them.
 - **Evidence is not used twice without notice.** Sources that informed a forecast cannot later serve as an independent test, and any overlap is declared in the predictions file.
 
