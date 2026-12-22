@@ -2,7 +2,7 @@
 
 This is the method for testing the survival account against its rivals on coded deeds. It is fixed before any such test is designed and applies from the ninth analysis on. The first eight analyses stand as they were scored. The arithmetic is in `src/compare.jl`, tested in `test/compare.jl`.
 
-Drafted by ai (claude-opus-5-6) at MS's request.
+Drafted by ai (claude-opus-5-6) at MS's request. Amended the same day, before any test was designed: see "Amendments" at the end.
 
 ## Why the method changes
 
@@ -16,22 +16,33 @@ Each account says, before the deeds are read, how likely the clause in question 
 
 K also updates belief. The odds between two accounts after the deeds are the odds before, multiplied by K. That is Bayes' theorem. K is what the project publishes; readers can supply their own odds.
 
+## Two losses, two clauses
+
+"Loss on the working partner" covers two things, and a deed can treat them differently. They are coded and tested separately, and their counts are never pooled.
+
+- **Peril**: shipwreck, piracy, seizure, and on land robbery or fire. Who bears the investor's capital if it is lost this way?
+- **Commercial loss**: the goods arrive and sell badly. Who bears the shortfall? Under a fixed repayment, such as a sea loan, the working partner does.
+
+A sea loan puts peril on the investor and commercial loss on the working partner (Williamson 1999, 50). A deed that names only "loss" is coded as undivided and reported apart. Loss on capital the working partner put in himself, as in the bilateral *colleganza*, is also reported apart.
+
 ## The accounts
 
-| Account | What it claims about loss on the working partner | Source to be read on the page |
-|---|---|---|
-| Survival | He carries loss where he can survive it, so less often where total loss is likely | the models here, with the calibration sources |
-| Information | Contracts follow what the investor can verify, and hazard moves them away from sharing risk | Williamson 1999, 2002; González de Lara |
-| Genre | The clause belongs to a drafting formula, and terrain matters only through the formula | the formularies and the notary's own practice |
-| Open | No claim: every rate is equally likely in every cell | none |
+| Account | Peril | Commercial loss | Sources |
+|---|---|---|---|
+| Survival | He carries it where he can survive it, so less often where total loss is likely | No claim yet: it has to come from a model run | the models here, with the calibration sources |
+| Information | It lies with the investor wherever it can be proved, whatever the terrain | It falls on the working partner, by a fixed repayment, where the investor cannot check his report; otherwise the investor bears or shares it | Williamson 1999, 50, 55; 2002, 4–6, 15; 2019, 176–178, 197, 200; González de Lara 2000, 101–108; 2011, 111–112, 117 |
+| Genre | The clause belongs to a drafting formula, and terrain matters only through the formula | The same | the formularies and the notary's own practice |
+| Open | No claim: every rate is equally likely in every cell | The same | none |
+
+An account enters the test of a clause only if it makes a claim about that clause. At sea, survival and information both expect peril to fall on the investor, so sea deeds alone cannot separate them on that clause.
 
 The open account is a yardstick. If it foretells the deeds better than all the others, none of them explains the deeds.
 
-An account enters a test only when its rates are derived from its own literature, with page references. None is given here, because Williamson has not yet been read for this purpose.
+An account enters a test only when its rates are derived from its own literature, with page references. None is given here. The information account's literature has been read in part, and the figures it offers await the check in step 2.
 
 ## The steps
 
-1. **Fix the clause and the cells.** A cell is a kind of deed, such as sea or land, or a formula within one of these. It must be recognisable without reading the loss clause.
+1. **Fix the clause and the cells.** A cell is a kind of deed, such as sea or land, or a formula within one of these. It must be recognisable without reading the loss clause. Where cells turn on whether the investor could check the working partner's report, that is coded from evidence outside the contract, before its form is seen. Dangerous trade and unwatched trade are coded as separate properties, because a convoy both protected and allowed comparison.
 2. **State the accounts.** For each cell or group of cells, give a rate and how firmly it is held, expressed as the number of deeds the belief is worth. No rate may be 0 or 1, since a single deed would then refute the account. The rival's rates are set to make its best case, and are checked by someone other than ai.
 3. **Check that the test can decide.** `design()` simulates corpora of the planned size. The test goes ahead only if each account, were it true, would be found right at least 80 times in 100. If not, more deeds are needed or another question.
 4. **Seal.** Commit and push the clause, the cells, the accounts, the deeds to be read, the counting unit and the variants of step 6. MS and ai also forecast whether K will reach 10, and those forecasts are scored by Brier's rule as before.
@@ -46,7 +57,7 @@ An account enters a test only when its rates are derived from its own literature
 - **Two accounts that coincide in the deeds cannot be separated.** If every land deed uses a guarantee formula and no sea deed does, terrain and genre make the same prediction. The number of deeds in each cell of formula by terrain is reported at step 3, from the parts of the deed that do not state the loss.
 - **One notary is one notary.** Deeds from one cartulary share a hand. A result is stated for that cartulary, and each further cartulary is scored separately from the original sealed accounts. The values of K are not multiplied across cartularies.
 - **The unit is the act.** Acts between the same parties on the same day count once.
-- **No evidence is used twice.** Deeds that helped to set an account's rates cannot test it. This excludes Lanfranco, Cassinese, Scriba, Amalric, the Madurell census, and the Venetian, Seville and Geniza deeds already coded.
+- **No evidence is used twice.** Deeds that helped to set an account's rates cannot test it. This excludes Lanfranco, Cassinese, Scriba, Amalric, the Madurell census, and the Venetian, Seville and Geniza deeds already coded. It also excludes the deeds behind the information account's figures: Venice 1021–1261 and Venetian Crete 1278–1400.
 - **No *p*-value decides anything.** The counts are always printed, so anyone can compute one.
 - **Any change after the seal is listed in the scoring file with its reason.**
 
@@ -80,10 +91,21 @@ Only the last corpus is large enough.
 
 ## To settle before the ninth analysis
 
-1. Read Williamson (1999, 2002) and González de Lara on the page, and derive the information account's rates from them.
-2. Choose a corpus not yet read by the project, with deeds in enough cells of formula by terrain.
-3. Name the person who checks the rival's rates.
+1. Finish reading the information account: Williamson 1999, ch. 1, and González de Lara's model chapters (2000) and 2008, 254–270, are still unread. Then set its rates.
+2. Run the models for commercial loss under a fixed repayment, with peril on the investor, so that the survival account has a claim on that clause.
+3. Choose a corpus not yet read by the project, with deeds in enough cells of formula by terrain.
+4. Name the person who checks the rival's rates.
 
-## Reference
+## Amendments
 
-Jeffreys, H. 1961. *Theory of Probability*. 3rd ed. Oxford: Clarendon Press.
+**2026-12-22, before any test was designed.** The clause "loss on the working partner" was split into peril and commercial loss. Reading Williamson and González de Lara showed that their account explains who bears commercial loss, while peril falls on the investor in loans and share contracts alike: of 760 Cretan contracts of 1303–1351, one puts it on the agent (Williamson 2002, 15). The first version said that "hazard moves them away from sharing risk", which holds only for commercial risk. The Venetian and Cretan deeds behind their figures were added to the excluded evidence, and "watched" trade must now be coded from outside the contract.
+
+## References
+
+- González de Lara, Y. 2000. "Enforceability and Risk-Sharing in Financial Contracts: From the Sea Loan to the Commenda in Late Medieval Venice." PhD thesis, European University Institute.
+- González de Lara, Y. 2008. "The Secret of Venetian Success: A Public-Order, Reputation-Based Institution." *European Review of Economic History* 12: 247–285.
+- González de Lara, Y. 2011. "Litigation Plus Regulation". Ch. 5 in J. G. S. Koppell (ed.), *Origins of Shareholder Advocacy*.
+- Jeffreys, H. 1961. *Theory of Probability*. 3rd ed. Oxford: Clarendon Press.
+- Williamson, D. V. 1999. "The Design of Agency Relations: Four Essays on Contract Theory, Applications, and Experimentation." PhD thesis, California Institute of Technology.
+- Williamson, D. V. 2002. "Transparency, Contract Selection and the Maritime Trade of Venetian Crete, 1303–1351." Working paper, version of July 2002.
+- Williamson, D. V. 2019. "The Financial Structure of Commercial Revolution: Financing Long-Distance Trade in Venice 1190–1220 and Venetian Crete 1278–1400." In *The Economics of Adaptation and Long-Term Relationships*. Cheltenham: Edward Elgar.
