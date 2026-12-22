@@ -71,7 +71,12 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - At the recorded 25% the loan is survivable in 0.881 of lives over 25 voyages. A check made after the fact gives 0.985 when the lender keeps the loan in proportion to the borrower's goods, so that verdict rests on the lender's behaviour.
   - No existing reference file moves. The script adds about a quarter of an hour of processor time to CI.
 
-- `src/second_start.jl` and `test/second_start.jl`: one investor with several travellers under the Genoese *societas* (two thirds and one third, profit halved), and what happens to a traveller who has lost his goods: he is dropped, lent his share again, or carries for a quarter of the profit. The terms come from Giovanni Scriba, with deed numbers in the file. Travellers spend half of their gains, a fitted figure. The core is unchanged and no reference file moves. CI runs the tests. No survival result has been computed with the new rule.
+- `src/second_start.jl` and `test/second_start.jl`: one investor with several travellers under the Genoese *societas* (two thirds and one third, profit halved), and what happens to a traveller who has lost his goods: he is dropped, lent his share again, or carries for a quarter of the profit. The terms come from Giovanni Scriba, with deed numbers in the file. Travellers spend half of their gains, a fitted figure. The core is unchanged and no reference file moves. CI runs the tests.
+- `scripts/second_start.jl` and `reference/second_start.csv` (4,536 rows): the tenth pre-registered analysis (`predictions/2026-12-23-second-start.md`, `8a67af3` and `1fa7a74`).
+  - Scored in `-SCORED.md`: all six answers were yes. Brier ai 0.129, MS 0.165 over the five items both answered.
+  - Main result: a second start raises the share of travellers who end with at least half their first share from 0.459 to 0.606 (lent his share) or 0.673 (carries for a quarter). Taking a man back for a quarter costs the investor almost nothing; lending to him costs about a tenth of his median final money.
+  - Whether the loan sinks more men than it saves depends on the settings: it does in the main case, and in only 37 of 324.
+  - No existing reference file moves.
 
 - `src/compare.jl` and `test/compare.jl`: the arithmetic, with a design check that simulates whether a planned corpus could decide. The test reproduces the seven exact values of *K* printed in Jeffreys 1961, p. 433. CI runs it. No reference file changes.
 
