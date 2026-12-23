@@ -2,7 +2,7 @@
 
 This is the method for testing the survival account against its rivals on coded deeds. It is fixed before any such test is designed and applies from the ninth analysis on. The first eight analyses stand as they were scored. The arithmetic is in `src/compare.jl`, tested in `test/compare.jl`.
 
-Drafted by ai (claude-opus-5-6) at MS's request. Amended the same day, before any test was designed: see "Amendments" at the end.
+Drafted by ai (claude-opus-5-6) at MS's request. Amended four times since, on 22 and 23 December 2026, before any test was designed: see "Amendments" at the end.
 
 ## Why the method changes
 
@@ -56,8 +56,11 @@ An account enters a test only when its rates are derived from its own literature
 - **The favoured account must also beat the open account:** K against it must be above 1 with beliefs as stated. If that K is below 10, the report says that the favoured account is only the better of the two and is not itself well supported.
 - **Two accounts that coincide in the deeds cannot be separated.** If every land deed uses a guarantee formula and no sea deed does, terrain and genre make the same prediction. The number of deeds in each cell of formula by terrain is reported at step 3, from the parts of the deed that do not state the loss.
 - **One notary is one notary.** Deeds from one cartulary share a hand. A result is stated for that cartulary, and each further cartulary is scored separately from the original sealed accounts. The values of K are not multiplied across cartularies.
-- **The unit is the act.** Acts between the same parties on the same day count once.
-- **A silent deed is not scored.** K is computed only on deeds that state who bears the loss in question. Silence does not show that the investor bore it: custom or statute may have settled the matter. Silent deeds are counted and reported for every cell, with the default rule that applied where it is known. The number planned in step 3 is the number of deeds expected to state the clause, not the size of the corpus.
+- **The unit is the voyage.** All contracts of one traveller on one voyage, within one cell, count as one choice. In the counts above and in `src/compare.jl`, "deeds" then means voyages. On land, a journey counts as a voyage. Where no voyage is involved, as with a shop, the unit is the act, and acts between the same parties on the same day count once.
+  - **How a voyage is recognised** is fixed at step 4, without reading the clause: by the ship or its master and the season of sailing and, where no ship is named, by destination and date. Doubtful cases are listed.
+  - **A mixed voyage** has contracts that answer differently, such as a loan and a share on one ship. It is not dropped and not split. The verdict is computed twice, with every mixed voyage read as having the clause and as not having it, and holds only if both readings agree. Mixed voyages are listed in the report, because they compare contracts with the traveller and the voyage held constant.
+- **What a deed leaves out is coded as not stated.** The traveller's own stake is coded as present, stated to be none, or not stated. "Not stated" is never read as "none", and even "stated to be none" speaks of that contract only. His means are coded from evidence outside the contract. Shares with and without a stated stake are reported apart.
+- **A silent deed is not scored.** K is computed only on deeds that state who bears the loss in question. Silence does not show that the investor bore it: custom or statute may have settled the matter. Silent deeds are counted and reported for every cell, with the default rule that applied where it is known. The number planned in step 3 is the number of voyages, or acts where there is no voyage, expected to state the clause, not the size of the corpus.
 - **Stated deeds may be the exceptions.** Parties have most reason to write a clause when they depart from custom. A result therefore holds for deeds that state the clause, and is not extended to the silent ones.
 - **No evidence is used twice.** Deeds that helped to set an account's rates cannot test it. This excludes Lanfranco, Cassinese, Scriba, Amalric, the Madurell census, and the Venetian, Seville and Geniza deeds already coded. It also excludes the deeds behind the information account's figures: Venice 1021–1261 and Venetian Crete 1278–1400.
 - **No *p*-value decides anything.** The counts are always printed, so anyone can compute one.
@@ -107,12 +110,22 @@ Only the last corpus is large enough.
 
 **2026-12-22, third amendment, before any test was designed.** The rule on the open account did not say by how much it must be beaten, and the example read it as 10 in all three versions. Beliefs held four times more loosely are close to the open account, so a true account could hardly ever pass. The rule is now K above 1 with beliefs as stated, with a warning below 10. `design()` checked K alone and now applies every rule; the example's figures were recomputed and the corpora needed are larger. The information account's claim about peril is credited to González de Lara, since Williamson assumes it.
 
+**2026-12-23, fourth amendment, before any test was designed.** The unit was the act; it is now the voyage. A second rule says how the traveller's own stake is coded. Both come from deeds of Tommaso Viadro of Venice, 1197–1212, which are already excluded as evidence.
+
+- *The voyage.* On each of his five voyages with several shareholders, all of them had the same form of share, while the same investors changed form from one voyage to the next. His contracts on one voyage look like one decision, not several, and counting them singly would use the same evidence more than once. This is one man's practice. A possible exception is known: in November 1190 Domenico Corner took a one-sided and a two-sided share for Apulia, perhaps on two ships (Morozzo della Rocca and Lombardo 1940, nos. 391, 397). In the example above with 50 sea and 20 land voyages, suppose the second account is true and every voyage has three like contracts. Counted singly, they raise wrong verdicts from 0.4% to 3.4% (`test/compare.jl`).
+- *Mixed voyages.* On one ship in the winter of 1202–03 he took three shares and one fixed debt (Lombardo and Morozzo della Rocca 1953, nos. 56–59). `voyages()` counts such cases, and `verdict()` applies the double reading.
+- *The stake.* In June 1207 he took 38 *lire* for Durazzo with no stake stated, while money of his own was out on loan for 100 *hyperpera* payable there (nos. 69, 71). A contract that states no stake does not show that the traveller had no means.
+
+Corpora are now planned in voyages, so more deeds are needed than the earlier estimates suggest.
+
 ## References
 
 - González de Lara, Y. 2000. "Enforceability and Risk-Sharing in Financial Contracts: From the Sea Loan to the Commenda in Late Medieval Venice." PhD thesis, European University Institute.
 - González de Lara, Y. 2008. "The Secret of Venetian Success: A Public-Order, Reputation-Based Institution." *European Review of Economic History* 12: 247–285.
 - González de Lara, Y. 2011. "Litigation Plus Regulation". Ch. 5 in J. G. S. Koppell (ed.), *Origins of Shareholder Advocacy*.
 - Jeffreys, H. 1961. *Theory of Probability*. 3rd ed. Oxford: Clarendon Press.
+- Lombardo, A., and R. Morozzo della Rocca. 1953. *Nuovi documenti del commercio veneto dei sec. XI–XIII*. Venice.
+- Morozzo della Rocca, R., and A. Lombardo. 1940. *Documenti del commercio veneziano nei secoli XI–XIII*. 2 vols. Rome and Turin.
 - Williamson, D. V. 1999. "The Design of Agency Relations: Four Essays on Contract Theory, Applications, and Experimentation." PhD thesis, California Institute of Technology.
 - Williamson, D. V. 2002. "Transparency, Contract Selection and the Maritime Trade of Venetian Crete, 1303–1351." Working paper, version of July 2002.
 - Williamson, D. V. 2019. "The Financial Structure of Commercial Revolution: Financing Long-Distance Trade in Venice 1190–1220 and Venetian Crete 1278–1400." In *The Economics of Adaptation and Long-Term Relationships*. Cheltenham: Edward Elgar.

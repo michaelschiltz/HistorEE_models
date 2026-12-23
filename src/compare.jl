@@ -140,12 +140,52 @@ function verdict(a::Account, b::Account, d::Counts; threshold = 10)
 end
 
 """
+    voyages(deeds)
+
+Count the contracts of one traveller on one voyage as one choice. Each deed is a named
+tuple `(; traveller, voyage, cell, clause)`, where `clause` says whether the deed has the
+clause under test. Deeds that agree in the first three count once.
+
+Returns `counts`, the voyages whose deeds all answer alike, and `mixed`, the number in
+each cell whose deeds differ, such as a voyage with a loan and a share on the same ship.
+"""
+function voyages(deeds)
+    answers = Dict{Tuple{Any, Any, Symbol}, Set{Bool}}()
+    for d in deeds
+        push!(get!(Set{Bool}, answers, (d.traveller, d.voyage, d.cell)), d.clause)
+    end
+    of(c) = [a for (key, a) in answers if key[3] == c]
+    cs = unique(d.cell for d in deeds)
+    counts = Counts(c => (k = count(==(Set(true)), of(c)), n = count(a -> length(a) == 1, of(c))) for c in cs)
+    mixed = Dict(c => count(a -> length(a) == 2, of(c)) for c in cs)
+    return (; counts, mixed)
+end
+
+"The counts with every mixed voyage read as having the clause, or as not having it."
+read_mixed(d::Counts, mixed, has::Bool) =
+    Counts(c => (k = x.k + has * get(mixed, c, 0), n = x.n + get(mixed, c, 0)) for (c, x) in d)
+
+"""
+    verdict(a, b, d, mixed; threshold = 10)
+
+The verdict when some voyages are mixed. It stands only if it is the same whether all of
+them are read as having the clause or as not having it. Both readings are returned.
+"""
+function verdict(a::Account, b::Account, d::Counts, mixed::AbstractDict; threshold = 10)
+    having  = verdict(a, b, read_mixed(d, mixed, true); threshold)
+    lacking = verdict(a, b, read_mixed(d, mixed, false); threshold)
+    same = having.favours == lacking.favours
+    return (; favours = same ? having.favours : :none,
+              backed = same && having.backed && lacking.backed, having, lacking)
+end
+
+"""
     design(a, b, n; threshold = 10, M = 10_000, seed = 1)
 
 Before any deed is read: how often a corpus of `n` deeds per cell would settle the matter
-under every rule of `verdict`. Returns, for deeds drawn as a says and then as b says, the
-share of corpora decided for the true account (`right`), for the other (`wrong`), or not
-at all (`undecided`).
+under every rule of `verdict`. At sea, `n` counts voyages, not contracts (see `voyages`).
+Returns, for deeds drawn as a says and then as b says, the share of corpora decided for
+the true account (`right`), for the other (`wrong`), or not at all (`undecided`).
 """
 function design(a::Account, b::Account, n; threshold = 10, M = 10_000, seed = 1)
     rng = Xoshiro(seed)

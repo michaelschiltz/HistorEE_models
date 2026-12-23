@@ -62,6 +62,44 @@ end
     @test firmer(Rate(0.2), 4) == Rate(0.2) && firmer(belief(0.2, 10), 4) == belief(0.2, 40)
 end
 
+@testset "One voyage, one choice" begin
+    deed(t, v, c, x) = (; traveller = t, voyage = v, cell = c, clause = x)
+    # invented: a man with three shares on one ship, a loan and a share on the next, and a
+    # loan on a third; another man with one share on the first ship
+    ds = [deed("T", 1, :sea, false), deed("T", 1, :sea, false), deed("T", 1, :sea, false),
+          deed("T", 2, :sea, true), deed("T", 2, :sea, false), deed("T", 3, :sea, true),
+          deed("U", 1, :sea, false), deed("U", 2, :land, true), deed("U", 2, :land, false)]
+    c = voyages(ds)
+    @test c.counts == Counts(:sea => (k = 1, n = 3), :land => (k = 0, n = 0))
+    @test c.mixed == Dict(:sea => 1, :land => 1)
+    @test voyages(vcat(ds, ds)) == c                    # a second copy of a deed adds nothing
+    @test voyages(reverse(ds)) == c
+    @test read_mixed(c.counts, c.mixed, true)[:sea] == (k = 2, n = 4)
+    @test read_mixed(c.counts, c.mixed, false)[:sea] == (k = 1, n = 4)
+
+    a = Account("terrain matters", [[:sea] => belief(0.02, 20), [:land] => belief(0.30, 20)])
+    b = Account("one rate",        [[:sea, :land] => belief(0.10, 20)])
+    d = sealand(1, 60, 9, 30)
+    none, few, many = Dict(:sea => 0, :land => 0), Dict(:land => 1), Dict(:sea => 10)
+    @test verdict(a, b, d, none).favours == :a && verdict(a, b, d, none).backed
+    @test verdict(a, b, d, few).favours == :a
+    # enough mixed voyages leave the matter open, although one reading alone would decide it
+    @test verdict(a, b, d, many).lacking.favours == :a && verdict(a, b, d, many).favours == :none
+
+    # three like contracts on every voyage, counted singly, use the same evidence three times:
+    # wrong verdicts become several times as frequent
+    rng = Xoshiro(1); M = 20_000; n = Dict(:sea => 50, :land => 20)
+    thrice(d) = Counts(c => (k = 3x.k, n = 3x.n) for (c, x) in d)
+    wrong_once = wrong_thrice = 0
+    for _ in 1:M
+        d = simulate(rng, b, n)
+        wrong_once   += verdict(a, b, d).favours == :a
+        wrong_thrice += verdict(a, b, thrice(d)).favours == :a
+    end
+    @test wrong_once / M ≈ 0.004 atol = 0.002
+    @test wrong_thrice / M ≈ 0.034 atol = 0.004
+end
+
 @testset "What an account may not say" begin
     @test_throws ArgumentError Rate(0.0)
     @test_throws ArgumentError Belief(0, 1)
