@@ -34,12 +34,17 @@ drift(g, λ, r) = g - log1p(-(1 - exp(-λ)) * (1 - r))
 params(j) = Params(drift(j.growth, j.lambda, j.saved), j.sigma, 1.0, float(VOYAGES), 0.1;
                    a_trades = false, jump_rate = j.lambda, recovery = j.saved, nv = 1)
 
+# `sum` and `mean` add decimals in an order that depends on the processor, and the last
+# digit with it. Here the numbers are added one after another, so that the file is the
+# same on every machine.
+total(v) = foldl(+, v; init = 0.0)
+
 "A ratio of sums over lives, with the standard error that allows for men sharing a life."
 function ratio(y, x)
     X = sum(x)
     X == 0 && return (NaN, NaN)
     r = sum(y) / X
-    return (r, sqrt(sum((y .- r .* x) .^ 2)) / X)
+    return (r, sqrt(total((y .- r .* x) .^ 2)) / X)
 end
 binomial_se(p) = sqrt(p * (1 - p) / M)
 
@@ -68,7 +73,7 @@ function measure(j)
     return (wiped = sum(wiped) / (h.n * M), judged = Int(sum(judged)), back = b, se_back = se_b, under = u, se_under = se_u,
             under_less_back = d, se_diff = se_d, through = e, se_through = se_e,
             investor_open = mean(open), investor_keeps = keeps, se_keeps = binomial_se(keeps),
-            med_W = median(W), mean_owed = mean(owed))
+            med_W = median(W), mean_owed = total(owed) / M)
 end
 
 jobs() = [(growth = g, sigma = σ, lambda = λ, saved = r, n = n, per_ship = k, size = z, living = c, second = s)

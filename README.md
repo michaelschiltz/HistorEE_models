@@ -45,6 +45,8 @@ Each script prints its tables and rewrites its files in `reference/`. A run take
 
 Every script fixes its random seed, so a run reproduces its reference files byte for byte. This has been checked across machines: the same Julia version gives identical results on Apple-silicon macOS and on x86 Linux. Julia does not promise the same random stream across versions, however, so the version is pinned (in `Manifest.toml` and in CI), and moving to a new Julia version means regenerating the reference files deliberately, in a commit of its own.
 
+One trap: `sum` and `mean` on an array of decimals add in an order that depends on the processor, so the last digit can differ between machines. Counts and medians are safe. A script that writes a sum of decimals to `reference/` must add in a fixed order, as `total` does in `scripts/second_start.jl`.
+
 The rule that follows: **a change to a model that alters its results commits the new reference files in the same commit, and the commit message says why the numbers moved.** A change that should not alter results (a refactor, a new parameter whose default reproduces the old model) must leave `reference/` untouched, and CI enforces it.
 
 ## The general contract

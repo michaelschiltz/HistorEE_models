@@ -79,6 +79,7 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
   - Whether the loan sinks more men than it saves depends on the settings: it does in the main case, and in only 37 of 324.
   - Erratum in `-SCORED.md`: of the two men behind the loan, one (Pulpo) was already on his investor's credit in 1157, and the money of 1160 came from third parties. The scores stand.
   - No existing reference file moves.
+  - Correction: `reference/second_start.csv` was not the same on every machine, and CI failed on `8b7827d`, `5df36b4` and `18341b5`. The script used `sum` and `mean` on decimals, which add in an order that depends on the processor. It now adds them one after another. The four standard errors and `mean_owed` move by at most 3 parts in 10¹³; every other column, every printed result and every score is unchanged. The new file is byte-identical on ARM and Intel.
 
 - `src/compare.jl` and `test/compare.jl`: the arithmetic, with a design check that simulates whether a planned corpus could decide. The test reproduces the seven exact values of *K* printed in Jeffreys 1961, p. 433. CI runs it. No reference file changes.
 
