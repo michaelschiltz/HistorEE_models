@@ -18,3 +18,12 @@ Points to keep in mind when mapping premiums to `jump_rate` and `recovery`:
 - Hull time policies (Heers 1485) give a rate per year directly, which avoids the voyages-per-year problem.
 - Puttevils and Deloof (Antwerp, 1562–63) give claims beside premiums: total losses on 2.6 % of policies against a mean premium of 7.7 %, and claims paid at about 58 % of premiums. A premium read as a total-loss probability overstates it by a factor of about three.
 - Recovery after a total loss is thinly documented; the one Geniza case (8 of 13 loads raised by divers) is not a rate. Madurell doc. 97 (about 17 % recovered) concerns an agent's death and flight, not a sea loss, and is excluded.
+
+## Yearly payments at Burgos
+
+`burgos_yearly.csv` holds the sums insured at Burgos each year (Casado Alonso 2021, 143, cuadro 17) and the payments the consulate ordered (ibid. 348–349, cuadro 50), beside the same payments added up again from the account book. `scripts/burgos_loss_rates.jl` reads it. Points to keep in mind:
+
+- The rate is the share of the sums insured that was paid **by judgment**. Claims settled without one are missing, so it is a lower bound on what insurers paid. It is not the chance that a ship was lost.
+- The timing is not known. Payments of October to September fell mostly on policies of the year before; the script varies the lag. Claims from one event were judged over several years, which spreads it out and lowers the correlation.
+- The correlation is for sums insured in the same year. It says nothing about ships that sailed together or were caught in one event.
+- Eleven years, with a war beginning among them, are few.

@@ -6,6 +6,10 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 ## Unreleased
 
+- `calibration/burgos_yearly.csv`, `scripts/burgos_loss_rates.jl` and `reference/burgos_loss_rates.csv`: what the consulate of Burgos ordered to be paid, set against the sums insured, 1566–77. It replaces a calculation by hand of 29 December that was never committed (8.1 % and 0.02) and that set payments against policies mostly taken out after them.
+  - Payments are added up again from the account book (ADPB, CM 35; `HistorEE_codebooks/records/`). The printed total for 1571/72 leaves out one of two accounts.
+  - Main cell: 8.1 % of the sums insured, and a correlation of 0.027 between two insured ducats of the same year. Over all choices of payments, partial awards and lag: 7.3–8.5 % and 0.025–0.035. Allowing for chance among 100 to 900 independent risks lowers the correlation to 0.015–0.034.
+  - A description for calibration. No prediction is scored, and no model reads it yet.
 - `calibration/premium_sources.csv`: four rows from Puttevils and Deloof 2017 (Antwerp, 1562–63), the first source with claims beside premiums. The mean premium was 7.70 % (n = 1,471); total losses fell on 2.6 % of policies (33 of 1,259); damage claims averaged 7.26 % of insured value; and claims paid came to about 58 % of premiums. The calibration README notes that premiums read as total-loss probabilities overstate them by about three times.
 - README: a section on related work and on what is and is not new here, from the literature check of December 2026.
 - `scripts/recalibrated_hazard.jl` and `reference/recalibrated_hazard.csv`: the third pre-registered analysis (`predictions/2026-12-13-recalibrated-hazard.md`, `9dfbc7b`), at the hazard implied by the Antwerp claims (λ = 0.03 central, grid 0–0.05). No existing reference file moves; the cells at λ = 0 and 0.05 reproduce `reference/calibrated_regions.csv` exactly. Scored in `-SCORED.md`: four of seven hit; Brier ai 0.131, MS 0.175.
