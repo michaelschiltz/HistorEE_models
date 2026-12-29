@@ -77,7 +77,11 @@ All with six ships, λ = 0.03, `s` one third, growth 0.05, σ = 0.20.
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 |
 |---|---|---|---|---|---|---|
 | ai (code) | 0.87 | 0.92 | 0.06 | 0.36 | 0.91 | 0.92 |
-| MS (record) | | | | | | |
+| MS (record) | 0.50 | 0.70 | 0.65 | 0.65 | 0.50 | 0.80 |
+
+MS answered all six, Q5 included, though he was told he could skip it as model-only. The two forecasters are compared on the other five; scores over all six are also given.
+
+**MS's doubt on Q4, stated after he had seen ai's row; his 0.65 is unchanged.** He found it hard to judge, because two things pull against each other: disasters come twice as often, which he takes to mean more variability and so more peril, while each one takes only about half.
 
 ## Declarations
 
