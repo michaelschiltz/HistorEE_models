@@ -26,6 +26,7 @@ HistorEE_models/
 │   ├── endowments.jl             the commenda situation: unequal endowments, a minimum capital for trading
 │   ├── doctrinal_regions.jl      survival inside and outside the doctrinal regions (predictions/2026-12-12-*)
 │   ├── shared_disaster.jl        an investor who spreads his money, and a disaster that strikes every ship at once (predictions/2026-12-29-shared-disaster*)
+│   ├── shared_disaster_horizon.jl  its fourth question at horizons from 1 to 500 years (exploration after scoring)
 │   ├── burgos_loss_rates.jl      yearly loss rates at Burgos, 1566–77, and how far they vary beyond chance (calibration, not a test)
 │   └── calibrated_regions.jl     the regions under mean-preserving total-loss jumps (predictions/2026-12-13-*)
 ├── reference/                    the results each script writes, committed; CI checks that they still reproduce

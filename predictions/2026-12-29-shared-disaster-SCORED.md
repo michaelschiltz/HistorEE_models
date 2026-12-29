@@ -105,9 +105,30 @@ Over the 48 settings with a third of the danger shared (6 or 12 ships, four loss
 - **Q2 depends on how good and how dangerous trade is.** At σ = 0.20 with six ships the best reserve runs from 5% (λ = 0.01, growth 0.10) to 75% (λ = 0.08, growth 0.05). At growth 0.10 and λ = 0.03 it is 15%.
 - Q5 fails where the disaster is frequent enough to reach the middle investor himself: in all 12 settings at λ = 0.08.
 
+## Addendum: Q4 and the horizon (exploration after scoring)
+
+MS asked whether the no on Q4 comes from the short horizon, and whether 200 or 500 years would change it. **This was in no predictions file and scores nothing.** `scripts/shared_disaster_horizon.jl` runs the main setting over other horizons, with 200,000 lives; its first 40,000 at 25 years give the scored figures exactly. Everything at sea, growth 0.05:
+
+| Years | Total disaster: loses more than half | Half reach | Ratio |
+|---|---|---|---|
+| 10 | 0.097 | 0.072 | 0.740 (0.006) |
+| 25 | 0.224 | 0.124 | 0.553 (0.003) |
+| 30 | 0.262 | 0.133 | 0.508 (0.003) |
+| 32 | 0.276 | 0.137 | 0.494 (0.003) |
+| 50 | 0.396 | 0.156 | 0.393 (0.002) |
+| 100 | 0.630 | 0.178 | 0.283 (0.001) |
+| 200 | 0.862 | 0.209 | 0.243 (0.001) |
+| 500 | 0.993 | 0.297 | 0.299 (0.001) |
+
+- **Why it is a no at 25 years.** The partial disaster strikes 1.8 times as many men (39 lives in 100 against 22), and about 31 in 100 of those struck end below half, against all of them after a total one: 1.8 × 0.31 = 0.55. Losing half the ships puts a man close to the line, and 25 years at this growth give him little cushion.
+- **Why it turns.** A total disaster is final, and its chance adds up every year. A partial one can be made good between disasters.
+- **Why the ratio rises again.** A partial disaster takes all six ships once in about 3,250 years. In the end that ruins everyone too.
+- With a third at home the ratio is below one half at every horizon run.
+- The total disaster comes about once in 100 years, so most careers of 25 years never meet it. Horizons of 200 or 500 years belong to a house, a town or a custom, not to a man. That customs were kept because of this is not shown here.
+
 ## Limits
 
 - That a third of the danger is shared is chosen, not measured. So is the half that a convoy saves.
 - None of this shows why anyone kept a reserve or sailed in convoy. After 1568 the Castilian ships had no choice.
 
-[^q4]: Scored as a no at the setting fixed in advance (0.548 against 0.5). The statement holds in 34 of the 48 settings run, so the miss does not show that partial disasters are nearly as dangerous as total ones. For the same reason ai's 0.36, on the right side here, is no evidence that they are. The score stands for both. The 48 settings were listed in the predictions file before the run. Agreed with MS after scoring, 2026-12-29.
+[^q4]: Scored as a no at the setting fixed in advance (0.548 against 0.5). The statement holds in 34 of the 48 settings run, so the miss does not show that partial disasters are nearly as dangerous as total ones. For the same reason ai's 0.36, on the right side here, is no evidence that they are. The miss also belongs to the horizon: at the same setting the no turns to a yes after about 32 years, and the ratio is 0.24 after 200 (exploration after scoring, prompted by MS; see the addendum). The score stands for both. The 48 settings were listed in the predictions file before the run. Agreed with MS after scoring, 2026-12-29.
