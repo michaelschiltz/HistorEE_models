@@ -126,6 +126,17 @@ MS asked whether the no on Q4 comes from the short horizon, and whether 200 or 5
 - With a third at home the ratio is below one half at every horizon run.
 - The total disaster comes about once in 100 years, so most careers of 25 years never meet it. Horizons of 200 or 500 years belong to a house, a town or a custom, not to a man. That customs were kept because of this is not shown here.
 
+## Erratum: Shimai Sōshitsu kept no reserve (2026-12-29, after scoring)
+
+The predictions file says of art. 4 of Shimai's testament that "he holds back about half", and names him as the counterpart of Q6 and among those of Q2. The brief given to MS said the same. **That is wrong.** The clause reads 其外之事何事も我ふんさいの半分ほとの身もち其内にも可然候: in all other matters, live at about half your station (Shiba 1937 下 p. 24, read on the image). It asks for thrift. It sets no share of capital aside. The rule of two or three places in the same article stands.
+
+- **Q1** is not touched: Shimai stands there for the two places only.
+- **Q2** keeps three counterparts: Bava Metzia, the *Qābus-nāma* and the *Sigālovāda*.
+- **Q6 loses the only one it had** and should have been marked model-only. "Both right" in the four-case table therefore says nothing about the record for Q6.
+- **The verdicts and scores stand.** MS gave his 0.70 (Q2) and 0.80 (Q6) after a brief with this error in it. Without Q6 the four historical items give ai 0.039 and MS 0.296.
+
+The mistake is ai's. It came from a reading note of 21 December and was found when MS asked to check a phrase.
+
 ## Limits
 
 - That a third of the danger is shared is chosen, not measured. So is the half that a convoy saves.
