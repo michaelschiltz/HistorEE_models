@@ -25,6 +25,7 @@ HistorEE_models/
 │   ├── communities.jl            communities of members: a finite supply of strangers; ostracism of defectors
 │   ├── endowments.jl             the commenda situation: unequal endowments, a minimum capital for trading
 │   ├── doctrinal_regions.jl      survival inside and outside the doctrinal regions (predictions/2026-12-12-*)
+│   ├── shared_disaster.jl        an investor who spreads his money, and a disaster that strikes every ship at once (predictions/2026-12-29-shared-disaster*)
 │   ├── burgos_loss_rates.jl      yearly loss rates at Burgos, 1566–77, and how far they vary beyond chance (calibration, not a test)
 │   └── calibrated_regions.jl     the regions under mean-preserving total-loss jumps (predictions/2026-12-13-*)
 ├── reference/                    the results each script writes, committed; CI checks that they still reproduce
@@ -179,7 +180,7 @@ A result that a permitted rule improves survival under stated assumptions is kep
 - Detection of a defector is a fixed probability per period.
 - Communities are made of equal members; unequal endowments (`xA0`, `xB0`, `kmin`, `a_trades`) and the labour terms (`δ`, `w_out`) are so far used only for two-partner histories, and `communities.jl` refuses the labour terms.
 - Communities settle every period: a Contract with a longer term is not yet supported there.
-- Jumps are independent across ventures. A storm or a war that takes several ships of one season together is not modelled.
+- In the core, jumps are independent across ventures. A storm or a war that takes several ships together is modelled only in `src/shared_disaster.jl`, for an investor alone: what it does to working partners and to communities is not modelled, and the part of the danger that is shared is chosen, not measured.
 - Fault, breach of the contract's conditions and the timing of a loss within a term (Cino's distinction) are outside the model.
 
 ## Releases
