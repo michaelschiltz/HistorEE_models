@@ -85,6 +85,11 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 - README: "Where the method comes from" adds Ramsey, on belief measured by odds and on judging a habit of opinion by its record, and says that his use of mathematical expectation is not taken over. It also says what Spencer Brown objects to in Jeffreys: the word "probability", not the observer. De Finetti is cited further, for preferring scoring rules to bets and for requiring that an event be verifiable.
 
+- `test/pooling.jl`: the first check of the core itself against Peters and Adamou (2022, eq. 4.1). `history` and `settle(::Pool)` are run without a ruin floor for 1, 2, 5 and 10 ventures. It also shows that a lone trader with two ventures grows as fast as the pool: in the core the gain comes from the number of ventures. CI runs it. `scripts/pooling_peters_adamou.jl`, which the README had described as this check, never loaded the core; it is now described as an illustration, and its header cites the published paper under its right title.
+- README, "Averages across histories and along one": it is wealth that is non-ergodic, not growth. Ruin is credited to Vanhoyweghen, Verbeken and Ginis (2026), who are added to the related work, and the section says why survival, a share across histories, is reported.
+- Erratum to `predictions/2026-12-13-capital-in-venture-SCORED.md`: the reversal between 25 and 100 years comes from rare total loss and ruin, and is not the time-average reversal of ergodicity economics. The scores stand.
+- No reference file changes.
+
 ## 0.2.0 — 2026-12-13
 
 Zenodo: [10.5281/zenodo.25130479](https://doi.org/10.5281/zenodo.25130479).

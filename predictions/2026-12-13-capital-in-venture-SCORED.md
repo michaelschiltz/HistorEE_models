@@ -97,3 +97,22 @@ The table is read on MS's first reading, which is the independent record forecas
 - There is no exit: the agent who stops carrying goods once ahead is not modelled, and nor is replacement by new agents.
 - Behaviour after dissolution still follows the old rule (open item 6). `survB_keep` reports around it, but does not fix it.
 - The incentive account remains outside the model.
+
+## Erratum, 2026-12-29: what reverses the verdict between 25 and 100 years
+
+The scores above stand, and so do the figures. One sentence in "What the run shows" is withdrawn: that the change of verdict on carrying one's own goods "is the time-average reversal of ergodicity economics".
+
+**Why it is wrong.** In the model of Peters and Adamou (2022, eq. 2.4), growth rates along histories spread around the same centre at every horizon, and only the spread narrows. The median rate does not change with the horizon, so it cannot favour one course over 25 years and the other over 100.
+
+**What produces it.** Rare total loss, with ruin at the end of it. A wreck that takes his goods is unlikely in any one year, but the chance builds up: with half his goods aboard, 14 % of agents are ruined within 25 years and 43 % within a century. The rows of `reference/capital_in_venture.csv` show it, at σ = 0.20, nv = 2, r = 0 and φB = 0.10 (his median growth):
+
+| Hazard λ | Horizon | Half his goods aboard | At home |
+|---|---|---|---|
+| 0 | 25 years | 0.038 | 0.025 |
+| 0 | 100 years | 0.038 | 0.031 |
+| 0.03 | 25 years | 0.030 | 0.019 |
+| 0.03 | 100 years | 0.015 | 0.022 |
+
+Without total loss, carrying his goods is better at both horizons. The reversal appears only with it. (At home his rate rises with the horizon even without wrecks, because his savings lie idle while his profits come from the investor's growing capital.)
+
+**What stands.** At λ = 0.03 the gamble pays the typical agent over a working life and leaves him poorer over a century. The remark on the record, that surviving deeds over-represent those for whom it paid, does not depend on the withdrawn sentence.

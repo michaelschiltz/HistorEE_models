@@ -36,6 +36,7 @@ jobs:
       - name: Run the tests
         run: |
           julia --project=. test/equivalences.jl
+          julia --project=. test/pooling.jl
           julia --project=. test/doctrine.jl
           julia --project=. test/compare.jl
           julia --project=. test/second_start.jl

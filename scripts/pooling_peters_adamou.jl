@@ -1,4 +1,6 @@
-# Peters & Adamou, "The evolutionary advantage of cooperation" (arXiv:1506.03414):
+# Peters & Adamou, "The ergodicity solution of the cooperation puzzle" (Phil. Trans. R.
+# Soc. A 380, 2022, 20200425, doi:10.1098/rsta.2020.0425), eq. 4.1. A self-contained
+# illustration: it does not load the core, which test/pooling.jl checks.
 # N agents whose wealth follows geometric Brownian motion, dx = x(μ dt + σ dW).
 # Non-cooperators keep their own wealth; cooperators pool and share equally after
 # every step of length Δt. Analytic time-average growth rates:

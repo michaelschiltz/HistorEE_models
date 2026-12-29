@@ -17,9 +17,9 @@ HistorEE_models/
 ├── doctrine/regions.csv          provisional doctrinal regions, with locators; only rows read on the page are active
 ├── calibration/                  sources for calibration (premiums and losses at sea), with page locators; data only
 ├── predictions/                  predictions committed before an analysis is run, their scoring, and the method for comparing accounts
-├── test/                         the Contract reproduces the special rules; the doctrine file parses and says what the notes say; the comparison reproduces Jeffreys's table; the second start agrees with cases worked by hand
+├── test/                         the Contract reproduces the special rules; the equal pool grows as Peters and Adamou say; the doctrine file parses and says what the notes say; the comparison reproduces Jeffreys's table; the second start agrees with cases worked by hand
 ├── scripts/
-│   ├── pooling_peters_adamou.jl  check against Peters & Adamou: time-average growth of N pooled agents
+│   ├── pooling_peters_adamou.jl  illustration of Peters & Adamou, apart from the core: time-average growth of N pooled agents
 │   ├── sharing_rules.jl          two partners under each rule: individuals, institution, brother/stranger communities
 │   ├── communities.jl            communities of members: a finite supply of strangers; ostracism of defectors
 │   ├── endowments.jl             the commenda situation: unequal endowments, a minimum capital for trading
@@ -87,7 +87,7 @@ The procedure settled over the first rounds. The first has probabilities from MS
 
 ### Averages across histories and along one
 
-Wealth that grows by multiplication has two different growth rates. The *ensemble average* gives the rate at which mean wealth grows, taken across many parallel histories. The *time average* is the rate at which wealth grows along a single history in the long run; a history of finite length estimates it. Where the two differ, growth is non-ergodic, and the first says little about what any one partner lives through.
+Wealth that grows by multiplication has two different growth rates. The *ensemble average* gives the rate at which mean wealth grows, taken across many parallel histories. The *time average* is the rate at which wealth grows along a single history in the long run; a history of finite length estimates it. Where the two differ, wealth is non-ergodic, and its average across histories says little about what any one partner lives through. The growth rate itself is ergodic as long as there is no ruin: its average across histories equals its value along one history in the long run.
 
 Take a venture whose expected value grows at 5% a year, with yearly swings of 20% and no total losses. After a century:
 
@@ -97,7 +97,9 @@ Take a venture whose expected value grows at 5% a year, with yearly swings of 20
 
 The average is carried by a few very fortunate histories, and no merchant can live in several at once. A merchant has one career, in which each year starts from what the last one left. Ruin sharpens the difference: an average across histories can keep growing while many of the partners in it are already ruined.
 
-The analyses therefore report two things: the share of histories in which a partner survives, and the median of the growth rates measured along each history. Both use many histories, but only to estimate what happens to a single partner. Neither averages wealth across histories. The distinction and its application to pooling are those of Peters and Adamou (see "Related work" below), and `scripts/pooling_peters_adamou.jl` checks the code against their result.
+The analyses therefore report two things: the share of histories in which a partner survives, and the median of the growth rates measured along each history. Both use many histories, but only to estimate what happens to a single partner. Neither averages wealth across histories. The distinction and its application to pooling are those of Peters and Adamou (see "Related work" below), and `test/pooling.jl` checks the core against their result.
+
+**Ruin is not part of their model.** An absorbing barrier breaks ergodicity in a second way, even where gains merely add. For that the project relies on Vanhoyweghen, Verbeken and Ginis (2026), who rank risky courses by growth, by the probability of reaching the barrier and by the time it takes. The share of histories in which a partner survives estimates one of these quantities: the probability of not having reached ruin by a given horizon. It is a share across histories, and no single history has one. It is reported because long-run growth alone cannot rank contracts when a ship can be lost with nothing saved. A partner whose whole wealth is in one venture then loses everything sooner or later, and so does a pool of any fixed number of ventures settled once a year, since all of them can be lost in the same year. Their long-run growth rates are all minus infinity, but their chances of surviving a working life are far apart.
 
 ### What the scores do and do not show
 
@@ -137,6 +139,7 @@ The models are kept out of `HistorEE_codebooks` on purpose. That repository's bl
 A literature check in December 2026 (a web search and a deep search of the scholarly literature) found no study that combines historical partnership rules with simulated partner-level survival and time-average growth. Each ingredient has precedents:
 
 - **Ergodicity economics of pooling and insurance.** Peters and Adamou, "The ergodicity solution of the cooperation puzzle" (*Phil. Trans. R. Soc. A*, 2022), and "Insurance makes wealth grow faster" (arXiv 1507.04655), which treats a shipowner and an insurer analytically, with illustrative parameters.
+- **Ruin in ergodicity economics.** Vanhoyweghen, Verbeken and Ginis, "Ergodicity economics beyond asymptotics: a time-average decision framework for dynamics with absorbing boundaries" (*Phil. Trans. R. Soc. A* 384, 2026, 20250167, [doi:10.1098/rsta.2025.0167](https://doi.org/10.1098/rsta.2025.0167)). A decision criterion for processes that can end in ruin; it has no contracts between partners.
 - **Simulation of historical risk-sharing institutions and growth.** Greif, Iyigun and Sasson, "Risk, Institutions and Growth: Why England and Not China?" (SSRN 1801664, 2011). This is an overlapping-generations model of the Poor Law and lineage insurance; it has no merchant contracts and no ruin.
 - **Cooperative rules compared by simulated survival, outside commerce.** Aktipis et al., *Human Ecology* 44 (2016), on Maasai need-based transfers.
 - **Agent-based models of historical trading societies**, on cheating and incentives rather than ruin:
