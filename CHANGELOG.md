@@ -6,6 +6,7 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 ## Unreleased
 
+- `calibration/voc/`: every recorded voyage of the Dutch East India Company (Petram 2026, CC BY 4.0), with a coded list of the 313 voyages on which the ship was lost, seven doubtful ones, and a table by year. Data only, for choosing the years of a test; no model reads it.
 - `predictions/2026-12-30-company-reserves.md`: did the East India Company keep money back against loss, under a stock for a term (1617–1621) and under its permanent stock (1664–1667)? Seven questions on the printed calendars of its minutes. No model is run.
   - Trial (`-PILOT.md`): at most 2 of 20 entries of 1614–1616 state a reason, against 10 required. The round is stopped; neither window has been read.
   - Second trial, by amendment (`da7fc11`), on the volumes for 1622–1624 and 1660–1663 (`-TRIAL-2.md`): 1 and 3 of 10 state a reason, against 5 required of each. The round ends unscored.

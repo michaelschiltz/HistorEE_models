@@ -27,3 +27,17 @@ Points to keep in mind when mapping premiums to `jump_rate` and `recovery`:
 - The timing is not known. Payments of October to September fell mostly on policies of the year before; the script varies the lag. Claims from one event were judged over several years, which spreads it out and lowers the correlation.
 - The correlation is for sums insured in the same year. It says nothing about ships that sailed together or were caught in one event.
 - Eleven years, with a war beginning among them, are few.
+
+## Ship losses of the Dutch East India Company
+
+`voc/das_voyage.csv` and `voc/das_documentation.pdf` (there `dataset-documentation.pdf`) are unchanged copies from L. Petram, *Dutch-Asiatic Shipping (DAS) – Enriched Dataset*, DataverseNL, version 1.0, 7 April 2026, [10.34894/RJ7UEA](https://doi.org/10.34894/RJ7UEA), CC BY 4.0 (Zotero LBF634AS). It rests on the database of Bruijn, Gaastra and Schöffer. The other two files are made from it:
+
+- `voc/voc_ship_losses.csv`: one row for each voyage between the Netherlands and Asia, from 1602, on which the ship was lost (`cause`: `sea`, `enemy`, or `doubtful`), with the remark of the source. The cause was coded by ai (claude-opus-5-6) from the remarks. `year_basis` says whether the year is `stated`, was `read` by hand where the program chose the wrong date, or is `estimated` from the dates of departure and of the call at the Cape.
+- `voc/voc_losses_by_year.csv`: the same by year, without the doubtful cases, beside the ships that left and the invoices of the homeward cargoes.
+
+Points to keep in mind:
+
+- Ships that reached Asia, stayed and were lost there later are not counted. The source mentions many, but not systematically.
+- 36 voyages have neither an arrival nor a remark. They are not counted as losses.
+- **The invoices are written in two ways.** `475.06` is 475,060 guilders: the point marks thousands and final zeros have dropped off. `237,436 28,438 28,494` is three sums in guilders, added here. The documentation does not say so. Check: the eight ships of 21 May 1737 add up to 1,921,532, the total that the source gives in a remark.
+- An invoice is the cost of the cargo in Asia, not its price in the Netherlands. The ship and the money sent out are not in it.

@@ -1,0 +1,321 @@
+voyage,direction,departed,cause,year_lost,year_basis,invoice_raw,invoice_guilders,remark
+0114.2,out,1606-05-14,sea,1607,stated,,,Foundered 1607 Cabacella (Moz.).
+0115.2,out,1606-12-13,sea,1607,read,,,"The ship was forced by bad weather to take refuge in the harbour of Vlissingen, July 19th and was lost, making its way out July 20th."
+0226.1,out,1618-12-28,sea,1619,estimated,,,"Reprovisioned at Fogo Island, at 5,5¯ South and 80 miles west of Sumatra the ship caught fire and was blown up; on 14-12-1619 the sloop of the HOORN arrived with the survivors at Bantam."
+0294.2,out,1623-01-20,sea,1623,stated,,,"Wrecked near Boa Vista, 1623. Its destination was Surat."
+0323.2,out,1625-07-05,sea,1625,stated,,,"Wrecked on the roadstead of Texel, 05-07-1625."
+0324.3,out,1625-12-20,sea,1626,stated,,,"Wrecked on the coast of Portugal, 22-01-1626; 198 men were taken prisoner in Lisbon."
+0350.1,out,1627-10-12,sea,1627,stated,,,"Wrecked on the Needles of Wight, 23-10-1627."
+0351.1,out,1627-10-12,sea,1627,stated,,,"Wrecked on the Needles of Wight, 23-10-1627. Wreck discovered."
+0363.3,out,1628-05-12,sea,1628,stated,,,"Blown up off Sierra Leone, 18-10-1628."
+0372.1,out,1628-10-29,sea,1629,stated,,,"Wrecked on the Wallabi Group, 04-06-1629. Wreck has been discovered (see H. Edwards)."
+0378.1,out,1629-01-24,sea,1629,estimated,,,"From 28-01 till 17-02-1629 in the Downs; wrecked at St. Antao, 24-03-1629."
+0386.2,out,1629-05-07,sea,1629,stated,,,"Destroyed by fire in Strait Sunda, 14-11-1629."
+0398.1,out,1630-02-22,enemy,1630,estimated,,,Sailed to the equator but returned because of bad trimming and was captured by a Dunkirk privateer.
+0430.1,out,1632-11-23,enemy,1633,estimated,,,Captured by a Dunkirk privateer.
+0486.3,out,1637-01-06,sea,1637,estimated,,,Sailed on the shallows off Brouwershaven and was wrecked; crew and cargo were saved.
+0524.1,out,1639-03-12,sea,1639,stated,,,"Wrecked on the S.E. coast of Madagascar, 29-08-1639."
+0526.3,out,1639-04-19,sea,1639,estimated,,,"Wrecked off Sierra Leone, June or July 14th; crew and cargo were saved."
+0534.1,out,1640,sea,1640,stated,,,"Wrecked in a storm when ready to leave Texel, 05-01-1640."
+0612.1,out,1643-10-04,sea,1644,stated,,,"Wrecked on a reef leaving the Cape, 07-02-1644. The crew sailed to Batavia on board of the TIJGER and the VREDE."
+0697.2,out,1648-11,sea,1649,estimated,,,"Wrecked in the 'Sluise Gat', when leaving the Wielingen."
+0736.1,out,1651-05-04,sea,1651,stated,,,"Wrecked on the Vlaamse banken, 06-05-1651."
+0759.3,out,1652-11-01,sea,1653,estimated,,,"After departure from Texel the ship went to Goeree. Departure from there 09-12-1652. The ship was wrecked on the island Schouwen, crew and cargo were saved and the ship was left 21-12."
+0760.3,out,1652-11-01,sea,1653,estimated,,,After departure from Texel to Goeree. From there 09-12 back to Texel because of a lost rudder. Departure from Texel 09-02-1653. The ship was wrecked near the Shetland Islands on 02-03 (reefs of Bluemull Sound; 26 survivors; wreck recently discovered).
+0764.6,out,1653,enemy,1653,stated,,,Equipped for the Dutch war fleet and taken by the English 01-03-1653.
+0786.1,out,1654-01-12,sea,1654,estimated,,,"Riding at anchor off Texel it was wrecked during a storm, but the cargo was saved."
+0787.1,out,1654-01-12,enemy,1654,stated,,,On 24-04-1654 taken by the English at Dogger Bank.
+0833.2,out,1655-10-04,sea,1656,stated,,,"On 28-04-1656 wrecked at the west coast of Australia. Value of the cargo: fl. 185,000."
+0974.1,out,1662-05-14,sea,1662,stated,,,Wrecked at Cape Verde in June 1662.
+1023.1,out,1664-12-05,enemy,1665,estimated,,,Taken by the English.
+1027.2,out,1664-12-14,sea,1664,stated,,,"Wrecked on Stour a Stack in the Outer Skerries, Shetland I. on 20-12-1664. All hands lost, also the cargo of fl.120,000."
+1042.3,out,1665-10-28,sea,1665,read,,,The ship was wrecked west of the Shetland Islands.
+1067.3,out,1667-05-20,enemy,1667,stated,,,Taken by the English near Ireland in June 1667.
+1086.1,out,1667-12-24,sea,1668,stated,,,The ship was wrecked at the coast of Africa about 9 miles north of the Cape on 31-05-1668. Two men were drowned; one of them was the master.
+1089.1,out,1668-01-29,sea,1668,stated,,,Ran ashore at Boulogne on 14-02-1668.
+1175.2,out,1670-11-23,sea,1670,stated,,,The ship was wrecked on the Goodwin Sands on 26-11-1670.
+1223.1,out,1672-04-16,enemy,1672,estimated,,,The ship was taken by the English.
+1232.1,out,1672-10-08,enemy,1672,stated,,,Taken by the English on 10-10-1672.
+1241.4,out,1672-12-20,sea,1673,stated,,,Lost near England in February 1673.
+1257.3,out,1673-12-16,enemy,1674,stated,,,"The ship took refuge at the Shetland Islands in December 1673, where it was taken by the English in February 1674."
+1263.1,out,1674-04-20,sea,1674,stated,,,Via S. Tiago. In 1674 the ship capsized near the Maldive Islands. The master and the crew arrived safely at Cochin.
+1300.3,out,1675-05-22,enemy,1675,estimated,,,The ship was taken at the Canary Islands by 4 Turkish privateers after a heavy fight with more than 100 casualties.
+1313.1,out,1676-01-13,sea,1676,estimated,,,The ship was wrecked at the Cape Verde Islands.
+1369.1,out,1678-05-21,sea,1678,estimated,,,The ship was wrecked in the South Atlantic.
+1389.3,out,1680-02-26,sea,1680,stated,,,Wrecked between the Cape and India on 36∞ S. in August 1680. All hands lost.
+1457.1,out,1683-05-10,sea,1683,estimated,,,The ship was wrecked.
+1501.1,out,1685-05-13,enemy,1686,stated,,,The ship went to Madagascar for slave trade (arr. on 16-02-1686) but was taken in the same month by an English pirate in the river of Mamegare on Madagascar.
+1513.2,out,1686-01-04,sea,1686,estimated,,,The ship was wrecked on the Sorlings. All hands were lost.
+1567.3,out,1688-10-27,enemy,1689,estimated,,,Taken by the French in the English Channel.
+1570.1,out,1688-11-26,sea,1688,stated,,,On 29-11-1688 the ship was wrecked at Hanglip (Shetland Islands).
+1632.1,out,1691-12-26,enemy,1692,estimated,,,The ship was taken by the French off the Scottish coast and was burned.
+1658.1,out,1693-01-18,sea,1693,stated,,,Wrecked west of Robben Island in December 1693.
+1665.1,out,1693-05-04,sea,1693,estimated,,,The ship was wrecked at St. Helena Bay in December 1693.
+1671.5,out,1693-07-11,sea,1694,estimated,,,The ship disappeared after departure from the Cape.
+1737.1,out,1696-04-26,enemy,1697,stated,,,Between the Cape and Batavia taken by the French in February 1697.
+1745.2,out,1696-07-20,sea,1696,stated,,,The ship was wrecked at the Flemish coast on 22 or 23-07-1696.
+1771.1,out,1698-02-01,sea,1698,stated,,,The ship was wrecked three miles off the Cape on 27-05-1698.
+1869.4,out,1701-10-04,sea,1702,stated,,,"The ship was wrecked on 03-04-1702 at Jutteneiland, Saldanha Bay; there were 99 survivors; the cargo was lost."
+1897.1,out,1702-05-15,enemy,1703,stated,,,The ship was captured on 13-03-1703.
+1931.1,out,1703-11-19,sea,1703,stated,,,The ship was wrecked at Ameland on 13-12-1703.
+1961.4,out,1705-01-08,enemy,1705,stated,,,The ship was captured on 14-02-1705 by two pirates from St. Malo.
+1990.4,out,1706-01-20,enemy,1706,stated,,,Taken by three French ships on 13-04-1706.
+1992.1,out,1706-01-20,enemy,1706,stated,,,Taken by three French ships and burnt on 13-04-1706.
+2006.5,out,1706-06-13,enemy,1706,stated,,,On 13-07-1706 taken by seven French ships.
+2043.1,out,1707-12-30,enemy,1708,stated,,,"Taken by the French on 03-06-1708, between the equator and the Cape."
+2061.1,out,1708-10-18,enemy,1708,stated,,,The ship was taken by the French on 20-10-1708.
+2063.1,out,1708-10-26,enemy,1708,stated,,,The ship was taken by the French on 28-10-1708.
+2122.2,out,1710-10-29,sea,1711,stated,,,The ship was lost on the coast of Mozambique on 09-06-1711.
+2133.1,out,1711-01-11,enemy,1711,stated,,,At Goeree from 16-01 till 31-01-1711. Taken by the French man of war L'ARSELLE at Cape Finisterre on 21-02-1711.
+2135.1,out,1711-01-11,enemy,1711,stated,,,The ship was taken by two French ships on 30-04-1711.
+2147.3,out,1711-08-01,sea,1712,estimated,,,From 13-12-1711 till 04-01-1712 at S. Tomé. Via Annabon. Wrecked 40 miles north of the Murchinson river at the west coast of Australia. The wreck was discovered in 1927.
+2148.1,out,1711-11-03,enemy,1712,stated,,,On 18-01-1712 the ship was taken by three French warships.
+2151.5,out,1711-11-03,sea,1712,estimated,,,Lost at the reef Miouw of the Shetlands; only one man was saved.
+2153.1,out,1711-11-03,sea,1712,estimated,,,Lost at the Shetlands.
+2186.3,out,1713-03-09,sea,1713,stated,,,The ship was lost on a reef of the Shetlands on 15-03-1713.
+2282.1,out,1716-10-16,sea,1717,stated,,,On 03-10-1717 burnt at the Cape.
+2372.3,out,1719-01-14,doubtful,1719,estimated,,,On 21-01-1719 run around at the island of Wight.
+2411.2,out,1719-12-27,sea,1720,stated,,,"Wrecked at the coast of Eijerland, on 04-01-1720."
+2442.6,out,1721-02-15,sea,1721,stated,,,Officers and men left the ship on 16-03-1721 ± 80 miles west of the Sorlings.
+2475.2,out,1721-12-15,sea,1722,stated,,,On 15-06-1722 wrecked at the Cape.
+2477.1,out,1721-12-17,sea,1721,stated,,,The ship ran ashore near Plymouth in December 1721.
+2484.5,out,1721-12-22,sea,1721,stated,,,Lost at departure on 22-12-1721.
+2485.2,out,1721-12-23,sea,1722,stated,,,Wrecked at the Cape on 15-06-1722.
+2492.1,out,1722-03-03,sea,1722,stated,,,Lost at the Cape on 15-06-1722.
+2494.3,out,1722-03-03,sea,1722,stated,,,Lost at the Cape on 15-06-1722.
+2495.6,out,1722-03-03,sea,1722,stated,,,Lost at the Cape on 15-06-1722.
+2547.2,out,1723-05-24,sea,1723,stated,,,"On 07- 11-1723 wrecked on the coast of Africa, near the Olifants-river (3∞ 20' S.). 9 Men were saved."
+2555.1,out,1723-09-27,sea,1724,estimated,,,The ship was lost between the Cape and Batavia.
+2566.8,out,1724-02-10,sea,1724,stated,,,On 14-02-1724 wrecked on the sands between Grevelingen and Dunkirk.
+2600.1,out,1724-10-31,sea,1724,stated,,,The ship was wrecked at the island of Porto Santo on 19-11-1724.
+2609.1,out,1725-01-19,sea,1725,stated,,,"Wrecked at the island of Rondoe, at the coast of Norway on 08-03-1725."
+2622.1,out,1725-05-27,sea,1726,estimated,,,The ship was lost between the Cape and Batavia.
+2623.2,out,1725-05-27,sea,1726,stated,,,The ship was lost at one of the Maldive Islands on 08-05-1726. The cargo was saved.
+2630.2,out,1725-09-30,sea,1725,stated,,,The ship was wrecked near Plymouth on 09-10-1725.
+2680.1,out,1726-11-07,sea,1727,stated,,,At Duins from 13-11 till 23-11-1726. On 09-06-1727 the ship was wrecked on Gun Island in the southern part of the Houtman's Abrolhos. 82 Survivors reached Batavia on 30-04-1728 with the complete cargo. (See H. Edwards.)
+2709.5,out,1727-11-02,sea,1727,stated,,,Wrecked at the Wielingen on 17-11-1727.
+2724.3,out,1728-01-24,sea,1728,stated,,,Wrecked off the Cape on 03-07-1728.
+2726.3,out,1728-02-07,sea,1728,stated,,,Wrecked on 03-07-1728.
+2728.1,out,1728-02-07,sea,1728,stated,,,On 03-07-1728 wrecked off the Cape.
+2729.3,out,1728-03-21,sea,1728,stated,,,"Wrecked on the reefs of Barra Island near Scotland in March 1728, Remains of the ship were located in March 1972."
+2782.1,out,1729-11-11,sea,1729,stated,,,The ship was wrecked at the Noorderhaaks on 09-12-1729. Original destination was China.
+2877.3,out,1732-05-14,sea,1732,stated,,,Wrecked at Ilha de Mayo on 19-06-1732. Wreck discovered.
+2922.4,out,1733-07-06,sea,1733,stated,,,At Duins from 09-07 till 12-07-1733. On 05-08-1733 wrecked at the Cape Verde Islands.
+2977.3,out,1735-02-03,sea,1735,stated,,,Wrecked at departure on 03-02-1735.
+2978.2,out,1735-02-03,sea,1735,stated,,,Wrecked at departure on 03-02-1735.
+3016.2,out,1736-02-12,sea,1736,stated,,,"On 13-02-1736 the HILLEGOM returned to Texel, but was wrecked there, one day after its initial departure."
+3019.3,out,1736-02-12,sea,1736,stated,,,"From 13 till 18-02 the ship was back at Texel. As the BUIS (3013) the LOOSDRECHT ran ashore on Goodwin's Sand, 19-02-1736."
+3021.3,out,1736-02-12,sea,1736,stated,,,"From 13 till 18-02-1736 the ship was back at Texel. As the BUIS (3013) and the LOOSDRECHT (see 3019), the MEERMOND stranded on Goodwin's Sand, 19-02-1736."
+3173.2,out,1740-01-08,sea,1740,stated,,,One day after its departure from Texel the ROOSWIJK was wrecked at Goodwin's Sand on 09-01-1740.
+3174.4,out,1740-01-08,sea,1740,stated,,,The VIS was wrecked 'behind the Waterplaats' at the Cape on 06-05-1740.
+3233.4,out,1741-12-26,sea,1741,stated,,,The BETHLEHEM stranded at the Flemish sandbanks off Oostende on 29-12-1741. See also 3252. The ship was bound for Ceylon.
+3248.3,out,1742-05-03,sea,1742,stated,,,The WATERVLIET ran ashore off Calais on 05-05-1742. See also 3261.
+3275.1,out,1743-07-03,sea,1743,stated,,,The HOLLANDIA was wrecked at the Sortings on 13-07-1743. The wreck was found in 1971; coins from the HOLLANDIA were put up for auction in 1972.
+3389.5,out,1747-01-09,sea,1747,estimated,,,The VLISSINGEN was lost between patria and the Cape.
+3399.3,out,1747-05-31,sea,1747,stated,,,On 25-10-1747 the REIGERSDAAL was wrecked off the Cape. Wreck discovered.
+3437.1,out,1749-01-08,sea,1749,stated,,,"The AMSTERDAM made two earlier attempts to depart: 15-11-1748 (return to Texel: 19-11) and 21-11 (return: 06-12). On 26-01 -1749 the ship ran ashore between Hastings and Beachy Head. The value of silver in coins and bars was f 300,104; most of it was recovered within a few days after the loss."
+3530.1,out,1751-09-07,sea,1751,stated,,,On 18-09-1751 the AMSTELLAND ran ashore at the island Sylt.
+3582.3,out,1752-12-31,sea,1753,stated,,,"The BREDENHOF carried f 315, 000 in cash. Foundered 06-06-1753 on a reef off the coast of Mozambique; wreck discovered."
+3739.3,out,1758-10-04,sea,1758,stated,,,"On 16-10-1758 the ERFPRINS ran aground near Calais and was wrecked. It was replaced by another ERFPRINS, previously called DELFT; in April 1759 the new ERFPRINS departed from Goeree (see 3757)."
+3904.4,out,1764-06-19,sea,1765,stated,,,"On 24-02-1765 the PIJLSWAART, sailing near Batavia, caught fire in a thunder-storm and exploded. See also 3903."
+4069.4,out,1769-12-29,sea,1770,stated,,,"On 27-01-1770 the LEIMUIDEN ran aground off the island Boavista, one of the Cape Verde Islands, and was wrecked."
+4072.3,out,1769-12-29,sea,1770,stated,,,On 12/13-01-1770 the WALENBURG ran ashore off Portsal at the coast of Bretagne (Brittany) and was wrecked. See 4090.
+4100.1,out,1771-01-12,sea,1771,estimated,,,The VREDEJAAR got missing between patria and the Cape; the ship was destined for China.
+4152.4,out,1772-10-20,sea,1773,stated,,,"From 22-10 till 15-11-1772 the JONGE THOMAS called at Duins. In the Table Bay at the Cape the ship was wrecked, 01-06-1773."
+4373.3,out,1780-06-05,sea,1780,estimated,,,Sailing to the Cape the JUNO was wrecked.
+4389.3,out,1780-12-19,enemy,1781,read,,,"The HELD WOLTEMADE was bound for Ceylon. On 01-07-1781, however, the ship was taken by two English frigates, which forced it to sail to Plymouth (arrival: 03-02-1782)."
+4390.1,out,1780-12-25,enemy,1781,estimated,,,"The VROUWE KATHARINA WILHELMINA was bound for China. Soon after its departure from Goeree, however, it was seized by the English off Bevesier; in January, 1781, the ship arrived at Duins."
+4406.2,out,1783-01-17,sea,1783,stated,,,"The OOSTEREEM flew the Prussian flag. The ship was bound for China; on 21-01-1783, however, it ran aground at Goodwin's Sand and was wrecked. 4406/- Is the second voyage of this ship, which during the preceding voyage (4184/8014) was called VENUS."
+4476.1,out,1784-12-13,sea,1785,estimated,,,One day after its departure from Texel the NEERLANDS VRIJHEID ran aground off the coast of England and was wrecked.
+4513.4,out,1785-12-28,sea,1786,stated,,,The GANGES was bound for China. On 02-02-1786 the ship ran aground at Padstow in Cornwall and was wrecked.
+4535.4,out,1786-10-17,sea,1787,stated,,,"On 02-11-1786 the MERENBERG ran aground off Crookhaven in Ireland. Its cargo was taken over by the outward-bound MERENBERG (4556), previously called EIKENWOUD, which departed from Texel in March, 1787. The stranded MERENBERG was broken up in 1787."
+4682.2,out,1790-10-11,sea,1791,stated,,,From 17-10-1790 till 21-02-1791 the VALK was at Gl¸ckstadt. On 27-02- 1791 the ship was wrecked at the banks off Yarmouth.
+4686.2,out,1790-11-23,sea,1790,stated,,,"The NEGOTIE was bound for Ceylon. On 26 and 27-11-1790, however, the ship was wrecked and went to pieces off Texel."
+4692.2,out,1791-02-20,sea,1791,stated,,,"The ZAANSTROOM was bound for the Cape. On 28-02-1791, however, the ship ran aground off Barfleur in France. See the CHRISTOFFEL COLUMBUS (4688)."
+4768.4,out,1794-03-21,enemy,1794,stated,,,On 25-03-1794 the FAAM was taken by the French and brought to Brest.
+4770.1,out,1794-05-05,enemy,1794,stated,,,"On 23-04-1794 the VROUWE MARIA GEERTRUIDA sailed from Rammekens to Texel. Twenty days after its final departure from Texel the ship was seized by the French; later that year it was recaptured by the English and taken to Plymouth, where it arrived on 09-06-1794."
+4782.1,out,1794-12-19,enemy,1795,estimated,,,The NIEUWLAND was bound for China. The ship called at Duins; arrival: 19-12-1794. On 10-01-1795 the NIEUWLAND cast anchor at Plymouth; there the English put an embargo on the ship and finally confiscated it.
+4783.3,out,1794-12-22,enemy,1795,stated,,,"In August 1795, the GEERTRUIDA was captured by the English at the Cape."
+4784.2,out,1794-12-22,enemy,1795,stated,,,"The OOSTHUIZEN was bound for China. Six days after it's departure from Texel the ship called at the Stilly Islands. In December 1795, the OOSTHUIZEN was confiscated by the English."
+4786.1,out,1794-12-22,enemy,1795,estimated,,,"The WESTERMEER was bound for Batavia. Four days after the departure from Texel, however, the ship was seized by the French."
+4787.1,out,1794-12-22,enemy,1795,stated,,,"The WILLEMSTAD EN BOETSELAAR was bound for Batavia. In August 1795, the ship was captured by the English at the Cape."
+4788.1,out,1794-12-22,sea,1795,estimated,,,"The ZORG called at Plymouth, 26-12-1794 till 04-11-1795. Three days after the departure from Plymouth the ship ran aground off Boulogne and was wrecked."
+4789.1,out,1794-12-26,enemy,1795,stated,,,"On 29-12-1794 the PRINS FREDERIK called at Duins. In December 1795, the ship was conficated by the English."
+5050.1,home,1603-10-18,doubtful,1604,estimated,,,Ship of the Verenigde Compagnie; affected by shipworm and left behind in the Bay of Antongil; the cargo was taken over by the HOP VAN HOLLAND (5054).
+5064.1,home,1605-08-25,sea,1606,stated,,,"Ran ashore on the coast of Madagascar, 1606; the crew returned to Bantam."
+5077.2,home,1607-12-27,sea,1608,estimated,,,"From Bantam to Patani to take over the cargo of a Portuguese prize-ship, and lost on the coast of Guinea."
+5098.2,home,1612-10-15,sea,1613,read,,,"Ran ashore, sailing through the Amelander Gat and was lost."
+5100.3,home,1612-12-05,enemy,1613,estimated,,,"Burnt in a fight with a Portuguese carrack off St. Helena, 13-06-1613; a part of the crew sailed back to Holland aboard the VLISSINGEN and the BANTAM (5098)."
+5105.2,home,1614-12-27,sea,1615,estimated,110.37,110370,"Return fleet (5105-5108) with Pieter Both aboard the BANDA; this ship foundered on a reef in a hurricane near Mauritius; 30 deaths, including Pieter Both, 06-03-1615."
+5107.2,home,1614-12-27,sea,1615,stated,101.522,101522,"Ran ashore in a hurricane near Mauritius and was lost, 06-03-1615."
+5108.3,home,1614-12-27,sea,1615,stated,110.37,110370,"Foundered on a reef near Mauritius during a hurricane, 06-03-1615; 30 deaths."
+5168.2,home,1625-01-27,sea,1625,stated,253.027,253027,"Lost in a storm near Madagascar, 18-03-1625."
+5170.2,home,1625-01-27,sea,1625,estimated,266.764,266764,"The master died before arrival at the Cape; via Mascarenes, arrival 01-04-1625 and from 10-04 till 25-10 in the Bay of Antongil; fougth 2 Portuguese carracks near St. Helena, afterwards lost."
+5203.5,home,1629-12-18,sea,1630,estimated,271.031,271031,Burnt on 20-04 or 30-04 at 4∞33' North.
+5255.4,home,1636-12-29,sea,1637,stated,313.514,313514,"Ran ashore in the Sunda Strait, off Varkenseiland, 02-01-1637. Part of the cargo was lost, crew saved and ship broken up."
+5275.2,home,1639-01-13,sea,1639,read,264.987,264987,Wrecked off Texel.
+5346.4,home,1647-01-16,sea,1647,stated,183.018,183018,"Second return fleet (5346-5348) under command of vice-commandeur Reinier van 't Zuim aboard the WITTE OLIFANT. The HAARLEM was wrecked 25-03-1647 in Table Bay, between Robben Island and the mainland. The fleet sailed via St. Helena."
+5491.3,home,1661-12-23,sea,1662,stated,475.06,475060,"First return fleet (5491-5497) under command of Arnold de Vlaming van Oudshoorn(t) aboard the WAPEN VAN HOLLAND and Jakob Willemsz. (vice-comm. @+@ ). At the Cape the fleet waited for the return fleet of 30-01-1662. Johan van der Laan became the new commander. The ARNHEM was wrecked at Brandao, an island east of Madagascar (12-02-1662); about 80 survivors reached Mauritius and were picked up later."
+5492.3,home,1661-12-23,sea,1662,stated,520.566,520566,Was wrecked in the Indian Ocean during a storm at 25/26∞ S. (10-02-1662).
+5493.3,home,1661-12-23,sea,1662,stated,439.431,439431,Was wrecked in the Indian Ocean during a storm at 25/26∞ S (10/11-02-1662).
+5497.5,home,1661-12-23,sea,1662,stated,412.482,412482,Was wrecked in the Indian Ocean during a storm at 25/26∞ S. (10/11-02-1662).
+5498.1,home,1662-01-30,sea,1662,read,83.319,83319,Second return fleet (5498-5499) under command of Zacharias Wagenaar. After the Cape under command of Johan van der Laan (see above). The ANJELIER was wrecked at Terschelling(?).
+5523.1,home,1664-12-23,sea,1665,stated,282.786,282786,First return fleet (5523-5533) under command of Pieter de Bitter aboard the WALCHEREN (5532) and Jakob Burkhorst aboard the PHOENIX (5530). At the Cape the KOGGE and the NIEUWENHOVE (5534 and 5535) joined the fleet. The combined fleet sailed via Bergen (Norway) because of the war; 12-08-1665: battle in the Bay of Bergen against an English fleet (25 men killed and 70 wounded). After the departure from Bergen two ships were taken by the English (see below). The AMSTELLAND returned to Bergen on 16-09-1665; departure: in October. On 25-10-1665 the ship was wrecked east of Terschelling; its cargo was mainly saved.
+5526.4,home,1664-12-23,enemy,1665,stated,386.123,386123,Via Bergen (08-08 till 02-09-1665). Taken on 13-09-1665 by the English at Dogger Bank.
+5528.1,home,1664-12-23,sea,1665,estimated,293.688,293688,Was wrecked in a storm near the Cape (Febr. 1665).
+5530.5,home,1664-12-23,enemy,1665,stated,297.326,297326,"Aboard the PHOENIX was Jakob Burkhorst, vice-commandeur of the return fleet. The ship sailed via Bergen (call: 08-08 till 02-09-1665); on 13-09-1665 it was taken by the English at Dogger Bank."
+5536.2,home,1665-11-18,sea,1666,read,206.354,206354,"Separate fleet (5536-5537) from Bengal via Ceylon (departure on 29-12-1665) and Malabar; joined the fleet of 30-01-1666 at the Cape. The original cargo of the KALF from Bengal had an invoice value of 190,754. The ship sailed via Bergen. It was wrecked in the Vlie, 22 men were saved."
+5537.2,home,1665-11-18,enemy,1666,read,388.946,388946,"Original cargo from Bengal: 364,044. The VENENBURG was taken by the English."
+5547.5,home,1667-01-26,sea,1667,stated,367.68,367680,On 19-09-1667 the WAPEN VAN AMSTERDAM was wrecked south of Iceland; 14 men were saved.
+5553.3,home,1667-01-26,sea,1667,estimated,363.373,363373,Was wrecked near the Faeroe Is. in September 1667. Many men were drowned.
+5642.2,home,1673-02-04,enemy,1673,estimated,374.475,374475,"Return fleet (5642-5647) under command of Abraham Huibrechtsen aboard the WAPEN VAN VEERE (5647) and Eduard Goudsmit aboard the PIJNACKER (5645). The ALPHEN was taken by the English at St. Helena, May 1673."
+5643.1,home,1673-02-04,enemy,1673,stated,213.744,213744,"The EUROPA originally was a French ship, captured in the Indies (October 1672). According to Daghregister 1673/4 the ship left the Cape on 10-05-1673. At St. Helena it was taken by the English, May 1673."
+5644.2,home,1673-02-04,enemy,1673,stated,263.014,263014,"Due to wrong instructions the PAPENBURG was taken by the English off Texel, August 1673."
+5647.3,home,1673-02-04,enemy,1673,estimated,302.855,302855,"Aboard the WAPEN VAN VEERE was Abraham Huibrechtsen, commandeur of the return fleet. The ship was taken by the English at St. Helena, May 1673."
+5768.4,home,1683-02-27,sea,1683,estimated,621,621000,The AZIË was wrecked on 17∞ N.
+5774.5,home,1683-02-27,sea,1683,stated,"645,273 7,461",652734,"Aboard the TIDORE was Hendrik van Oudshoorn, commandeur of the return fleet. On 27-09-1683 the ship was wrecked at Ameland."
+5782.4,home,1684-02-08,sea,1684,stated,540.999,540999,"Second return fleet (5782-5788) under command of Jorephas Vos aboard the RIDDERSCHAP VAN HOLLAND (5787). According to Valentijn the fleet departed on 16-02-1684. Acc. to K.A. 1271 the fleet had a crew of 1022 men, among whom 133 soldiers and 53 impotenten. During a heavy storm in the Indian Ocean the AFRIKA was wrecked, 23-04-1684."
+5812.2,home,1685-12-18,sea,1686,stated,454.402,454402,Acc. to Valentijn the ship departed on 06-12-1685 from Bengal. On 16-02-1686 it was wrecked at Terra de Natal.
+5865.1,home,1689-12-29,sea,1690,estimated,131.368,131368,"First return fleet (5865-5872) under command of Johan Parve aboard the NEDERLAND (5866) and Abraham Post aboard the LAND VAN SCHOUWEN (5870). At the Cape the first fleet of 07-02-1690 (except the CHINA, 5874) and the second of 12-03-1690 from Ceylon joined the fleet. The KAPELLE was wrecked near the Shetland Islands."
+5867.1,home,1689-12-29,sea,1690,estimated,112.502,112502,The PIJLSWAART was wrecked near the Shetland Islands.
+5870.5,home,1689-12-29,sea,1690,estimated,201.27,201270,"Aboard the LAND VAN SCHOUWEN was Abraham Post, vice-commandeur of the return fleet. The ship went astray from the fleet at 62∞N. and was wrecked near the Shetland Islands."
+5873.6,home,1690-02-07,sea,1690,estimated,484.112,484112,The first ships from Ceylon (5873-5875) joined the first return fleet of 29-12-1689 at the Cape. The WAPEN VAN ALKMAAR was wrecked near the Shetland Islands.
+5899.3,home,1692-01-30,enemy,1692,stated,243.773,243773,Willem Kemp was commandeur of the return fleet. Acc. to K.A. 4007 the crew consisted of 184 men. The WATERLAND sailed via Saldanha Bay (01 till 21-05-1692). On 12-09-1692 the ship was attacked by the French and sunk with all hands at 45∞N.
+5900.1,home,1692-02-28,sea,1692,stated,858.26,858260,"The ship from Ceylon (5900-5903) joined the return fleet of 30-01-1692 at the Cape. The GOEDE HOOP was wrecked at the Cape, 05-06-1692; from the cargo 562,488 was saved and carried to patria aboard the EMMENES (5911)."
+5904.2,home,1692-03-06,sea,1692,stated,,,On 10-06-1692 the HOGERGEEST was wrecked at the Cape.
+5962.5,home,1697-01-15,sea,1697,stated,383.564,383564,"The BANTAM was wrecked off Vlissingen, 03-12-1697. Aboard the BANTAM was Hendrik Pronk, commandeur of the return fleet (5962-5973); he died during the voyage and was buried at the Cape. Schout-by-nacht Hendrik Gravia aboard the DRIEBERGEN (5964) replaced him. Hendrik van Buitenhem was vice-commandeur aboard the STAD KEULEN (5967)."
+5973.2,home,1697-01-15,sea,1697,stated,229.601,229601,"The WADDINXVEEN was wrecked at the Cape, 24-05-1697; 4 men were saved."
+5975.4,home,1697-02-17,sea,1697,stated,372.692,372692,"The OOSTERLAND was wrecked in the Table Bay, 24-05-1697."
+6034.3,home,1700-01-21,sea,1700,stated,233.251,233251,Wrecked on 29-05-1700 off Pernambuco.
+6049.2,home,1700-12-19,sea,1701,estimated,,,Missing between Batavia and the Cape
+6152.1,home,1706-04-02,sea,1706,estimated,6.671,6671,The HAZELNOOT sunk in the Spanish Sea.
+6183.3,home,1708-01-15,sea,1708,estimated,"300,302 594 594 594",302084,Lost near Mauritius.
+6184.1,home,1708-01-15,sea,1708,estimated,"205,107 594",205701,Lost near Mauritius.
+6243.1,home,1710-12-20,sea,1711,estimated,"277,675 8,575",286250,"The BENNEBROEK was wrecked in Struys Baai, east of Cape Agulhas."
+6246A.,home,1710-12-20,sea,1711,estimated,214.383,214383,Lost after departure.
+6247.3,home,1710-12-20,sea,1711,estimated,198.581,198581,Lost after departure.
+6389.2,home,1716-12-12,sea,1717,estimated,176.652,176652,Wrecked at Mauritius.
+6508.1,home,1721-09-22,sea,1722,stated,449.504,449504,Wrecked in 1722 between Batavia and the Cape.
+6510.4,home,1721-09-22,sea,1722,stated,317.691,317691,"According to N.A. 1902 XXVI, 94 the cargo was 357,691. Wrecked in 1722 near Mauritius."
+6512.4,home,1721-09-22,sea,1722,stated,242.314,242314,Wrecked in 1722 near Mauritius.
+6513.5,home,1721-11-30,sea,1722,stated,368.388,368388,Wrecked on 08-01-1722 at 26∞15' S.
+6521.2,home,1721-11-30,sea,1722,stated,453.293,453293,Wrecked on 08-01-1722 at 26∞15'S.
+6522.1,home,1721-11-30,sea,1722,stated,273.029,273029,Wrecked in 1722 near Mauritius.
+6541.2,home,1722-09-26,sea,1722,estimated,"237,436 28,438 28,494",294368,Wrecked near Cape Agulhas
+6644.1,home,1725-11-20,sea,1726,estimated,188.108,188108,Lost at 31∞S.
+6649 A. 2,home,1725-11-20,sea,1725,stated,255.534,255534,"Lost at 31∞S. According to N.A. 1902 XXVI, 94 the THEODORA departed on 11-12-1725 from Batavia."
+6652.6,home,1725-11-20,sea,1726,estimated,192.64,192640,Lost at 31∞S.
+6755.2,home,1729-02-03,sea,1729,estimated,361.882,361882,Wrecked on its way to patria.
+6837.3,home,1732-01-01,sea,1732,stated,"276,105 2,499 2,499",281103,Wrecked at Terschelling on 28-09-1732
+6901.1,home,1734-02-28,sea,1734,estimated,325.332,325332,Wrecked between Batavia and the Cape.
+6991.2,home,1737-01-01,sea,1737,stated,126.954,126954,"Wrecked at the Cape on 21-05-1737. The total loss of those on board the ships, wrecked on 21-05-1737, was 208; the loss of cargo amounted up to f 1,921,532 (see also: 6992, 6993, 6998-7000, 7002, and 7003.)"
+6992.3,home,1737-01-02,sea,1737,stated,134.915,134915,Wrecked at the Cape on 21-05-1737.
+6993.2,home,1737-01-02,sea,1737,stated,143.531,143531,Wrecked at the Cape on 21-05-1737.
+6998.3,home,1737-02-06,sea,1737,stated,248.156,248156,Wrecked at the Cape on 21-05-1737.
+6999.3,home,1737-02-06,sea,1737,stated,368.732,368732,Wrecked at the Cape on 21-05-1737.
+7000.6,home,1737-02-06,sea,1737,stated,239.992,239992,Wrecked at the Cape on 21-05-1737.
+7002.1,home,1737-02-06,sea,1737,stated,244.81,244810,Wrecked at the Cape on 21-05-1737.
+7003.1,home,1737-02-06,sea,1737,stated,414.442,414442,Wrecked at the Cape on 21-05-1737.
+7019.4,home,1737-12-17,sea,1738,estimated,130.345,130345,The 91 men aboard the RE1GERSBROEK included 71 seafarers. The ship was wrecked off Zeeland and smashed against the Westkapelsedijk.
+7040.2,home,1738-04-02,sea,1738,stated,"137,984 33,853 33,638",205475,Wrecked in the Channel between Goudstaart and Dartmouth on 08-1 1-1738.
+7054.5,home,1738-12-14,sea,1739,stated,"191,679 191,679",383358,Lost sight of by the accompanying ships since 17-02-1739. Wrecked between Bengal and the Cape.
+7063.3,home,1739-01-05,sea,1739,estimated,"118,927 6,090",125017,Lost between Ceylon and the Cape.
+7066.5,home,1739-01-05,sea,1739,estimated,158.237,158237,Lost between Ceylon and the Cape.
+7085.2,home,1739-12-10,sea,1740,estimated,116.483,116483,"Wrecked between Batavia and the Cape. Commandeur of the return fleet was Jurriaan Wolbergen, master of the KASTEEL VAN TILBURG (7088)."
+7086.6,home,1739-12-10,sea,1740,estimated,114.086,114086,Wrecked between Batavia and the Cape.
+7087.2,home,1739-12-10,sea,1740,estimated,257.883,257883,Wrecked between Batavia and the Cape.
+7088.1,home,1739-12-10,sea,1740,estimated,165.841,165841,Jurriaan Wolbergen was commandeur of the return fleet. The KASTEEL VAN TILBURG was wrecked between Batavia and the Cape.
+7089.2,home,1739-12-10,sea,1740,estimated,115.899,115899,Wrecked between Batavia and the Cape.
+7102.2,home,1740-04-02,sea,1740,estimated,"50,103 27,241 27,235 26,678 26,627",157884,Lost between Batavia and the Cape.
+7115.2,home,1740-12-03,sea,1741,stated,131.765,131765,"The HILVERSBEEK exploded off the island Flores (one of the Azores), 28-06-1741."
+7130.1,home,1741-11-07,sea,1742,stated,264.363,264363,"The 22 passengers aboard the AMSTERDAM included admiraal Adriaan Valkenier with 5 servants and 13 lijfschutten (bodyguards). At the Cape this former Gouverneur-Generaal was arrested; he was accused by the future G.-G. Van Imhoff of being responsible for the notorious 'Chinese Murders' in Batavia in 1740. In August, 1742, Valkenier was transported back to Batavia (see 3241). The AMSTERDAM was wrecked off the Shetland Islands."
+7134.1,home,1741-12-15,sea,1742,stated,246.115,246115,"The ANANAS called at False Bay. On 17-10-1742 it ran ashore off Calais. Schout-bij-nacht of the return fleet was Jan van Heemstede, master of the STRIJEN (7137)."
+7136.1,home,1741-12-15,sea,1742,stated,223.131,223131,"The 99 men aboard the OUDE ZIJPE included 12 impotenten and 14 passengers. The ship ran ashore off Zandvoort, 19/20-09-1742. Wreck discovered."
+7138.2,home,1741-12-31,sea,1742,estimated,427.213,427213,On 27-05-1742 the ENKHUIZEN arrived at Robben Island. Lost between the Cape and Patria. See also 3274.
+7139.2,home,1742-01-02,sea,1742,estimated,89.289,89289,The 116 man aboard the ABBEKERK included 16 impotenten and 6 passengers. The ship was wrecked between the Cape and Patria. See also 3313.
+7142.1,home,1742-01-19,doubtful,1742,stated,313.545,313545,The 115 men aboard the HORSTENDAAL included 11 impotenten and 5 passengers. On 18-09-1742 the ship ran ashore between Callantsoog and Huisduinen in the Buizegat.
+7145.6,home,1742-01-27,sea,1742,stated,98.838,98838,The WESTERBEEK ran ashore off Fero on 02-09-1742.
+7170.4,home,1743-01-14,sea,1743,estimated,141.243,141243,Missing between the Cape and Patria.
+7178.2,home,1743-10-17,sea,1744,stated,94.405,94405,"Wrecked between the Cape and Patria, 19-05-1744."
+7182.5,home,1743-10-17,sea,1744,stated,156.19,156190,"Wrecked between the Cape and Patria, 19-05-1744."
+7203.3,home,1744-03,sea,1744,estimated,,,Missing between Batavia and the Cape.
+7225.2,home,1745-03-02,sea,1745,estimated,151.405,151405,Missing between Batavia and the Cape.
+7238.4,home,1746-01-10,sea,1746,estimated,"234,812 73,015",307827,Missing between Batavia and the Cape.
+7257.4,home,1747-01-15,sea,1747,estimated,,,The ship was wrecked off Guinea.
+7274.3,home,1747-11-12,sea,1748,estimated,212.281,212281,Missing between Batavia and the Cape.
+7275.2,home,1747-11-12,sea,1748,estimated,124.01,124010,Missing between Batavia and the Cape.
+7276.4,home,1747-11-12,doubtful,1748,stated,206.623,206623,Ran ashore on a reef near Cape Agulhas (April 1748) and was towed to the Cape. According to a resolution of 24-11-1748 the WELTEVREDEN was broken up at the Cape.
+7277.1,home,1747-11-24,sea,1748,estimated,417.198,417198,Missing between Batavia and the Cape.
+7350.1,home,1750-11-30,sea,1752,stated,"197,387 84,070",281457,"The 8 passengers were condemned persons. In February, 1751, the WAPEN VAN HOORN lost all its masts in a storm; a few days later is was spoken by the OVERNES (7348) east of Cape Agulhas (27-02). The WAPEN VAN HOORN called at the island Ascension, 10-05-1751. On 28-01-1752 the ship sank off Cape Finisterre; Jakob Greef and 32 other members of the crew were saved."
+7371.1,home,1751-12-18,sea,1752,stated,714.936,714936,"Wrecked on 10-01-1752 on Geldria's Doogte, wreck discovered."
+7429.2,home,"[1754-10-01,1754-10-02]",sea,1755,estimated,,,Sailing off Bengal the Hartekamp ran aground in a heavy storm and was wrecked.
+7430.2,home,"[1754-10-01,1754-10-02]",sea,1755,estimated,,,Sailing off Bengal the WITSBURG ran aground in a heavy storm and was wrecked.
+7470.2,home,1756-01-14,sea,1756,estimated,119.425,119425,The 11 passengers included eight condemned persons; the destination was the Cape. The LUCHTENBURG got missing between Batavia and the Cape.
+7471.3,home,1756-01-14,sea,1756,estimated,329.314,329314,"The 10 passengers included nine condemned persons, eight criminals disembarked at the Cape. Crew at the Cape: 119. The NIEUWVIJVERVREUGD exploded and was wrecked off Shetland Islands."
+7472.1,home,1756-01-14,sea,1756,estimated,228.484,228484,"The 17 passengers included two slaves and nine condemned persons; the criminals were destined for the Cape. The PERSIJNENBURG, however, went missing between Batavia and the Cape."
+7502.3,home,1757-02-14,sea,1757,stated,466.548,466548,"The NAARSTIGHEID departed from Bengal twelve days late (see 7498 and 7499). In June 1757 the ship reached Delagoa Bay in a very tumbledown conditon; on 01-07-1757 the NAARSTIGHEID was finally given up and set on fire. Its cargo was transported to the Cape by the HECTOR (see 3557), which sailed twice from the Cape to the Bay, and by the SCHOLTENBURG, which had arrived at the Cape in March 1 759 (see 3743). The SCHOLTENBURG finally carried the cargo from the Cape to patria in 1760 (see 7581)."
+7505.5,home,1757-10-29,sea,1758,stated,313.746,313746,The eight passengers included three condemned persons; two criminals disembarked at the Cape. On 21-05-1758 the AKERENDAM sank due to leakage.
+7530.5,home,1758-10-31,sea,1759,estimated,240.961,240961,The BEVALLIGHEID got missing between the Cape and patria.
+7643.3,home,1763-01-19,sea,1763,estimated,824.318,824318,The VISVLIET was lost between Bengal and the Cape.
+7648.1,home,1763-05-10,sea,1763,estimated,"59,295 4,819 317 73 37 37",64578,Lost between Batavia and the Cape.
+7663.3,home,1764-01-25,sea,1764,estimated,277.363,277363,Lost between Batavia and the Cape.
+7664.2,home,1764-01-25,sea,1764,estimated,"380,765 240 240 240 240",381725,"Lost between Batavia and the Cape. 3811/7664 was the second voyage of this ship, which during its preceding voyage was called VROUWE REBECCA JACOBA (3668/7568)."
+7738.2,home,1767-05-16,sea,1767,stated,60.489,60489,"The VROUWE ELISABETH DOROTHEA departed from Batavia with at least 91 men on board; the 2 passengers were condemned persons. The ship called at St. Helena (departure on 09-09). During the voyage 12 members of the crew died. In the night of 27/28-11-1767 the VROUWE ELISABETH DOROTHEA ran ashore between Petten and Callantsoog and was wrecked; only 6 persons were rescued, (see P. Dekker). See also the VREEBURG (4030)."
+7784.3,home,1769-01-13,sea,1769,estimated,"95,318 69,874",165192,The NIJENBORG was wrecked between Batavia and the Cape.
+7808.5,home,1770-01-17,sea,1770,estimated,"227,852 300 300 300",228752,The VROUWE PETRONELLA MARIA was wrecked between Batavia and the Cape.
+7810.2,home,1770-01-29,sea,1770,estimated,616.458,616458,The ENKHUIZEN was wrecked between Bengal and the Cape.
+7811.1,home,1770-01-29,sea,1770,estimated,607.075,607075,The VAILLANT was wrecked between Bengal and the Cape.
+7842.2,home,1771-07-02,sea,1772,stated,,,"The RIJNSBURG was bound for the Republic via China and Bengal; sailing to China, however, it was wrecked in 1772. See also the HERSTELDER (7877)."
+7883.5,home,1773-01-30,sea,1773,estimated,113.745,113745,The DUINENBURG was wrecked between the Cape and patria.
+7889.3,home,1773-07-15,sea,1773,stated,,,"The VROUWE MARGARETHA MARIA was bound for patria via Bengal, but on its way to Bengal it was wrecked in 1773."
+7900.5,home,1773-11-18,sea,1774,stated,274.114,274114,Arriving at the Cape the HUIS TE BIJWEG ran ashore on 20-02-1774. On 31-12-1780 the ship was laid up.
+7977.3,home,1776-11-08,sea,1777,stated,99.919,99919,Between 14 and 16-05-1777 the DUIVENBRUG was wrecked off the Canary Islands.
+7989.2,home,1777-02-05,sea,1777,stated,"273,689 25,006",298695,On 31-08-1777 the OVERHOUT ran ashore near Egmond aan Zee and was wrecked.
+8015.1,home,1778-02-18,sea,1778,estimated,119.894,119894,The EENDRACHT was wrecked between Batavia and the Cape.
+8026.5,home,1778-11-10,sea,1779,stated,137.983,137983,"One of the 2 passengers was a slave. On 24-07-1779 the WOESTDUIN was wrecked off Zeeland between ,,de Noorderrassen en Deurloo\."""
+8033.2,home,1779-01-29,sea,1779,estimated,571.242,571242,The ABBERKERK was wrecked between the Cape and patria.
+8034.1,home,1779-01-29,sea,1779,estimated,745.266,745266,The VREDENHOF was wrecked between the Cape and patria.
+8045.2,home,1779-10-27,sea,1780,stated,150.971,150971,On 05-01-1780 the MENTOR ran on the reef off Cape Agulhas in a heavy storm and was wrecked.
+8050.1,home,1779-12-17,sea,1780,estimated,692.863,692863,Sailing between China and the Cape the ZEEPLOEG was wrecked.
+8064.1,home,1780-11-01,enemy,1781,stated,169.465,169465,The 13 passengers included 4 slaves. On 24-05-1781 the CONCORDIA was sunk by an English privateer off the Azores.
+8071.4,home,1781-01-15,enemy,1781,stated,657.355,657355,On 21-07-1781 the HONKOOP was taken by the English in Saldanha Bay. See also the SENHOR DE BONFIM E SANCTA MARIA (8083).
+8072.3,home,1781-01-15,enemy,1781,stated,516.911,516911,On 21-07-1781 the HOOGKARSPEL was captured by the English in Saldanha Bay. See also the SENHOR DE BONFIM E SANCTA MARIA (8083).
+8073.1,home,1781-01-15,enemy,1781,stated,643.543,643543,On 21-07-1781 the MIDDELBURG was burnt down in Saldanha Bay. See also the SENHOR DE BONFIM E SANCTA MARIA (8083).
+8074.1,home,1781-01-15,enemy,1781,stated,658.673,658673,On 21-07-1781 the PAREL was seized by the English in Saldanha Bay. See also the SENHOR DE BONFIM E SANCTA MARIA (8083).
+8075.2,home,1781-01-20,enemy,1781,stated,"427,490 353,265 130",780885,On 21-07-1781 the DANKBAARHEID was taken by the English in Saldanha Bay.
+8078.3,home,1781-02-15,sea,1781,estimated,133.785,133785,"In June, 1781, the INDIAAN sailed to the Hout Bay. Later on the ship departed from the Cape to sail to Mauritius, but it was missing since."
+8079.3,home,1781-02-22,enemy,1781,stated,,,On 26-06-1781 the NOORDBEEK was captured by the English and taken to Plymouth.
+8080.4,home,1781-05-01,enemy,1782,stated,,,"Sailing to patria the GROENENDAAL was seized by the English, probably in 1782."
+8097.4,home,1783-12-15,sea,1784,stated,,,On 30-06-1784 the HOOP went to pieces off the Cape.
+8101.3,home,1784-02-02,sea,1784,stated,658.673,658673,"The BRESLAU flew the Prussian flag. On 11-11-1784 the ship was wrecked off Boulogne. 4408/8101 was the third voyage of this ship, which during its preceding voyages was called BLOK (4327/8049). See also the GANGES (8106)."
+8124.1,home,1784-11-06,sea,1785,estimated,129.245,129245,Sailing to the Cape the HARMONIE was wrecked. See also the MEEUWTJE (4477).
+8127.2,home,1784-11-18,sea,1785,estimated,122.32,122320,Sailing from Batavia to the Cape the OVERDUIN was wrecked. See also the MEEUWTJE (4477).
+8132.3,home,1784-12-08,sea,1785,estimated,"97,427 1,221 632",99280,Sailing from Batavia to the Cape the BREDENHOF was wrecked.
+8136.1,home,1785-01-27,sea,1785,stated,802.928,802928,On 04-05-1785 the BREDERODE sank off Cape Agulhas; 80 men were saved.
+8178.3,home,1786-11-15,sea,1787,estimated,"108,271 1,140",109411,Sailing from Batavia to the Cape the VREDE EN VRIJHEID probably was wrecked.
+8201.1,home,1787-11-04,sea,1788,estimated,,,At the Cape the AVENHORN was wrecked.
+8207.1,home,1787-12-08,sea,1788,stated,254.877,254877,On 25-08-1788 the MARIA ran aground and went to pieces in Plettenberg Bay near the Cape. Part of the cargo was saved and taken over by the outward-bound JONGE FRANK (4621) and the homeward-bound DUIFJE (8312).
+8218.1,home,1788-03-01,sea,1788,estimated,"1,008,000",1008000,"Sailing from China to the Cape the ADMIRAAL DE SUFFREN was wrecked, in the South China Sea."
+8246.1,home,1789-02-27,sea,1789,estimated,"148,819 108,567",257386,The DRIETAL HANDELAARS was wrecked off the Cape.
+8269.2,home,1789-11-18,sea,1790,estimated,76.75,76750,The 101 seafarers included 26 Chinese. Sailing to the Cape the ROTTERDAMS WELVAREN was wrecked.
+8286.1,home,1790-02-27,doubtful,1790,stated,,,"The passenger was a condemned person. On 06-07-1790 the ZEENIMF ran aground at the Cape and was severely damaged; one month later it got afloat again (07-08-1790). Then the ship was presumably repaired; the ZEENIMF never returned to patria, however."
+8287.3,home,1790-03-06,sea,1790,estimated,236.077,236077,Sailing from Batavia to the Cape the SLOT TER HOGE was wrecked.
+8337.2,home,1792-02-21,sea,1792,estimated,228.507,228507,Sailing from Batavia to the Cape the GOUVERNEUR FALCK was wrecked.
+8338.2,home,1792-02-22,doubtful,1792,estimated,107.625,107625,At the Cape the DRIE GEBROEDERS sprang a leak and was beached. The greater part of the cargo was saved.
+8339.3,home,1792-02-28,sea,1792,estimated,248.209,248209,Sailing from Batavia to the Cape the BARBESTEIN was wrecked.
+8353.2,home,1792-12-03,doubtful,1793,stated,880.794,880794,According to K.A. 4336 Jakob Arkebout was master. On 20-05-1793 the ZEELAND ran aground at the Cape. Later on the ship was sold.
+8363.1,home,1793-02-07,sea,1793,estimated,135.474,135474,"Between Batavia and the Cape the DEMERARY was wrecked. At the Cape the master of an American ship informed the Company's authorities, that during the voyage he had spoken the DEMERARY and had found it in a very bad condition. See also the STAR (4748)."
+8370.2,home,1793-12-15,enemy,1794,stated,,,On 04-01-1794 the EXPEDITIE was captured by a French privateer and taken to Mauritius.
+8379.3,home,1794-11-22,enemy,1795,stated,115.96,115960,"Originally the VROUWE AGATHA departed from the Cape on 18-05-1795; due to adverse wind the ship returned two days later. In June, 1795, the VROUWE AGATHA was seized by the English off St. Helena and taken to Shannon in Ireland."
+8381.2,home,1794-11-22,enemy,1795,stated,89.176,89176,"In June, 1795, the DORDWIJK was captured by the English off St. Helena and taken to Shannon in Ireland."
+8383.1,home,1794-11-22,enemy,1795,stated,139.517,139517,"On 18-05-1795 the HOUGLY originally departed from the Cape; two days later the ship had to return because of adverse wind. In June, 1795, the HOUGLY was captured by the English off St. Helena; while sailing to Cork in Ireland they set the ship on fire and sank it (01-09-1795)."
+8384.1,home,1794-11-22,enemy,1795,stated,110.574,110574,"In August, 1795, the KROMHOUT was taken by the English off the Shetlands."
+8385.4,home,1794-11-22,enemy,1795,stated,61.361,61361,"On 18-05-1795 the MENTOR originally departed from the Cape; two days later the ship had to return because of adverse wind. In June, 1795, the MENTOR was seized by the English off St. Helena and taken to Shannon in Ireland."
+8386.2,home,1794-11-22,enemy,1795,stated,81.527,81527,"On 18-05-1795 the SURSEANCE originally departed from the Cape; two days later the ship had to return because of adverse wind. In June, 1795, the SURSEANCE was taken by the English off St. Helena. On 05-09-1795 the ship was wrecked."
+8388.2,home,1795-01-23,enemy,1795,stated,124.126,124126,The ship was taken by the English on 14-06-1795.
+8394.1,home,1795-01-24,enemy,1795,stated,716.139,716139,"On 18-05-1795 the ZEELELIE originally departed from the Cape; two days later the ship had to return because of adverse wind. In June, 1795, the ZEELELIE was captured by the English off St. Helena and taken to Shannon in Ireland. The ship was wrecked off the Scilly Islands later that year."
+8396.3,home,1795,enemy,1795,stated,457.491,457491,"On 18-05-1795 the ALBLASSERDAM originally departed from the Cape; two days later the ship had to return because of adverse wind. In June, 1795, the ALBLASSERDAM was captured by the English off St. Helena and taken to Shannon in Ireland. One passenger was a condemned person."
+8398.2,home,1795,enemy,1795,stated,,,"Date of arrival at the Cape unknown. On 18-05-1795 the MEERMIN originally departed from the Cape; two days later the ship had to return because of adverse wind. In June, 1795, the MEERMIN was captured by the English off St. Helena and taken to Shannon in Ireland."
+8399.1,home,1795,enemy,1795,stated,50.232,50232,"Almost all data concerning this homeward-bound voyage are missing. In August, 1795, the JONGE BONIFACIUS was captured by the English at the Cape."
+8400.1,home,1795,enemy,1795,stated,85.711,85711,"Almost all data concerning this homeward-bound voyage are missing. In August, 1795, the LOUISA ANTHONY was taken by the English at the Cape."
+8401.1,home,1795,enemy,1795,stated,106.435,106435,"Almost all data concerning this homeward-bound voyage are missing. In August, 1795, the VERTROUWEN was captured by the English at the Cape."
