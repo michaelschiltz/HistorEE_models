@@ -7,6 +7,7 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 ## Unreleased
 
 - `predictions/2026-12-30-voc-reserves-TRIAL.md`: rules of a reading trial on the yearly statements of the Dutch East India Company (Nationaal Archief 1.04.02, inv. 4583, 4585, 4590), fixed before any page was opened. Test years ruled by MS: 1662 and 1737.
+  - Result (`-TRIAL-RESULT.md`, readings in `-TRIAL-readings.csv`): by the letter 4583 passes on its figures, 4585 and 4590 fail. The causes lie in the archive and in the rules (two pages not photographed, a clerk's sums that do not add up, too few lists), not in any misreading found. MS decides.
 - `calibration/voc/`: every recorded voyage of the Dutch East India Company (Petram 2026, CC BY 4.0), with a coded list of the 313 voyages on which the ship was lost, seven doubtful ones, and a table by year. Data only, for choosing the years of a test; no model reads it.
 - `predictions/2026-12-30-company-reserves.md`: did the East India Company keep money back against loss, under a stock for a term (1617–1621) and under its permanent stock (1664–1667)? Seven questions on the printed calendars of its minutes. No model is run.
   - Trial (`-PILOT.md`): at most 2 of 20 entries of 1614–1616 state a reason, against 10 required. The round is stopped; neither window has been read.

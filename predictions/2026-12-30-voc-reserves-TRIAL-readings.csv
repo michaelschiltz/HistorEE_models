@@ -1,0 +1,293 @@
+inventory,scan,part,line,unit,first_reading,written_total
+4590,963,page,1,pounds Flemish,58589.4.9,311968.0.4
+4590,963,page,2,pounds Flemish,48364.15.8,311968.0.4
+4590,963,page,3,pounds Flemish,2911.7.0,311968.0.4
+4590,963,page,4,pounds Flemish,21019.14.6,311968.0.4
+4590,963,page,5,pounds Flemish,980.1.7,311968.0.4
+4590,963,page,6,pounds Flemish,92.2.5,311968.0.4
+4590,963,page,7,pounds Flemish,84.3.0,311968.0.4
+4590,963,page,8,pounds Flemish,30260.2.4,311968.0.4
+4590,963,page,9,pounds Flemish,2140.1.6,311968.0.4
+4590,963,page,10,pounds Flemish,590.17.1,311968.0.4
+4590,963,page,11,pounds Flemish,1907.17.1,311968.0.4
+4590,963,page,12,pounds Flemish,5812.0.0,311968.0.4
+4590,963,page,13,pounds Flemish,1733.8.1,311968.0.4
+4590,963,page,14,pounds Flemish,166.14.3,311968.0.4
+4590,963,page,15,pounds Flemish,176.2.2,311968.0.4
+4590,963,page,16,pounds Flemish,140.2.9,311968.0.4
+4590,963,page,17,pounds Flemish,4361.4.8,311968.0.4
+4590,963,page,18,pounds Flemish,148.5.2,311968.0.4
+4590,963,page,19,pounds Flemish,973.11.8,311968.0.4
+4590,963,page,20,pounds Flemish,557.3.2,311968.0.4
+4590,963,page,21,pounds Flemish,603.18.11,311968.0.4
+4590,963,page,22,pounds Flemish,78.3.2,311968.0.4
+4590,963,page,23,pounds Flemish,54.0.5,311968.0.4
+4590,963,page,24,pounds Flemish,48464.3.1,311968.0.4
+4590,963,page,25,pounds Flemish,7004.19.11,311968.0.4
+4590,963,page,26,pounds Flemish,51209.17.9,311968.0.4
+4590,963,page,27,pounds Flemish,7335.0.5,311968.0.4
+4590,963,page,28,pounds Flemish,5402.7.2,311968.0.4
+4590,963,page,29,pounds Flemish,716.12.8,311968.0.4
+4590,963,page,30,pounds Flemish,6574.4.10,311968.0.4
+4590,963,page,31,pounds Flemish,3515.13.2,311968.0.4
+4590,964,"page, with 311968.0.4 carried over",1,pounds Flemish,28.3.1,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",2,pounds Flemish,14090.15.3,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",3,pounds Flemish,210375.18.10,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",4,pounds Flemish,24165.18.11,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",5,pounds Flemish,43.14.2,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",6,pounds Flemish,107180.1.0,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",7,pounds Flemish,47072.4.4,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",8,pounds Flemish,21495.6.2,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",9,pounds Flemish,6.5.1,737245.18.1
+4590,964,"page, with 311968.0.4 carried over",10,pounds Flemish,819.10.11,737245.18.1
+4590,987,nagelen,1,guilders,2446040.16,4482981.11
+4590,987,nagelen,2,guilders,955564.2,4482981.11
+4590,987,nagelen,3,guilders,319488.2,4482981.11
+4590,987,nagelen,4,guilders,236622.18,4482981.11
+4590,987,nagelen,5,guilders,270934.3,4482981.11
+4590,987,nagelen,6,guilders,254331.10,4482981.11
+4590,987,drooge en klamme nagelen,1,guilders,594.11,629.5
+4590,987,drooge en klamme nagelen,2,guilders,34.14,629.5
+4590,987,moernagelen,1,guilders,2393.17,5639.19
+4590,987,moernagelen,2,guilders,1206.15,5639.19
+4590,987,moernagelen,3,guilders,437.18,5639.19
+4590,987,moernagelen,4,guilders,688.1,5639.19
+4590,987,moernagelen,5,guilders,397.4,5639.19
+4590,987,moernagelen,6,guilders,516.4,5639.19
+4590,988,nooten,1,guilders,1857361.19,3127934.10
+4590,988,nooten,2,guilders,625471.6,3127934.10
+4590,988,nooten,3,guilders,141187,3127934.10
+4590,988,nooten,4,guilders,185881.6,3127934.10
+4590,988,nooten,5,guilders,192430.4,3127934.10
+4590,988,nooten,6,guilders,125602.15,3127934.10
+4590,988,heele rompen,1,guilders,472238.4,1660514.17.8
+4590,988,heele rompen,2,guilders,482905.7.8,1660514.17.8
+4590,988,heele rompen,3,guilders,240675.17,1660514.17.8
+4590,988,heele rompen,4,guilders,176467.18,1660514.17.8
+4590,988,heele rompen,5,guilders,124539.3,1660514.17.8
+4590,988,heele rompen,6,guilders,163688.8,1660514.17.8
+4590,988,halve rompen,1,guilders,54656.18,62382.10
+4590,988,halve rompen,2,guilders,7001.1,62382.10
+4590,988,halve rompen,3,guilders,724.11,62382.10
+4590,989,stucken,1,guilders,6598.15,29351.6
+4590,989,stucken,2,guilders,1212.19,29351.6
+4590,989,stucken,3,guilders,1318.2,29351.6
+4590,989,stucken,4,guilders,14821.10,29351.6
+4590,989,stucken,5,guilders,5400,29351.6
+4590,989,bolsters,1,guilders,137.10,254.8
+4590,989,bolsters,2,guilders,116.18,254.8
+4590,989,mannetges,1,guilders,636.12,1184.16
+4590,989,mannetges,2,guilders,240.3,1184.16
+4590,989,mannetges,3,guilders,60,1184.16
+4590,989,mannetges,4,guilders,100.7,1184.16
+4590,989,mannetges,5,guilders,86.10,1184.16
+4590,989,mannetges,6,guilders,61.4,1184.16
+4590,990,blancke foulie,1,guilders,1815448.3,3528394.4
+4590,990,blancke foulie,2,guilders,849595.5,3528394.4
+4590,990,blancke foulie,3,guilders,209794.18,3528394.4
+4590,990,blancke foulie,4,guilders,223788,3528394.4
+4590,990,blancke foulie,5,guilders,200252.5,3528394.4
+4590,990,blancke foulie,6,guilders,229515.13,3528394.4
+4590,990,bruijne foulie,1,guilders,46542.8,162577.16.8
+4590,990,bruijne foulie,2,guilders,66208.14.8,162577.16.8
+4590,990,bruijne foulie,3,guilders,11006.7,162577.16.8
+4590,990,bruijne foulie,4,guilders,15981.1,162577.16.8
+4590,990,bruijne foulie,5,guilders,12577.19,162577.16.8
+4590,990,bruijne foulie,6,guilders,10261.7,162577.16.8
+4590,990,kleijne foulie,1,guilders,37902,78918.17
+4590,990,kleijne foulie,2,guilders,23195.14,78918.17
+4590,990,kleijne foulie,3,guilders,8131.17,78918.17
+4590,990,kleijne foulie,4,guilders,661.14,78918.17
+4590,990,kleijne foulie,5,guilders,3592.10,78918.17
+4590,990,kleijne foulie,6,guilders,5435.2,78918.17
+4590,991,kaneel fardelen,1,guilders,401496.10,787586.2
+4590,991,kaneel fardelen,2,guilders,199028.12,787586.2
+4590,991,kaneel fardelen,3,guilders,43877.6,787586.2
+4590,991,kaneel fardelen,4,guilders,48890.13,787586.2
+4590,991,kaneel fardelen,5,guilders,45322.4,787586.2
+4590,991,kaneel fardelen,6,guilders,48970.17,787586.2
+4590,991,kaneel kassen,1,guilders,10991,34698.10
+4590,991,kaneel kassen,2,guilders,8170.9,34698.10
+4590,991,kaneel kassen,3,guilders,10874.3,34698.10
+4590,991,kaneel kassen,4,guilders,4346.2,34698.10
+4590,991,kaneel kassen,5,guilders,128.14,34698.10
+4590,991,kaneel kassen,6,guilders,188.2,34698.10
+4590,991,salpeter,1,guilders,7920,20121.15
+4590,991,salpeter,2,guilders,12201.15,20121.15
+4590,992,zwavel,1,guilders,1449.17.8,6933
+4590,992,zwavel,2,guilders,5483.2.8,6933
+4590,992,namrack,1,guilders,3677.4.8,8423.2
+4590,992,namrack,2,guilders,2675.14.8,8423.2
+4590,992,namrack,3,guilders,590.4.8,8423.2
+4590,992,namrack,4,guilders,313.5.8,8423.2
+4590,992,namrack,5,guilders,603.16,8423.2
+4590,992,namrack,6,guilders,562.17,8423.2
+4590,992,gom,1,guilders,2908.8,4571.18
+4590,992,gom,2,guilders,1663.10,4571.18
+4590,992,grana,1,guilders,699.1,1041.12
+4590,992,grana,2,guilders,342.11,1041.12
+4590,993,chambers 993,1,guilders,7412551.4,14472153.8
+4590,993,chambers 993,2,guilders,3270273.17,14472153.8
+4590,993,chambers 993,3,guilders,1020772.3.8,14472153.8
+4590,993,chambers 993,4,guilders,1024844.11.8,14472153.8
+4590,993,chambers 993,5,guilders,886912.14,14472153.8
+4590,993,chambers 993,6,guilders,856798.18,14472153.8
+4590,988,"geswavelde nooten (single sum, no subtotal)",1,guilders,38.6,
+4590,988,"goede noten uijt de rompen (single sum, no subtotal)",1,guilders,15943.18,
+4590,988,"gestoocke noten (single sum, no subtotal)",1,guilders,160776.12,
+4590,989,"noten bedurven tot monster (single sum, no subtotal)",1,guilders,35.2,
+4590,989,"foulie nooten (single sum, no subtotal)",1,guilders,345.8,
+4590,990,"swarte foulie (single sum, no subtotal)",1,guilders,76.1,
+4590,991,"bruijne peper (single sum, no subtotal)",1,guilders,57539.12,
+4590,991,"sapanhout siams (single sum, no subtotal)",1,guilders,1350,
+4590,992,"poeijer suijcker (single sum, no subtotal)",1,guilders,34547.0.8,
+4590,992,"persiaens koper (single sum, no subtotal)",1,guilders,7.4,
+4590,992,"paarlen (single sum, no subtotal)",1,guilders,765,
+4590,997-998,whole list,1,guilders,8394,8105906.3.8
+4590,997-998,whole list,2,guilders,540020.7,8105906.3.8
+4590,997-998,whole list,3,guilders,369127.12,8105906.3.8
+4590,997-998,whole list,4,guilders,271189.3,8105906.3.8
+4590,997-998,whole list,5,guilders,580020.13,8105906.3.8
+4590,997-998,whole list,6,guilders,910604.8,8105906.3.8
+4590,997-998,whole list,7,guilders,32969.7,8105906.3.8
+4590,997-998,whole list,8,guilders,198837.1,8105906.3.8
+4590,997-998,whole list,9,guilders,17303.16,8105906.3.8
+4590,997-998,whole list,10,guilders,1545.6,8105906.3.8
+4590,997-998,whole list,11,guilders,1119.12,8105906.3.8
+4590,997-998,whole list,12,guilders,304673.15,8105906.3.8
+4590,997-998,whole list,13,guilders,20627.3,8105906.3.8
+4590,997-998,whole list,14,guilders,24591.19,8105906.3.8
+4590,997-998,whole list,15,guilders,40203.7,8105906.3.8
+4590,997-998,whole list,16,guilders,71698.9,8105906.3.8
+4590,997-998,whole list,17,guilders,8929.10,8105906.3.8
+4590,997-998,whole list,18,guilders,1128.11,8105906.3.8
+4590,997-998,whole list,19,guilders,1607.12,8105906.3.8
+4590,997-998,whole list,20,guilders,242.10,8105906.3.8
+4590,997-998,whole list,21,guilders,2178.4,8105906.3.8
+4590,997-998,whole list,22,guilders,7664.8,8105906.3.8
+4590,997-998,whole list,23,guilders,50801.1,8105906.3.8
+4590,997-998,whole list,24,guilders,2192.10,8105906.3.8
+4590,997-998,whole list,25,guilders,10581.11,8105906.3.8
+4590,997-998,whole list,26,guilders,6420.18,8105906.3.8
+4590,997-998,whole list,27,guilders,7363.19,8105906.3.8
+4590,997-998,whole list,28,guilders,867.15,8105906.3.8
+4590,997-998,whole list,29,guilders,750.8,8105906.3.8
+4590,997-998,whole list,30,guilders,630.3,8105906.3.8
+4590,997-998,whole list,31,guilders,202.12,8105906.3.8
+4590,997-998,whole list,32,guilders,394375.12,8105906.3.8
+4590,997-998,whole list,33,guilders,135801.12,8105906.3.8
+4590,997-998,whole list,34,guilders,791953.6,8105906.3.8
+4590,997-998,whole list,35,guilders,106698.13,8105906.3.8
+4590,997-998,whole list,36,guilders,72269.18,8105906.3.8
+4590,997-998,whole list,37,guilders,7746.13,8105906.3.8
+4590,997-998,whole list,38,guilders,82744.14,8105906.3.8
+4590,997-998,whole list,39,guilders,35705.3,8105906.3.8
+4590,997-998,whole list,40,guilders,518,8105906.3.8
+4590,997-998,whole list,41,guilders,269675.17,8105906.3.8
+4590,997-998,whole list,42,guilders,1976354.19,8105906.3.8
+4590,997-998,whole list,43,guilders,175404.10,8105906.3.8
+4590,997-998,whole list,44,guilders,54414.15,8105906.3.8
+4590,997-998,whole list,45,guilders,112.12,8105906.3.8
+4590,997-998,whole list,46,guilders,125.3,8105906.3.8
+4590,997-998,whole list,47,guilders,307517.6.8,8105906.3.8
+4585,697,page,1,guilders,1455,12988.14.8
+4585,697,page,2,guilders,727.10,12988.14.8
+4585,697,page,3,guilders,315,12988.14.8
+4585,697,page,4,guilders,300,12988.14.8
+4585,697,page,5,guilders,345,12988.14.8
+4585,697,page,6,guilders,5391,12988.14.8
+4585,697,page,7,guilders,960,12988.14.8
+4585,697,page,8,guilders,3495.4.8,12988.14.8
+4585,698,page,1,guilders,2035,12901
+4585,698,page,2,guilders,2160,12901
+4585,698,page,3,guilders,1680,12901
+4585,698,page,4,guilders,2166,12901
+4585,698,page,5,guilders,150,12901
+4585,698,page,6,guilders,54,12901
+4585,698,page,7,guilders,192,12901
+4585,698,page,8,guilders,1824,12901
+4585,698,page,9,guilders,2640,12901
+4583,78,"whole list, 1645",1,guilders,42002.7,3293898.17.6
+4583,78,"whole list, 1645",2,guilders,27280.4,3293898.17.6
+4583,78,"whole list, 1645",3,guilders,42700.12,3293898.17.6
+4583,78,"whole list, 1645",4,guilders,36228.15,3293898.17.6
+4583,78,"whole list, 1645",5,guilders,7026.4,3293898.17.6
+4583,78,"whole list, 1645",6,guilders,27817.5,3293898.17.6
+4583,78,"whole list, 1645",7,guilders,821463.8,3293898.17.6
+4583,78,"whole list, 1645",8,guilders,184942.13,3293898.17.6
+4583,78,"whole list, 1645",9,guilders,13439.11,3293898.17.6
+4583,78,"whole list, 1645",10,guilders,36647.2,3293898.17.6
+4583,78,"whole list, 1645",11,guilders,31242.12,3293898.17.6
+4583,78,"whole list, 1645",12,guilders,9974.16,3293898.17.6
+4583,78,"whole list, 1645",13,guilders,3843.12,3293898.17.6
+4583,78,"whole list, 1645",14,guilders,177364.19,3293898.17.6
+4583,78,"whole list, 1645",15,guilders,153278.8,3293898.17.6
+4583,78,"whole list, 1645",16,guilders,55880.5.8,3293898.17.6
+4583,78,"whole list, 1645",17,guilders,299393.14,3293898.17.6
+4583,78,"whole list, 1645",18,guilders,12253.14.8,3293898.17.6
+4583,78,"whole list, 1645",19,guilders,101102.3.14,3293898.17.6
+4583,78,"whole list, 1645",20,guilders,15559.10.8,3293898.17.6
+4583,78,"whole list, 1645",21,guilders,108669.6,3293898.17.6
+4583,78,"whole list, 1645",22,guilders,176355.12.8,3293898.17.6
+4583,78,"whole list, 1645",23,guilders,13080.9,3293898.17.6
+4583,78,"whole list, 1645",24,guilders,12487,3293898.17.6
+4583,78,"whole list, 1645",25,guilders,130557.15.8,3293898.17.6
+4583,78,"whole list, 1645",26,guilders,39071.13.8,3293898.17.6
+4583,78,"whole list, 1645",27,guilders,714235.2,3293898.17.6
+4583,98,"whole list, 1646",1,guilders,101268.19,3704333.17
+4583,98,"whole list, 1646",2,guilders,31039.14,3704333.17
+4583,98,"whole list, 1646",3,guilders,18578,3704333.17
+4583,98,"whole list, 1646",4,guilders,19813.6,3704333.17
+4583,98,"whole list, 1646",5,guilders,117588.7,3704333.17
+4583,98,"whole list, 1646",6,guilders,41872.13,3704333.17
+4583,98,"whole list, 1646",7,guilders,159.18,3704333.17
+4583,98,"whole list, 1646",8,guilders,240636.7,3704333.17
+4583,98,"whole list, 1646",9,guilders,360,3704333.17
+4583,98,"whole list, 1646",10,guilders,151540.14,3704333.17
+4583,98,"whole list, 1646",11,guilders,196524.5,3704333.17
+4583,98,"whole list, 1646",12,guilders,467760.12,3704333.17
+4583,98,"whole list, 1646",13,guilders,17092.1,3704333.17
+4583,98,"whole list, 1646",14,guilders,19939.2,3704333.17
+4583,98,"whole list, 1646",15,guilders,5046.10,3704333.17
+4583,98,"whole list, 1646",16,guilders,1205905.6,3704333.17
+4583,98,"whole list, 1646",17,guilders,365050.4,3704333.17
+4583,98,"whole list, 1646",18,guilders,40241.18,3704333.17
+4583,98,"whole list, 1646",19,guilders,147693.12,3704333.17
+4583,98,"whole list, 1646",20,guilders,34132.7,3704333.17
+4583,98,"whole list, 1646",21,guilders,95669.19,3704333.17
+4583,98,"whole list, 1646",22,guilders,64420.16,3704333.17
+4583,98,"whole list, 1646",23,guilders,4900.19,3704333.17
+4583,98,"whole list, 1646",24,guilders,160492.13,3704333.17
+4583,98,"whole list, 1646",25,guilders,1500.8,3704333.17
+4583,98,"whole list, 1646",26,guilders,1032.10,3704333.17
+4583,98,"whole list, 1646",27,guilders,110659.18,3704333.17
+4583,98,"whole list, 1646",28,guilders,43412.11,3704333.17
+4583,118,"whole list, 1647",1,guilders,153552.5,3856663.6
+4583,118,"whole list, 1647",2,guilders,42479.10,3856663.6
+4583,118,"whole list, 1647",3,guilders,96884,3856663.6
+4583,118,"whole list, 1647",4,guilders,13842.1,3856663.6
+4583,118,"whole list, 1647",5,guilders,4535.4,3856663.6
+4583,118,"whole list, 1647",6,guilders,79.18,3856663.6
+4583,118,"whole list, 1647",7,guilders,1477.10,3856663.6
+4583,118,"whole list, 1647",8,guilders,3384.12,3856663.6
+4583,118,"whole list, 1647",9,guilders,179798.1,3856663.6
+4583,118,"whole list, 1647",10,guilders,1070840.15,3856663.6
+4583,118,"whole list, 1647",11,guilders,444084.4,3856663.6
+4583,118,"whole list, 1647",12,guilders,14871.14,3856663.6
+4583,118,"whole list, 1647",13,guilders,40062.19,3856663.6
+4583,118,"whole list, 1647",14,guilders,36248.2,3856663.6
+4583,118,"whole list, 1647",15,guilders,44407.15,3856663.6
+4583,118,"whole list, 1647",16,guilders,22429.16,3856663.6
+4583,118,"whole list, 1647",17,guilders,55768.9,3856663.6
+4583,118,"whole list, 1647",18,guilders,336255.9,3856663.6
+4583,118,"whole list, 1647",19,guilders,140118.2,3856663.6
+4583,118,"whole list, 1647",20,guilders,93404.2,3856663.6
+4583,118,"whole list, 1647",21,guilders,10245.18,3856663.6
+4583,118,"whole list, 1647",22,guilders,26567.2,3856663.6
+4583,118,"whole list, 1647",23,guilders,33672.2,3856663.6
+4583,118,"whole list, 1647",24,guilders,2104.7,3856663.6
+4583,118,"whole list, 1647",25,guilders,323134.8,3856663.6
+4583,118,"whole list, 1647",26,guilders,1307.19,3856663.6
+4583,118,"whole list, 1647",27,guilders,102878.10,3856663.6
+4583,118,"whole list, 1647",28,guilders,70052.10,3856663.6
+4583,118,"whole list, 1647",29,guilders,492175.15,3856663.6
