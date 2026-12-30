@@ -8,6 +8,7 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 - `predictions/2026-12-30-company-reserves.md`: did the East India Company keep money back against loss, under a stock for a term (1617–1621) and under its permanent stock (1664–1667)? Seven questions on the printed calendars of its minutes. No model is run.
   - Trial (`-PILOT.md`): at most 2 of 20 entries of 1614–1616 state a reason, against 10 required. The round is stopped; neither window has been read.
+  - Second trial, by amendment (`da7fc11`), on the volumes for 1622–1624 and 1660–1663 (`-TRIAL-2.md`): 1 and 3 of 10 state a reason, against 5 required of each. The round ends unscored.
 - `src/shared_disaster.jl` and `test/shared_disaster.jl`: a rare disaster that strikes every ship in one place at once, with each ship's own danger held equal across cases. It is a file of its own; `src/sharing_core.jl` and every reference file are unchanged. Predictions: `predictions/2026-12-29-shared-disaster.md`.
 - `scripts/shared_disaster.jl` and `reference/shared_disaster.csv` (13,056 rows): the analysis of those predictions (`177db84`, `6b80127`, amendment `9123c19`). No existing reference file moves.
   - Scored in `-SCORED.md`: four of six are yes. Brier over the five historical items: ai 0.033, MS 0.245. ai had worked out rough values by formula beforehand.
