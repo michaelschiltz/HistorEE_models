@@ -1,0 +1,147 @@
+/* @theme historee */
+/* @size 16:9 1280px 720px */
+
+/*
+ * HistorEE onboarding theme for Marp (Marp for VS Code, marp-cli).
+ * Mirrors the Claude Slides decks of 2026-12-05: Georgia throughout, parchment and ink,
+ * terracotta for "Try it", teal for answers.
+ *
+ * Markdown conventions the theme relies on, so that the same file reads well on GitHub:
+ *   ###### eyebrow          small capitals above the title
+ *   ## title
+ *   #### lead statement     pushed to the foot of the slide
+ *   ##### source line       small grey text
+ *   > **Notes.** ...        facilitator notes: shown on GitHub, hidden on the slide
+ *   - **Card title**<br>text    a list becomes cards on a slide with class cards2, cards3 or flow
+ * Slide classes (<!-- _class: ... -->): dark, paper, ans, center, cards2, cards3, cards4, flow, nums, ghost2, split, thanks.
+ */
+
+section {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  padding: 64px 84px 84px;
+  background: #F6F1E7;
+  color: #1F2A33;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+section.paper { background: #ECE4D3; }
+section.dark { background: #1F2A33; color: #F6F1E7; justify-content: flex-end; }
+section.center { justify-content: center; }
+
+h1, h2, h3, h4, h5, h6 { font-family: Georgia, 'Times New Roman', serif; color: #1F2A33; }
+h1 { font-size: 76px; line-height: 1.04; font-weight: 600; margin: 0 0 28px; }
+h2 { font-size: 44px; line-height: 1.1; font-weight: 600; margin: 0 0 28px; }
+h3 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+h4 { font-size: 26px; line-height: 1.3; font-weight: 400; margin: auto 0 0; padding-top: 20px; }
+h5 { font-size: 16px; line-height: 1.4; font-weight: 400; color: #5E6266; margin: 16px 0 0; }
+h6 { font-size: 15px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #9A4A2A; margin: 0 0 14px; }
+section.ans h6 { color: #2F6F73; }
+
+p { margin: 0 0 12px; color: #4A4F55; }
+strong { color: #1F2A33; }
+em { font-style: italic; }
+code { font-family: 'Courier New', monospace; font-size: 0.92em; background: none; color: inherit; padding: 0; }
+
+ul, ol { margin: 0; padding-left: 34px; color: #4A4F55; font-size: 24px; }
+li { margin: 0 0 14px; }
+
+blockquote { display: none; }
+
+table { display: table; border-collapse: collapse; width: 100%; font-size: 19px; color: #1F2A33; background: transparent; }
+th, td { text-align: left; padding: 7px 12px; border: none; background: transparent; }
+th { font-weight: 600; border-bottom: 2px solid #1F2A33; }
+td { border-bottom: 1px solid #D6CCB8; }
+tr { background: transparent !important; }
+
+/* Dark statement slides */
+section.dark h1, section.dark h2, section.dark h3, section.dark h4, section.dark strong { color: #F6F1E7; }
+section.dark h4 { margin-top: 20px; }
+section.dark h5 { color: #AEB6BD; }
+section.dark h6 { color: #E0A07F; }
+section.dark p { color: #C9CFD4; }
+
+/* Lists as cards */
+section.cards2 ul, section.cards3 ul, section.flow ul {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  gap: 24px 32px;
+  align-items: stretch;
+}
+section.cards2 ul { grid-template-columns: 1fr 1fr; }
+section.cards3 ul { grid-template-columns: 1fr 1fr 1fr; }
+section.flow ul { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 44px; }
+section.cards2 li, section.cards3 li, section.flow li {
+  position: relative;
+  margin: 0;
+  background: #ECE4D3;
+  border-top: 4px solid #9A4A2A;
+  padding: 22px 26px;
+  color: #4A4F55;
+  font-size: 20px;
+}
+section.paper.cards2 li, section.paper.cards3 li { background: #F6F1E7; }
+section.ans li { border-top-color: #2F6F73; }
+section.dark.cards2 li, section.dark.cards3 li { background: #2B3945; border-top-color: #E0A07F; color: #C9CFD4; }
+section.cards2 li > strong:first-child, section.cards3 li > strong:first-child, section.flow li > strong:first-child {
+  display: block;
+  margin-bottom: 8px;
+}
+section.cards2 li > strong:first-child + br, section.cards3 li > strong:first-child + br, section.flow li > strong:first-child + br { display: none; }
+
+/* Big numbers on cards */
+section.nums li > strong:first-child { font-size: 64px; line-height: 1; color: #9A4A2A; font-weight: 600; margin-bottom: 12px; }
+
+/* One dashed card (the second) */
+section.ghost2 li:nth-child(2) { background: transparent; border: 2px dashed #5E6266; }
+
+/* Four steps with arrows */
+section.flow li { font-size: 17px; padding: 18px 20px; }
+section.flow li:last-child { border-top-color: #2F6F73; }
+section.flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -36px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  color: #9A4A2A;
+}
+
+/* Page numbers */
+section::after { font-size: 14px; color: #5E6266; font-family: Georgia, serif; right: 36px; bottom: 28px; padding: 0; }
+section.dark::after { color: #AEB6BD; }
+
+/* Four cards in a row, no arrows */
+section.cards4 ul { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; list-style: none; padding: 0; gap: 24px; align-items: stretch; }
+section.cards4 li { margin: 0; background: #ECE4D3; border-top: 4px solid #9A4A2A; padding: 22px 24px; color: #4A4F55; font-size: 20px; }
+section.cards4 li > strong:first-child { display: block; margin-bottom: 8px; }
+section.cards4 li > strong:first-child + br { display: none; }
+
+/* Links */
+a { color: #9A4A2A; text-decoration: underline; }
+h1 a, h2 a { color: inherit; }
+section.dark a { color: #E0A07F; }
+
+/* Image slides: text column on the left, picture on the right (![bg right:52% contain](...)) */
+section.split h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  background: linear-gradient(#9A4A2A, #9A4A2A) left bottom / 180px 3px no-repeat;
+}
+section.split p { font-size: 17px; line-height: 1.45; }
+section.split h5 { font-size: 15px; margin-top: 10px; }
+
+/* Closing slide: a short rule above the title */
+section.thanks h2 {
+  padding-top: 26px;
+  background: linear-gradient(#E0A07F, #E0A07F) left top / 90px 3px no-repeat;
+}

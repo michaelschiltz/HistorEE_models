@@ -1,0 +1,5 @@
+# Marp CLI settings for the onboarding deck (onboarding/*.md). Marp CLI reads this
+# file when it is run from the repository root, e.g.
+#   npx @marp-team/marp-cli onboarding/models-2026-12-31.md --pdf
+themeSet:
+  - onboarding/marp/historee.css

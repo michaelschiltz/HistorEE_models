@@ -1,0 +1,7 @@
+{
+  // Marp for VS Code: the deck in onboarding/ uses this theme ("theme: historee"), a copy of
+  // onboarding/marp/historee.css in HistorEE_codebooks. Change it there first, then copy it here.
+  // The overflow diagnostic flags a slide whose content runs past its padding.
+  "markdown.marp.themes": ["./onboarding/marp/historee.css"],
+  "markdown.marp.diagnostics.slideContentOverflow": true
+}

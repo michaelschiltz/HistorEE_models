@@ -6,6 +6,9 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 ## Unreleased
 
+- `onboarding/models-2026-12-31.md`: a self-guided slide deck for newcomers, with three exercises, a self-check and facilitator notes. It opens by asking anyone who may soon code blind to stop, since it reports results.
+  - It is a Marp deck that also reads on GitHub. The theme, `onboarding/marp/historee.css`, is a copy of the one in HistorEE_codebooks; `.vscode/settings.json` and `.marprc.yml` register it.
+  - No code or reference file changes.
 - `predictions/2026-12-30-voc-reserves-TRIAL.md`: rules of a reading trial on the yearly statements of the Dutch East India Company (Nationaal Archief 1.04.02, inv. 4583, 4585, 4590), fixed before any page was opened. Test years ruled by MS: 1662 and 1737.
   - Result (`-TRIAL-RESULT.md`, readings in `-TRIAL-readings.csv`): by the letter 4583 passes on its figures, 4585 and 4590 fail. The causes lie in the archive and in the rules (two pages not photographed, a clerk's sums that do not add up, too few lists), not in any misreading found. MS decides.
   - Amendment (`-TRIAL-AMENDMENT.md`), after the result was known: MS passes the words of all three volumes; the trial goes on in 4585 and 4590 with complete lists only, under the same mark.

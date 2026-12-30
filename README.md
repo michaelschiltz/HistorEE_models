@@ -30,6 +30,7 @@ HistorEE_models/
 │   ├── burgos_loss_rates.jl      yearly loss rates at Burgos, 1566–77, and how far they vary beyond chance (calibration, not a test)
 │   └── calibrated_regions.jl     the regions under mean-preserving total-loss jumps (predictions/2026-12-13-*)
 ├── reference/                    the results each script writes, committed; CI checks that they still reproduce
+├── onboarding/                   a self-guided slide deck for newcomers, in Markdown (Marp); not for anyone who may soon code blind
 ├── Project.toml, Manifest.toml   the Julia environment, pinned
 ├── .github/workflows/reference.yml   CI: rerun every script, fail if any reference file changes
 └── .githooks/pre-push            research-ledger hook (git config core.hooksPath .githooks)
