@@ -54,7 +54,7 @@ Install Julia 1.13.5 (`juliaup add 1.13.5`), then, from the repository root:
 julia --project=. scripts/sharing_rules.jl
 ```
 
-Each script prints its tables and rewrites its files in `reference/`. The short ones, such as this one, take a few seconds, about a third of it compilation. The long ones (`capital_in_venture.jl`, `same_ship.jl`, `sea_loan.jl` and `savings_settings.jl` among them) take several minutes or more, and a CI run of every script the better part of an hour or more. The two tests against the record read coded deeds from `HistorEE_codebooks`, expected beside this repository or at the path in the environment variable `HISTOREE_CODEBOOKS`.
+Each script prints its tables and rewrites its files in `reference/`. The short ones, such as this one, take a few seconds, about a third of it compilation. The long ones (`capital_in_venture.jl`, `same_ship.jl`, `sea_loan.jl` and `savings_settings.jl` among them) take several minutes or more, and a CI run of every script two to three and a half hours (December 2026). The two tests against the record read coded deeds from `HistorEE_codebooks`, expected beside this repository or at the path in the environment variable `HISTOREE_CODEBOOKS`.
 
 ## Reference results and reproducibility
 

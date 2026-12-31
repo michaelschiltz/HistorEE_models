@@ -49,4 +49,7 @@ Simulation models for HistorEE, and the forecasts that are scored against them. 
 - **Every push is publication,** and is anchored in the public research-ledger. A force push is refused by `.githooks/pre-push`.
 - **Record each change in `CHANGELOG.md`,** and say there whether any reference file moves.
 
-How contributors other than the maintainer propose changes has not been ruled yet. Ask before opening a pull request.
+## Contributions from others
+
+- **Work on a branch, open a pull request, and merge only after the maintainer's review.** CI must pass first. This is the rule of `HistorEE_codebooks` (`ONBOARDING.md` §7 there), ruled for this repository on 31 December 2026.
+- **A predictions file is sealed by the maintainer's push, not by a pull request.** The research-ledger anchors pushes from his clone only, so propose the questions on a branch, and write no script until he has pushed them.
