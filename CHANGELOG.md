@@ -6,6 +6,9 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 ## Unreleased
 
+- README brought up to date: the script list is complete, running times are given for the short and the long scripts, "What the scores do and do not show" covers the later rounds, and the section on the state of the evidence covers all fourteen rounds opened by 30 December. The pooled Brier scores now run over 63 predictions (ai 0.145, MS 0.238) and leave out the Dutch East India Company round, in which no model was run. The earlier figures, 0.155 and 0.254 over 46, were correct.
+- `AGENTS.md`, with `CLAUDE.md` as a pointer: the rules for any agent working here, gathered from the README, the method file and the predictions files. No new rule.
+- `onboarding/models-2026-12-31.md`: three facilitator notes follow the changes above. No code or reference file changes.
 - `onboarding/models-2026-12-31.md`: a self-guided slide deck for newcomers, with three exercises, a self-check and facilitator notes. It opens by asking anyone who may soon code blind to stop, since it reports results.
   - It is a Marp deck that also reads on GitHub. The theme, `onboarding/marp/historee.css`, is a copy of the one in HistorEE_codebooks; `.vscode/settings.json` and `.marprc.yml` register it.
   - No code or reference file changes.

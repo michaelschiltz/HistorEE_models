@@ -18,22 +18,32 @@ HistorEE_models/
 ├── doctrine/regions.csv          provisional doctrinal regions, with locators; only rows read on the page are active
 ├── calibration/                  sources for calibration (premiums and losses at sea), with page locators; data only
 ├── predictions/                  predictions committed before an analysis is run, their scoring, and the method for comparing accounts
-├── test/                         the Contract reproduces the special rules; the equal pool grows as Peters and Adamou say; the doctrine file parses and says what the notes say; the comparison reproduces Jeffreys's table; the second start agrees with cases worked by hand
+├── test/                         the Contract reproduces the special rules; the equal pool grows as Peters and Adamou say; the doctrine file parses and says what the notes say; the comparison reproduces Jeffreys's table; the second start and the shared disaster agree with cases worked by hand
 ├── scripts/
 │   ├── pooling_peters_adamou.jl  illustration of Peters & Adamou, apart from the core: time-average growth of N pooled agents
 │   ├── sharing_rules.jl          two partners under each rule: individuals, institution, brother/stranger communities
 │   ├── communities.jl            communities of members: a finite supply of strangers; ostracism of defectors
 │   ├── endowments.jl             the commenda situation: unequal endowments, a minimum capital for trading
 │   ├── doctrinal_regions.jl      survival inside and outside the doctrinal regions (predictions/2026-12-12-*)
+│   ├── calibrated_regions.jl     the regions under mean-preserving total-loss jumps (predictions/2026-12-13-calibrated-jumps*)
+│   ├── recalibrated_hazard.jl    the same at the loss rate of the Antwerp claims (predictions/2026-12-13-recalibrated-hazard*)
+│   ├── savings_settings.jl       what the working partner does with his savings during the partnership (predictions/2026-12-13-savings-settings*)
+│   ├── same_ship.jl              his own goods at home, on the comanda's ship, or under a sea loan (predictions/2026-12-13-same-ship*)
+│   ├── capital_in_venture.jl     his own capital in the joint venture, under two loss rules (predictions/2026-12-13-capital-in-venture*)
+│   ├── own_goods_test.jl         test against the record: own goods and a share of the loss in deeds coded blind (predictions/2026-12-14-own-goods-record-test*)
+│   ├── lanfranco_census.jl       test against the record: who bears the loss in Lanfranco's partnerships (predictions/2026-12-14-lanfranco-census*)
+│   ├── sea_loan.jl               the sea loan of the deeds beside the comanda (predictions/2026-12-22-sea-loan*)
+│   ├── second_start.jl           a ruined traveller dropped, lent his share again, or carrying for a quarter (predictions/2026-12-23-second-start*)
 │   ├── shared_disaster.jl        an investor who spreads his money, and a disaster that strikes every ship at once (predictions/2026-12-29-shared-disaster*)
 │   ├── shared_disaster_horizon.jl  its fourth question at horizons from 1 to 500 years (exploration after scoring)
-│   ├── burgos_loss_rates.jl      yearly loss rates at Burgos, 1566–77, and how far they vary beyond chance (calibration, not a test)
-│   └── calibrated_regions.jl     the regions under mean-preserving total-loss jumps (predictions/2026-12-13-*)
+│   └── burgos_loss_rates.jl      yearly loss rates at Burgos, 1566–77, and how far they vary beyond chance (calibration, not a test)
 ├── reference/                    the results each script writes, committed; CI checks that they still reproduce
 ├── onboarding/                   a self-guided slide deck for newcomers, in Markdown (Marp); not for anyone who may soon code blind
+├── AGENTS.md                     rules for any agent working here; CLAUDE.md is a one-line pointer to it
 ├── Project.toml, Manifest.toml   the Julia environment, pinned
 ├── .github/workflows/reference.yml   CI: rerun every script, fail if any reference file changes
-└── .githooks/pre-push            research-ledger hook (git config core.hooksPath .githooks)
+├── .githooks/pre-push            research-ledger hook (git config core.hooksPath .githooks)
+└── .marprc.yml, .vscode/settings.json   register the slide theme for Marp
 ```
 
 ## Running a model
@@ -44,7 +54,7 @@ Install Julia 1.13.5 (`juliaup add 1.13.5`), then, from the repository root:
 julia --project=. scripts/sharing_rules.jl
 ```
 
-Each script prints its tables and rewrites its files in `reference/`. A run takes a few seconds; about a third of that is compilation.
+Each script prints its tables and rewrites its files in `reference/`. The short ones, such as this one, take a few seconds, about a third of it compilation. The long ones (`capital_in_venture.jl`, `same_ship.jl`, `sea_loan.jl` and `savings_settings.jl` among them) take several minutes or more, and a CI run of every script the better part of an hour or more. The two tests against the record read coded deeds from `HistorEE_codebooks`, expected beside this repository or at the path in the environment variable `HISTOREE_CODEBOOKS`.
 
 ## Reference results and reproducibility
 
@@ -109,7 +119,7 @@ The analyses therefore report two things: the share of histories in which a part
 ### What the scores do and do not show
 
 - **A Brier score grades the forecaster.** It does not test a hypothesis about history, and it does not measure the model's fit to the sources.
-- **Two kinds of outcome are scored.** In the first six analyses the outcome is the model's own output, so a hit shows that the model was understood. In the seventh (own goods) and eighth (Lanfranco) the outcome is a count of deeds. Only this second kind tests the model's implications against the record.
+- **Two kinds of outcome are scored.** In the rounds on the model (the first six analyses, the ninth, the tenth and the shared disaster) the outcome is the model's own output, so a hit shows that the model was understood. In the seventh (own goods) and eighth (Lanfranco) the outcome is a count of deeds, and only these two test the model's implications against the record. The company rounds put a question to account books and run no model.
 - **The method is not Bayesian updating (or, at least not yet).** The probabilities are degrees of belief, but no prior is set over rival hypotheses, no likelihood is computed and no posterior results. A Bayesian comparison would give the survival account and a rival, such as Williamson's information rents, explicit probabilities for the same deeds, then update the odds between them as deeds are read (this is on the project's agenda). The method for it is fixed in `predictions/METHOD-comparing-accounts.md` and applies from the ninth analysis; it has not yet been used on deeds.
 - **The forecasters are not independent.** MS helped to design the model. *ai* assembles the brief of evidence from which MS forecasts, and also does the scoring. The predictions, scripts and results are public so that others can check them.
 - **Evidence is not used twice without notice.** Sources that informed a forecast cannot later serve as an independent test, and any overlap is declared in the predictions file.
@@ -127,9 +137,23 @@ These authors do not form a school. Spencer Brown (1957, 138) objects to using "
 
 References: B. de Finetti, *Philosophical Lectures on Probability*, ed. A. Mura (Springer, 2008); M. C. Galavotti, "De Finetti's Philosophy of Probability", in the same volume, xv–xxii; H. Jeffreys, *Theory of Probability*, 3rd ed. (Clarendon Press, 1961); E. T. Jaynes, *Probability Theory: The Logic of Science* (Cambridge University Press, 2003); F. P. Ramsey, "Truth and Probability", in *The Foundations of Mathematics and Other Logical Essays*, ed. R. B. Braithwaite (Kegan Paul, Trench, Trubner, 1931), 156–198; G. Spencer Brown, *Probability and Scientific Inference* (Longmans, Green, 1957); A. Tucker, *Our Knowledge of the Past: A Philosophy of Historiography* (Cambridge University Press, 2004).
 
-### Where this stands after eight analyses (December 2026)
+### Where this stands at the end of December 2026
 
-Over the 46 predictions that both forecasters gave and that were scored (analyses two to eight), the mean Brier score is 0.155 for *ai* and 0.254 for MS. With so few predictions, MS's score cannot be told apart from the 0.25 of answering 0.5 throughout. It is also sensitive to the sixth analysis, whose setting MS reported having misread: these figures use his first answers there, the only ones given before he saw *ai*'s. Without that analysis the scores are 0.164 and 0.234 over 40 predictions. With his revised answers, which are not independent of *ai*'s, MS's score over all 46 is 0.218. The order of the two forecasters is the same in each case.
+Fourteen rounds have been opened. Twelve are scored. The Burgos round (`predictions/2026-12-29-burgos-shared-losses.md`) is sealed and waits for a second reader, and the round on the English East India Company (`predictions/2026-12-30-company-reserves.md`) stopped at its trial and has no score. The scored rounds, each with its result, are listed in `onboarding/models-2026-12-31.md`.
+
+**Scores.** Over the 63 predictions on the model or on deeds that both forecasters gave and that were scored (analyses two to ten and the shared disaster), the mean Brier score is 0.145 for *ai* and 0.238 for MS. Three points on reading them:
+
+- With so few predictions, MS's score cannot be told apart from the 0.25 of answering 0.5 throughout.
+- The sixth analysis weighs on it. MS reported having misread its setting, and these figures use his first answers, the only ones given before he saw *ai*'s. Without that analysis the scores are 0.150 and 0.223 over 57 predictions. With his revised answers, which are not independent of *ai*'s, his score over all 63 is 0.212. The order of the two forecasters is the same in each case.
+- In the shared-disaster round *ai* had worked out rough values by formula beforehand, so its 0.033 there is no measure of judgement. Without that round it scores 0.155 over 58.
+
+**What the later model rounds found.** Each result holds at the settings of its round, given in its scoring file.
+
+- *Sea loan* (ninth). When the investor expects the same from both contracts, a sea loan of twice the traveller's own goods ruins him in about half of all 25-year lives, and the *comanda* never does while he has an investor. If the lender keeps the loan in proportion to those goods, about three in ten are ruined.
+- *Second start* (tenth). The share of travellers who end with at least half their first share rises from 46 in 100 to 61 when the ruined are lent their share again, and to 67 when they carry for a quarter of the profit.
+- *Shared disaster*. The average investor ends with the same whether ships are lost separately or together, while the share who lose more than half their fortune rises from 3 to 22 in 100.
+
+**The Dutch East India Company** (`predictions/2026-12-30-voc-reserves-SCORED.md`) is kept apart, because no model was run. The question was whether a body that outlives its members sets money apart against loss. None is set apart in any of the sixteen closings read, between 1660 and 1763, so all ten answers are no; *ai* scored 0.034 and MS 0.451. It is one company, and does not show that lasting bodies keep no reserve.
 
 The two tests against the record do not yet confirm the model. The own-goods test had too few loss acts at sea to decide anything. In Lanfranco's cartulary the agent bears or shares the loss in 1 of 363 sea acts and 7 of 34 land acts, the direction the survival account predicts. Most acts, though, say nothing about loss: 361 of the sea acts and 27 of the land acts. Of the two sea acts that do, one shares the loss and one puts it on the investor; all seven land acts that do put some or all of it on the agent. Six of the seven land acts, however, turn on guarantee clauses or a promise to repay, so the kind of contract may explain the pattern as well as the risk does.
 
