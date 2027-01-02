@@ -25,7 +25,7 @@ Simulation models for HistorEE, and the forecasts that are scored against them. 
 - **A new option in the core defaults to the old behaviour,** and draws nothing from the random stream unless it is chosen.
 - **Fix every seed, and add decimals in a fixed order.** `sum` and `mean` on decimals can differ in the last digit between processors; `total` in `scripts/second_start.jl` is the pattern to follow.
 - **Julia stays at the pinned version.** Moving it regenerates every reference file, in a commit of its own.
-- **Standard library only.**
+- **Standard library only** for the Julia code. `scripts/check_tables.py` is the one Python script, and no model depends on it.
 - **Before handing over a change,** run the six files in `test/` and every script the change can reach, and say what was run and what it printed.
 
 ## Doctrine and evidence
@@ -42,6 +42,12 @@ Simulation models for HistorEE, and the forecasts that are scored against them. 
 - **Silence is not a no.** Count silent deeds and report them; a source that leaves things out cannot carry a negative answer.
 - **Survival does not explain adoption.** That a rule keeps people solvent in the model does not show why anyone wrote it.
 - **"Hazard" here is the statistician's hazard rate,** a yearly rate of loss. In `HistorEE_codebooks` and `HistorEE_vault` a hazard is a peril conceived as an event, set against a priceable risk. Say which is meant.
+
+## Markdown tables
+
+- **Pad every table to equal column widths.** `python3 scripts/check_tables.py` checks this, `--fix` does it, and CI runs the check. It needs `markdown-it-py`.
+- **Align a predictions file before it is sealed.** Everything in `predictions/` except the method and the `-SCORED.md` files is excluded, because it is never re-aligned once committed. Before the first commit, run `python3 scripts/check_tables.py --fix --new-record predictions/<file>.md`; the script refuses a file that Git already tracks.
+- **The script is a copy.** Change its logic in `HistorEE_codebooks` first.
 
 ## Git and records
 

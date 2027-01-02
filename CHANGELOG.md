@@ -7,6 +7,7 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 ## Unreleased
 
 - Markdown tables in `README.md`, `predictions/METHOD-comparing-accounts.md` and the twelve scoring files (`-SCORED.md`) are padded to equal column widths, as in HistorEE_codebooks: 47 tables, in the layout that repository's `scripts/check_tables.py` enforces, with the indent of a table inside a list item kept. Only spacing changed; no word, figure or score did. The sealed predictions files, their amendments and the trial files keep their bytes, ragged tables included. No reference file moves.
+- `scripts/check_tables.py` and `.github/workflows/style.yml`: the table check of HistorEE_codebooks, run by CI on every push. It leaves out everything in `predictions/` except the method and the scoring files; a new predictions file is aligned once, before its first commit (`--new-record`). Rules in `AGENTS.md`. No reference file moves.
 
 ## 0.3.0 — 2026-12-31
 

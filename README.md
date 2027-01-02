@@ -36,12 +36,14 @@ HistorEE_models/
 │   ├── second_start.jl           a ruined traveller dropped, lent his share again, or carrying for a quarter (predictions/2026-12-23-second-start*)
 │   ├── shared_disaster.jl        an investor who spreads his money, and a disaster that strikes every ship at once (predictions/2026-12-29-shared-disaster*)
 │   ├── shared_disaster_horizon.jl  its fourth question at horizons from 1 to 500 years (exploration after scoring)
-│   └── burgos_loss_rates.jl      yearly loss rates at Burgos, 1566–77, and how far they vary beyond chance (calibration, not a test)
+│   ├── burgos_loss_rates.jl      yearly loss rates at Burgos, 1566–77, and how far they vary beyond chance (calibration, not a test)
+│   └── check_tables.py           pads Markdown tables to equal column widths; not a model (Python, needs markdown-it-py)
 ├── reference/                    the results each script writes, committed; CI checks that they still reproduce
 ├── onboarding/                   a self-guided slide deck for newcomers, in Markdown (Marp); not for anyone who may soon code blind
 ├── AGENTS.md                     rules for any agent working here; CLAUDE.md is a one-line pointer to it
 ├── Project.toml, Manifest.toml   the Julia environment, pinned
 ├── .github/workflows/reference.yml   CI: rerun every script, fail if any reference file changes
+├── .github/workflows/style.yml   CI: check that Markdown tables are aligned
 ├── .githooks/pre-push            research-ledger hook (git config core.hooksPath .githooks)
 └── .marprc.yml, .vscode/settings.json   register the slide theme for Marp
 ```
