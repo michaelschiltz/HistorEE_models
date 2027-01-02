@@ -71,11 +71,11 @@ The region is open, at φB 0.10–0.24. At φB = 0.25, B's survival is 0.893 (s.
 
 ## Tally
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 |
-|---|---|---|---|---|---|---|---|
-| Outcome | 1 | 1 | 1 | 0 | 1 | 0 | 0 |
-| ai | 0.85 | 0.65 | 0.85 | 0.55 | 0.65 | 0.45 | 0.35 |
-| MS | 0.90 | 0.80 | 0.80 | 0.65 | 0.50 | 0.65 | 0.20 |
+|         | Q1   | Q2   | Q3   | Q4   | Q5   | Q6   | Q7   |
+|---------|------|------|------|------|------|------|------|
+| Outcome | 1    | 1    | 1    | 0    | 1    | 0    | 0    |
+| ai      | 0.85 | 0.65 | 0.85 | 0.55 | 0.65 | 0.45 | 0.35 |
+| MS      | 0.90 | 0.80 | 0.80 | 0.65 | 0.50 | 0.65 | 0.20 |
 
 Four of seven hit. Brier scores over Q1–Q7 (lower is better; 0.25 for answering 0.5 throughout):
 
@@ -88,18 +88,18 @@ MS was the better forecaster on Q1, Q2 and Q7, and ai on Q3–Q6. Both missed th
 
 B's highest survival in the G region (agent loss as profit share, estate, nv = 2):
 
-| σ \ λ | 0 | 0.005 | 0.01 | 0.02 | 0.03 | 0.04 | 0.05 |
-|---|---|---|---|---|---|---|---|
-| **r = 0** | | | | | | | |
-| 0.10 | 1.000 | 0.863 | 0.742 | 0.565 | 0.452 | 0.378 | 0.338 |
-| 0.15 | 1.000 | 0.839 | 0.702 | 0.528 | 0.426 | 0.373 | 0.340 |
-| 0.20 | 0.987 | 0.820 | 0.690 | 0.521 | 0.423 | 0.380 | 0.362 |
-| 0.30 | 0.759 | 0.651 | 0.580 | 0.500 | 0.454 | 0.436 | 0.432 |
-| **r = 0.5** | | | | | | | |
-| 0.10 | 1.000 | 1.000 | 1.000 | 1.000 | 0.999 | 0.996 | 0.992 |
-| 0.15 | 1.000 | 1.000 | 0.999 | 0.994 | 0.989 | 0.981 | 0.969 |
-| 0.20 | 0.987 | 0.979 | 0.973 | 0.957 | 0.939 | 0.922 | 0.903 |
-| 0.30 | 0.759 | 0.736 | 0.739 | 0.717 | 0.702 | 0.682 | 0.670 |
+| σ \ λ       | 0     | 0.005 | 0.01  | 0.02  | 0.03  | 0.04  | 0.05  |
+|-------------|-------|-------|-------|-------|-------|-------|-------|
+| **r = 0**   |       |       |       |       |       |       |       |
+| 0.10        | 1.000 | 0.863 | 0.742 | 0.565 | 0.452 | 0.378 | 0.338 |
+| 0.15        | 1.000 | 0.839 | 0.702 | 0.528 | 0.426 | 0.373 | 0.340 |
+| 0.20        | 0.987 | 0.820 | 0.690 | 0.521 | 0.423 | 0.380 | 0.362 |
+| 0.30        | 0.759 | 0.651 | 0.580 | 0.500 | 0.454 | 0.436 | 0.432 |
+| **r = 0.5** |       |       |       |       |       |       |       |
+| 0.10        | 1.000 | 1.000 | 1.000 | 1.000 | 0.999 | 0.996 | 0.992 |
+| 0.15        | 1.000 | 1.000 | 0.999 | 0.994 | 0.989 | 0.981 | 0.969 |
+| 0.20        | 0.987 | 0.979 | 0.973 | 0.957 | 0.939 | 0.922 | 0.903 |
+| 0.30        | 0.759 | 0.736 | 0.739 | 0.717 | 0.702 | 0.682 | 0.670 |
 
 With r = 0, survival falls steeply at the smallest hazards and levels off at 0.34–0.43 by λ = 0.05. That is the near-flat stretch from 0.05 to 0.10 seen in the second round. With r = 0.5 it barely moves: the region stays open at σ ≤ 0.20 across the whole band.
 
@@ -130,11 +130,11 @@ The Q2 warning therefore applied in a stronger form than stated. The result foll
 
 **What survives.** The loss rule still matters above a 10 % share. At λ = 0.03, σ = 0.20, his survival is:
 
-| Contract | His survival | Z at the same profit share |
-|---|---|---|
-| G, φB = 0.25 | 0.190 | 0.382 |
-| Roman default | 0.122 | 0.328 |
-| Maimonidean default | 0.246 | 0.30 |
+| Contract            | His survival | Z at the same profit share |
+|---------------------|--------------|----------------------------|
+| G, φB = 0.25        | 0.190        | 0.382                      |
+| Roman default       | 0.122        | 0.328                      |
+| Maimonidean default | 0.246        | 0.30                       |
 
 The netting result (Q5) compares two terms of the same loss-sharing contract, so it is not withdrawn. It is still bounded by the same ceiling.
 

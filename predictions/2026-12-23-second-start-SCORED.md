@@ -50,21 +50,21 @@ Five men, one to a ship, λ = 0.03, nothing saved, growth 0.05, σ = 0.20, half 
 
 ## Tally
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Brier, five | Brier, six |
-|---|---|---|---|---|---|---|---|---|
-| Outcome | 1 | 1 | 1 | 1 | 1 | 1 | | |
-| ai (code) | 0.42 | 0.93 | 0.50 | 0.82 | 0.75 | 0.85 | **0.129** | 0.118 |
-| MS (record) | 0.50 | 0.65 | 0.70 | 0.60 | — | 0.55 | **0.165** | |
+|             | Q1   | Q2   | Q3   | Q4   | Q5   | Q6   | Brier, five | Brier, six |
+|-------------|------|------|------|------|------|------|-------------|------------|
+| Outcome     | 1    | 1    | 1    | 1    | 1    | 1    |             |            |
+| ai (code)   | 0.42 | 0.93 | 0.50 | 0.82 | 0.75 | 0.85 | **0.129**   | 0.118      |
+| MS (record) | 0.50 | 0.65 | 0.70 | 0.60 | —    | 0.55 | **0.165**   |            |
 
 Answering 0.5 throughout scores 0.25. Every answer was yes, so this round rewards whoever leaned further towards yes. Five items cannot tell the two forecasters apart.
 
 ## Read by the four-case table
 
-| Case | Items | Reading |
-|---|---|---|
-| Both right | Q2, Q4, Q6 | |
-| A forecast of exactly 0.5 | Q1 (MS; ai wrong), Q3 (ai; MS right) | Not placed. |
-| Model-only | Q5 (ai right) | Says nothing about the record. |
+| Case                      | Items                                | Reading                        |
+|---------------------------|--------------------------------------|--------------------------------|
+| Both right                | Q2, Q4, Q6                           |                                |
+| A forecast of exactly 0.5 | Q1 (MS; ai wrong), Q3 (ai; MS right) | Not placed.                    |
+| Model-only                | Q5 (ai right)                        | Says nothing about the record. |
 
 ## What the run shows
 
@@ -77,13 +77,13 @@ Answering 0.5 throughout scores 0.25. Every answer was yes, so this round reward
 
 Over the 324 settings with five or ten men and nothing saved from a wreck (ten men two to a ship repeat five men one to a ship, and are left out):
 
-| Statement | Holds in |
-|---|---|
-| Q1: at least a quarter back on their feet | 306 |
-| Q2: more under water than back | **37** |
-| Q4: the lending investor keeps his fortune in half his lives | 298 |
-| Q5: lending costs him less than a fifth | 319 |
-| Q6: more than half of all men come through | 312 |
+| Statement                                                    | Holds in                               |
+|--------------------------------------------------------------|----------------------------------------|
+| Q1: at least a quarter back on their feet                    | 306                                    |
+| Q2: more under water than back                               | **37**                                 |
+| Q4: the lending investor keeps his fortune in half his lives | 298                                    |
+| Q5: lending costs him less than a fifth                      | 319                                    |
+| Q6: more than half of all men come through                   | 312                                    |
 | The quarter brings more men through to the end than the loan | 102 of 108 at `size` 2; all at 3 and 7 |
 
 - **Q2 belongs to poor trade.** At 10% growth, 58 in 100 are back and 19 under water. If the men spend nothing it is 59 and 17. At `size` 7 it is 54 and 23. "The loan sinks more men than it saves" must not be quoted without these conditions.

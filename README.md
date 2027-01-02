@@ -91,12 +91,12 @@ The method is pre-registered simulation with scored forecasts. Each analysis goe
 3. **Score.** Each forecast gets a Brier score: the mean squared gap between the stated probabilities and the outcomes (1 for yes, 0 for no). Lower is better, and answering 0.5 throughout scores 0.25.
 4. **Diagnose.** The two forecasts are read together, by which side of 0.5 each fell on:
 
-| Forecast from the record | Forecast from the code | Reading |
-|---|---|---|
-| right | right | The model agrees with the record as MS reads it, and its author foresaw the result. |
-| wrong | right | Model and record part. The model has a defect, the record has a gap, or the record was misread. |
-| right | wrong | The record anticipated something in the model that its author did not foresee. |
-| wrong | wrong | Nobody foresaw the result, and it says nothing about agreement. |
+| Forecast from the record | Forecast from the code | Reading                                                                                         |
+|--------------------------|------------------------|-------------------------------------------------------------------------------------------------|
+| right                    | right                  | The model agrees with the record as MS reads it, and its author foresaw the result.             |
+| wrong                    | right                  | Model and record part. The model has a defect, the record has a gap, or the record was misread. |
+| right                    | wrong                  | The record anticipated something in the model that its author did not foresee.                  |
+| wrong                    | wrong                  | Nobody foresaw the result, and it says nothing about agreement.                                 |
 
 The procedure settled over the first rounds. The first has probabilities from MS alone, and the paired forecasts from code and record begin with the fourth (`predictions/2026-12-13-savings-settings.md`).
 

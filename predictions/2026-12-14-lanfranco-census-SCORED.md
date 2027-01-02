@@ -35,34 +35,34 @@ The figures come from `scripts/lanfranco_census.jl`, written on 2026-12-15 after
 
 **The thirteen acts with A** (LN1 ∈ {`agent`, `shared`}):
 
-| Act | LN1 | OG2 | OG1 | The deciding words |
-|---|---|---|---|---|
-| 32 | shared | land | not-stated | *si de predictis mulis aliquod dampnum … medietatem totius dampni tibi restituere spondeo* |
-| 253 | agent | land | not-stated | *dictos soldos semper salvos debent manere*; work *in terra ista* |
-| 383 | agent | land | not-stated | the capital promised at a term (*debt*); work *in cordoanaria* |
-| 435 | agent | land | not-stated | *salvo tamen semper dicto capitali* |
-| 662 | agent | land | not-stated | *semper … debent manere salvas … ab omnibus periculis salvas* |
-| 834 | agent | land | not-stated | the same formula |
-| 886 | agent | land | not-stated | the same formula |
-| 224 | shared | sea | joint-stock | half of any loss; to Sardinia |
-| 288 | shared | not stated | not-stated | *quarum tercia pars porto ad meam fortunam*; to "Brancagnanum" |
-| 633 | shared | not stated | alongside | the investor's goods share the fate of *alie que portamus* |
-| 873 | agent | not stated | not-stated | the capital to be returned at Easter (*debt*) |
-| 1016 | shared | not stated | alongside | *decem quarum porto ad fortunam meam et alias decem ad tuam*; voyage to Marseille |
-| 1071 | shared | not stated | not-stated | *ad fortunam tuam atque meam*; along the Riviera to Antibes |
+| Act  | LN1    | OG2        | OG1         | The deciding words                                                                         |
+|------|--------|------------|-------------|--------------------------------------------------------------------------------------------|
+| 32   | shared | land       | not-stated  | *si de predictis mulis aliquod dampnum … medietatem totius dampni tibi restituere spondeo* |
+| 253  | agent  | land       | not-stated  | *dictos soldos semper salvos debent manere*; work *in terra ista*                          |
+| 383  | agent  | land       | not-stated  | the capital promised at a term (*debt*); work *in cordoanaria*                             |
+| 435  | agent  | land       | not-stated  | *salvo tamen semper dicto capitali*                                                        |
+| 662  | agent  | land       | not-stated  | *semper … debent manere salvas … ab omnibus periculis salvas*                              |
+| 834  | agent  | land       | not-stated  | the same formula                                                                           |
+| 886  | agent  | land       | not-stated  | the same formula                                                                           |
+| 224  | shared | sea        | joint-stock | half of any loss; to Sardinia                                                              |
+| 288  | shared | not stated | not-stated  | *quarum tercia pars porto ad meam fortunam*; to "Brancagnanum"                             |
+| 633  | shared | not stated | alongside   | the investor's goods share the fate of *alie que portamus*                                 |
+| 873  | agent  | not stated | not-stated  | the capital to be returned at Easter (*debt*)                                              |
+| 1016 | shared | not stated | alongside   | *decem quarum porto ad fortunam meam et alias decem ad tuam*; voyage to Marseille          |
+| 1071 | shared | not stated | not-stated  | *ad fortunam tuam atque meam*; along the Riviera to Antibes                                |
 
 ## Results
 
-| Question | Scored | Counts | p (one-sided Fisher) | Outcome |
-|---|---|---|---|---|
-| Q1 | yes | 13 acts with A of 455 | | no |
-| Q2 | yes | sea 1/363, land 7/34 | 1.4 × 10⁻⁷ | yes |
-| Q3 | yes | the same | 1.4 × 10⁻⁷ | yes |
-| Q4 | yes | 0 of 358 labour-only sea acts | | yes |
-| Q5 | yes | contributes 1/5, labour-only 0/358 | 0.014 | yes |
-| Q6 | yes | 0 of 457 acts PC = `yes` | | no |
-| Q7 | no (1 sea act with A; 8 needed) | alongside: A 0/1, not A 197/362 | 0.457 | exploratory |
-| Q8 | no (no act PC = `yes`) | | | not scored |
+| Question | Scored                          | Counts                             | p (one-sided Fisher) | Outcome     |
+|----------|---------------------------------|------------------------------------|----------------------|-------------|
+| Q1       | yes                             | 13 acts with A of 455              |                      | no          |
+| Q2       | yes                             | sea 1/363, land 7/34               | 1.4 × 10⁻⁷           | yes         |
+| Q3       | yes                             | the same                           | 1.4 × 10⁻⁷           | yes         |
+| Q4       | yes                             | 0 of 358 labour-only sea acts      |                      | yes         |
+| Q5       | yes                             | contributes 1/5, labour-only 0/358 | 0.014                | yes         |
+| Q6       | yes                             | 0 of 457 acts PC = `yes`           |                      | no          |
+| Q7       | no (1 sea act with A; 8 needed) | alongside: A 0/1, not A 197/362    | 0.457                | exploratory |
+| Q8       | no (no act PC = `yes`)          |                                    |                      | not scored  |
 
 The script rounds p to four places, so the CSV shows 0.0 for Q2 and Q3. The value given is the same hypergeometric tail, computed exactly.
 
@@ -116,10 +116,10 @@ No act in the sample has PC = `yes`.
 
 Scored questions: Q1–Q6.
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Brier |
-|---|---|---|---|---|---|---|---|
-| Outcome | 0 | 1 | 1 | 1 | 1 | 0 | |
-| ai (code) | 0.60 | 0.75 | 0.50 | 0.60 | 0.65 | 0.35 | 0.180 |
+|             | Q1   | Q2   | Q3   | Q4   | Q5   | Q6   | Brier |
+|-------------|------|------|------|------|------|------|-------|
+| Outcome     | 0    | 1    | 1    | 1    | 1    | 0    |       |
+| ai (code)   | 0.60 | 0.75 | 0.50 | 0.60 | 0.65 | 0.35 | 0.180 |
 | MS (record) | 0.70 | 0.85 | 0.65 | 0.50 | 0.50 | 0.80 | 0.296 |
 
 MS's larger loss is Q6 (0.80 on a distinction no partnership draws). ai's is Q1 (0.60 on enough loss acts).

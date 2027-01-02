@@ -16,11 +16,11 @@ Q4a (the Maimonidean default at λ = 0, σ = 0.20, nv = 2) rests on a cell that 
 
 > Jumps cost the investor at equal mean (Z, r = 0). At every σ ∈ {0.15, 0.20, 0.30} and nv ∈ {2, 4}, φA\* at λ = 0.10 is greater than φA\* at λ = 0.
 
-| σ | nv = 2, λ = 0 | nv = 2, λ = 0.10 | nv = 4, λ = 0 | nv = 4, λ = 0.10 |
-|---|---|---|---|---|
-| 0.15 | 0.33 | none | 0.20 | 0.66 |
-| 0.20 | 0.47 | none | 0.31 | 0.69 |
-| 0.30 | 0.71 | none | 0.51 | 0.76 |
+| σ    | nv = 2, λ = 0 | nv = 2, λ = 0.10 | nv = 4, λ = 0 | nv = 4, λ = 0.10 |
+|------|---------------|------------------|---------------|------------------|
+| 0.15 | 0.33          | none             | 0.20          | 0.66             |
+| 0.20 | 0.47          | none             | 0.31          | 0.69             |
+| 0.30 | 0.71          | none             | 0.51          | 0.76             |
 
 "None" counts as above every number, as specified. The effect is large. At equal mean, a one-in-ten yearly chance of losing a venture outright raises the investor's break-even share by 0.25–0.46 with four ventures. With two ventures, no share lets him break even.
 
@@ -70,11 +70,11 @@ The prediction holds, but only by the convention, since the rise at r = 0 is unb
 
 ## Tally
 
-| | Q1 | Q2 | Q3a | Q3b | Q4a\* | Q4b | Q5 | Q6 | Q7 |
-|---|---|---|---|---|---|---|---|---|---|
-| Outcome | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 1 |
-| ai | 0.90 | 0.95 | 0.90 | 0.55 | 0.90 | 0.55 | 0.55 | 0.55 | 0.70 |
-| MS | 0.20 | 1.00 | 0.80 | 0.70 | 0.70 | 0.40 | 0.90 | 1.00 | 0.80 |
+|         | Q1   | Q2   | Q3a  | Q3b  | Q4a\* | Q4b  | Q5   | Q6   | Q7   |
+|---------|------|------|------|------|-------|------|------|------|------|
+| Outcome | 1    | 1    | 1    | 1    | 1     | 1    | 1    | 0    | 1    |
+| ai      | 0.90 | 0.95 | 0.90 | 0.55 | 0.90  | 0.55 | 0.55 | 0.55 | 0.70 |
+| MS      | 0.20 | 1.00 | 0.80 | 0.70 | 0.70  | 0.40 | 0.90 | 1.00 | 0.80 |
 
 \* *Seen*: not counted.
 
@@ -101,11 +101,11 @@ The scores above stand: they were forecasts of the model's output, and the outpu
 
 **What produces the closing.** In `settle(::Contract)` the working partner's wealth outside the partnership runs with `alone`. Once it reaches `kmin` = 0.5, it is traded as a single venture of his own each period, exposed to the same total-loss jump as the pool. With recovery 0, one loss of that venture ruins him. Under Z (no loss share, `stake` liability, labour only), that venture is the only route to his ruin, and his survival still falls with the hazard. At σ = 0.20, nv = 2, r = 0, φB = 0.10:
 
-| λ | Z (no loss share) | G (loss as profit share) |
-|---|---|---|
-| 0 | 1.000 | 0.985 |
-| 0.05 | 0.367 | 0.362 |
-| 0.10 | 0.409 | 0.413 |
+| λ    | Z (no loss share) | G (loss as profit share) |
+|------|-------------------|--------------------------|
+| 0    | 1.000             | 0.985                    |
+| 0.05 | 0.367             | 0.362                    |
+| 0.10 | 0.409             | 0.413                    |
 
 With recovery 0.5, Z keeps him alive in every history at every hazard. The agent-loss region's best cells lie at φB = 0.10, where G and Z coincide. So the region closes because of how the model invests the partner's savings, not because of the loss rule. No contract tested, Z included, keeps him at 0.9 or above at sea with r = 0.
 

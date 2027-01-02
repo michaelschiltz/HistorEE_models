@@ -54,11 +54,11 @@ The median growth is 0.0296 in H1a against 0.0194 in C0. Over a century the orde
 
 ## Tally
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Brier |
-|---|---|---|---|---|---|---|---|
-| Outcome | 1 | 1 | 1 | 0 | 1 | 1 | |
-| ai (code) | 0.85 | 0.70 | 0.85 | 0.30 | 0.45 | 0.75 | **0.098** |
-| MS, first reading (record; independent) | 0.35 | 0.20 | 0.60 | 0.20 | 0.30 | 0.25 | **0.386** |
+|                                                                | Q1   | Q2   | Q3   | Q4   | Q5   | Q6   | Brier     |
+|----------------------------------------------------------------|------|------|------|------|------|------|-----------|
+| Outcome                                                        | 1    | 1    | 1    | 0    | 1    | 1    |           |
+| ai (code)                                                      | 0.85 | 0.70 | 0.85 | 0.30 | 0.45 | 0.75 | **0.098** |
+| MS, first reading (record; independent)                        | 0.35 | 0.20 | 0.60 | 0.20 | 0.30 | 0.25 | **0.386** |
 | MS, revised after a misreading (record; set after seeing ai's) | 0.80 | 0.65 | 0.90 | 0.20 | 0.40 | 0.70 | **0.110** |
 
 Five of six hit. Answering 0.5 throughout scores 0.25.
@@ -67,12 +67,12 @@ Five of six hit. Answering 0.5 throughout scores 0.25.
 
 The table is read on MS's first reading, which is the independent record forecast. MS reported that row as a misreading of the round, so it says less about the record than its score suggests. The revised row was set after seeing ai's numbers and is not used for the table.
 
-| Case | Items | Reading |
-|---|---|---|
-| Both right | Q3, Q4 | |
+| Case                     | Items      | Reading                                                                                                                                                                                                                                                                                                                                         |
+|--------------------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Both right               | Q3, Q4     |                                                                                                                                                                                                                                                                                                                                                 |
 | Record wrong, code right | Q1, Q2, Q6 | On a plain reading, the record has the Venetian arrangement in use (four Venetian acts; the *societas maris*), and the Catalan one in use (Vic 1239, Madurell doc. 201). MS's revised row, given once the setting was clear, agrees with the code on all three. These are best read as the misreading, not as a divergence of model and record. |
-| Record right, code wrong | none | |
-| Both wrong | Q5 | Both leaned to no. The gamble paid the typical agent over a working life. This was MS's own conjecture of 2026-12-13, and neither forecast backed it. |
+| Record right, code wrong | none       |                                                                                                                                                                                                                                                                                                                                                 |
+| Both wrong               | Q5         | Both leaned to no. The gamble paid the typical agent over a working life. This was MS's own conjecture of 2026-12-13, and neither forecast backed it.                                                                                                                                                                                           |
 
 ## What the run shows
 
@@ -83,10 +83,10 @@ The table is read on MS's first reading, which is the independent record forecas
 - **In the venture against aboard separately.** At a tenth of the loss under the Catalan rule, his survival is 1.000 in the venture against 0.572 with half his goods aboard. Spread with the investor's capital over the partnership's ships, his capital escapes the double blow. That is the access reading of 2026-12-13 for the model: the partnership's pool is the diversified position open to a man without capital.
 - **The horizon reverses the verdict on carrying one's own goods.** With half his goods aboard and a tenth of the loss:
 
-  | Horizon | His survival | His median growth | At home |
-  |---|---|---|---|
-  | 25 years | 86 % | 0.030 | 0.019 |
-  | 100 years | 57 % | 0.015 | 0.022 |
+  | Horizon   | His survival | His median growth | At home |
+  |-----------|--------------|-------------------|---------|
+  | 25 years  | 86 %         | 0.030             | 0.019   |
+  | 100 years | 57 %         | 0.015             | 0.022   |
 
   Over a working life the gamble pays the typical agent. Over a century it leaves him poorer, and ruins two in five. Over the short horizon most players of a long-run losing game come out ahead. That is the time-average reversal of ergodicity economics, at the scale of a career. One implication for the record: deeds of agents who carried their own goods come disproportionately from those for whom the gamble paid. This is a reading, not a test.
 - **Beside the record, not a test.** The record has the loss-follows-contribution forms in number: 32 of 121 Venetian instances assigned to the *societas maris*, 4 of them with the loss rule stated as "shared as contributed", and the Genoese *societas maris*. The Catalan *ad societatem* is rare: 2 of 118 instances in the Madurell sample. The model finds the first safe for a capital-holding agent and the second dangerous whatever he does with his capital. A count would test the pairing. It must declare that the same corpora set MS's forecasts.
@@ -106,12 +106,12 @@ The scores above stand, and so do the figures. One sentence in "What the run sho
 
 **What produces it.** Rare total loss, with ruin at the end of it. A wreck that takes his goods is unlikely in any one year, but the chance builds up: with half his goods aboard, 14 % of agents are ruined within 25 years and 43 % within a century. The rows of `reference/capital_in_venture.csv` show it, at σ = 0.20, nv = 2, r = 0 and φB = 0.10 (his median growth):
 
-| Hazard λ | Horizon | Half his goods aboard | At home |
-|---|---|---|---|
-| 0 | 25 years | 0.038 | 0.025 |
-| 0 | 100 years | 0.038 | 0.031 |
-| 0.03 | 25 years | 0.030 | 0.019 |
-| 0.03 | 100 years | 0.015 | 0.022 |
+| Hazard λ | Horizon   | Half his goods aboard | At home |
+|----------|-----------|-----------------------|---------|
+| 0        | 25 years  | 0.038                 | 0.025   |
+| 0        | 100 years | 0.038                 | 0.031   |
+| 0.03     | 25 years  | 0.030                 | 0.019   |
+| 0.03     | 100 years | 0.015                 | 0.022   |
 
 Without total loss, carrying his goods is better at both horizons. The reversal appears only with it. (At home his rate rises with the horizon even without wrecks, because his savings lie idle while his profits come from the investor's growing capital.)
 

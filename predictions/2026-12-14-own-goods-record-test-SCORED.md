@@ -18,14 +18,14 @@ The figures come from `scripts/own_goods_test.jl` (Julia 1.13.5, Linux), written
 - **Not partnerships.** Excluded: OG-79, OG-86, OG-87 (L); OG-19, OG-80 (N).
 - **No .IL codings.**
 
-| | L (agent bears loss) | N (investor bears peril) |
-|---|---|---|
-| Distinct acts | 30 | 60 |
-| Not a partnership | 3 | 2 |
-| Coded `land` | 18 | 3 |
-| Terrain not stated | 4 | 11 |
-| **Sea, in the sample** | **5** | **44** |
-| of which alongside | 1 (OG-27) | 9 |
+|                        | L (agent bears loss) | N (investor bears peril) |
+|------------------------|----------------------|--------------------------|
+| Distinct acts          | 30                   | 60                       |
+| Not a partnership      | 3                    | 2                        |
+| Coded `land`           | 18                   | 3                        |
+| Terrain not stated     | 4                    | 11                       |
+| **Sea, in the sample** | **5**                | **44**                   |
+| of which alongside     | 1 (OG-27)            | 9                        |
 
 ## Results
 
@@ -34,11 +34,11 @@ As coded (the scored analysis):
 - **N:** 9 of 44, aN = 0.205.
 - **Test:** one-sided Fisher p = 0.733.
 
-| Variant (reported, not scored) | L | N | p |
-|---|---|---|---|
-| V1: the trader's own societas not counted | 1/5 | 7/44 | 0.818 |
-| V2: pro-rata clauses counted | 1/5 | 11/44 | 0.644 |
-| V1+V2 | 1/5 | 9/44 | 0.733 |
+| Variant (reported, not scored)            | L   | N     | p     |
+|-------------------------------------------|-----|-------|-------|
+| V1: the trader's own societas not counted | 1/5 | 7/44  | 0.818 |
+| V2: pro-rata clauses counted              | 1/5 | 11/44 | 0.644 |
+| V1+V2                                     | 1/5 | 9/44  | 0.733 |
 
 **The result is exploratory.** With five loss acts at sea, the test cannot detect even a large difference. Zero of five against 0.205 would have given p ≈ 0.35.
 
@@ -74,10 +74,10 @@ Five in the sample. Six before excluding OG-79, which the coder flagged as not a
 
 ## Scores
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Brier |
-|---|---|---|---|---|---|---|
-| Outcome | 1 | 1 | 0 | 0 | 0 | |
-| ai (code) | 0.80 | 0.60 | 0.35 | 0.30 | 0.50 | 0.133 |
+|             | Q1   | Q2   | Q3   | Q4   | Q5   | Brier |
+|-------------|------|------|------|------|------|-------|
+| Outcome     | 1    | 1    | 0    | 0    | 0    |       |
+| ai (code)   | 0.80 | 0.60 | 0.35 | 0.30 | 0.50 | 0.133 |
 | MS (record) | 0.65 | 0.75 | 0.50 | 0.35 | 0.55 | 0.172 |
 
 MS's first row (Q3 0.75, Q4 0.85), revised before he saw ai's after a consistency check, would have scored 0.355.

@@ -12,16 +12,16 @@ The figures come from the script's first and only version, run on MS's Mac (Linu
 
 Six ships, λ = 0.03, a third of the danger shared, growth 0.05, σ = 0.20.
 
-| Case | Loses more than half | Keeps his fortune | Middle investor | Average investor |
-|---|---|---|---|---|
-| Separate | 0.031 | 0.754 | 1.45 | 1.62 |
-| Shared | 0.224 | 0.703 | 1.59 | 1.62 |
-| Two places | 0.090 | 0.690 | 1.41 | 1.62 |
-| Half reach | 0.123 | 0.693 | 1.45 | 1.62 |
-| A third at home | 0.117 | 0.716 | 1.40 | 1.38 |
-| Two places and a third at home | 0.027 | 0.733 | 1.31 | 1.38 |
-| Convoy | 0.312 | 0.688 | 2.61 | 2.36 |
-| Convoy and a third at home | 0.068 | 0.708 | 1.93 | 1.78 |
+| Case                           | Loses more than half | Keeps his fortune | Middle investor | Average investor |
+|--------------------------------|----------------------|-------------------|-----------------|------------------|
+| Separate                       | 0.031                | 0.754             | 1.45            | 1.62             |
+| Shared                         | 0.224                | 0.703             | 1.59            | 1.62             |
+| Two places                     | 0.090                | 0.690             | 1.41            | 1.62             |
+| Half reach                     | 0.123                | 0.693             | 1.45            | 1.62             |
+| A third at home                | 0.117                | 0.716             | 1.40            | 1.38             |
+| Two places and a third at home | 0.027                | 0.733             | 1.31            | 1.38             |
+| Convoy                         | 0.312                | 0.688             | 2.61            | 2.36             |
+| Convoy and a third at home     | 0.068                | 0.708             | 1.93            | 1.78             |
 
 ### Q1 — yes
 
@@ -61,22 +61,22 @@ Six ships, λ = 0.03, a third of the danger shared, growth 0.05, σ = 0.20.
 
 ## Tally
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Brier, five | Brier, six |
-|---|---|---|---|---|---|---|---|---|
-| Outcome | 1 | 1 | 0 | 0 | 1 | 1 | | |
-| ai (code) | 0.87 | 0.92 | 0.06 | 0.36 | 0.91 | 0.92 | **0.033** | 0.029 |
-| MS (record) | 0.50 | 0.70 | 0.65 | 0.65 | 0.50 | 0.80 | **0.245** | 0.246 |
+|             | Q1   | Q2   | Q3   | Q4   | Q5   | Q6   | Brier, five | Brier, six |
+|-------------|------|------|------|------|------|------|-------------|------------|
+| Outcome     | 1    | 1    | 0    | 0    | 1    | 1    |             |            |
+| ai (code)   | 0.87 | 0.92 | 0.06 | 0.36 | 0.91 | 0.92 | **0.033**   | 0.029      |
+| MS (record) | 0.50 | 0.70 | 0.65 | 0.65 | 0.50 | 0.80 | **0.245**   | 0.246      |
 
 Answering 0.5 throughout scores 0.25. **ai's score is not a measure of judgement:** it had worked out rough values for every question by formula, and says so in the predictions file. MS's score says that, on these questions, forecasting from the record did about as well as a coin.
 
 ## Read by the four-case table
 
-| Case | Items | Reading |
-|---|---|---|
-| Both right | Q2, Q6 | The rules of reserve, and Shimai's use of both remedies |
-| ai right, MS wrong | Q3, Q4 | Convoy; the partial disaster |
-| A forecast of exactly 0.5 | Q1 (MS; ai right) | Not placed. |
-| Model-only | Q5 (ai right; MS 0.5) | Says nothing about the record. |
+| Case                      | Items                 | Reading                                                 |
+|---------------------------|-----------------------|---------------------------------------------------------|
+| Both right                | Q2, Q6                | The rules of reserve, and Shimai's use of both remedies |
+| ai right, MS wrong        | Q3, Q4                | Convoy; the partial disaster                            |
+| A forecast of exactly 0.5 | Q1 (MS; ai right)     | Not placed.                                             |
+| Model-only                | Q5 (ai right; MS 0.5) | Says nothing about the record.                          |
 
 ## What the run shows
 
@@ -89,16 +89,16 @@ Answering 0.5 throughout scores 0.25. **ai's score is not a measure of judgement
 
 Over the 48 settings with a third of the danger shared (6 or 12 ships, four loss rates, two growth rates, three values of σ):
 
-| Statement | Holds in | Growth 0.05 | Growth 0.10 |
-|---|---|---|---|
-| Q1: two places protect better than a third at home | 41 | 17 of 24 | 24 of 24 |
-| Q2: best reserve at least a quarter | 32 | 20 | 12 |
-| Q3: convoy keeps more fortunes, danger cut by half | 5 | 5 | 0 |
-| the same, danger cut by three quarters | 13 | 13 | 0 |
-| **Q4: half reach at most half as dangerous** | **34** | 10 | 24 |
-| the same, with a third at home | 41 | 17 | 24 |
-| Q5: the middle investor sees nothing | 34 | 17 | 17 |
-| Q6: fewer than 1 in 20 with both remedies | 38 | 14 | 24 |
+| Statement                                          | Holds in | Growth 0.05 | Growth 0.10 |
+|----------------------------------------------------|----------|-------------|-------------|
+| Q1: two places protect better than a third at home | 41       | 17 of 24    | 24 of 24    |
+| Q2: best reserve at least a quarter                | 32       | 20          | 12          |
+| Q3: convoy keeps more fortunes, danger cut by half | 5        | 5           | 0           |
+| the same, danger cut by three quarters             | 13       | 13          | 0           |
+| **Q4: half reach at most half as dangerous**       | **34**   | 10          | 24          |
+| the same, with a third at home                     | 41       | 17          | 24          |
+| Q5: the middle investor sees nothing               | 34       | 17          | 17          |
+| Q6: fewer than 1 in 20 with both remedies          | 38       | 14          | 24          |
 
 - **Q4 is a no at the main setting and a yes in most others.** "A partial disaster is more than half as dangerous" must not be quoted without its conditions. With 35% at home, the long-run growth is higher at half reach than in the shared case in all 48.
 - **Q3 is firm.** At the main setting convoy wins only if it cuts the danger by three quarters (0.829 against 0.754).
@@ -109,16 +109,16 @@ Over the 48 settings with a third of the danger shared (6 or 12 ships, four loss
 
 MS asked whether the no on Q4 comes from the short horizon, and whether 200 or 500 years would change it. **This was in no predictions file and scores nothing.** `scripts/shared_disaster_horizon.jl` runs the main setting over other horizons, with 200,000 lives; its first 40,000 at 25 years give the scored figures exactly. Everything at sea, growth 0.05:
 
-| Years | Total disaster: loses more than half | Half reach | Ratio |
-|---|---|---|---|
-| 10 | 0.097 | 0.072 | 0.740 (0.006) |
-| 25 | 0.224 | 0.124 | 0.553 (0.003) |
-| 30 | 0.262 | 0.133 | 0.508 (0.003) |
-| 32 | 0.276 | 0.137 | 0.494 (0.003) |
-| 50 | 0.396 | 0.156 | 0.393 (0.002) |
-| 100 | 0.630 | 0.178 | 0.283 (0.001) |
-| 200 | 0.862 | 0.209 | 0.243 (0.001) |
-| 500 | 0.993 | 0.297 | 0.299 (0.001) |
+| Years | Total disaster: loses more than half | Half reach | Ratio         |
+|-------|--------------------------------------|------------|---------------|
+| 10    | 0.097                                | 0.072      | 0.740 (0.006) |
+| 25    | 0.224                                | 0.124      | 0.553 (0.003) |
+| 30    | 0.262                                | 0.133      | 0.508 (0.003) |
+| 32    | 0.276                                | 0.137      | 0.494 (0.003) |
+| 50    | 0.396                                | 0.156      | 0.393 (0.002) |
+| 100   | 0.630                                | 0.178      | 0.283 (0.001) |
+| 200   | 0.862                                | 0.209      | 0.243 (0.001) |
+| 500   | 0.993                                | 0.297      | 0.299 (0.001) |
 
 - **Why it is a no at 25 years.** The partial disaster strikes 1.8 times as many men (39 lives in 100 against 22), and about 31 in 100 of those struck end below half, against all of them after a total one: 1.8 × 0.31 = 0.55. Losing half the ships puts a man close to the line, and 25 years at this growth give him little cushion.
 - **Why it turns.** A total disaster is final, and its chance adds up every year. A partial one can be made good between disasters.

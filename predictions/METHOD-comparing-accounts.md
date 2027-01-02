@@ -27,12 +27,12 @@ A sea loan puts peril on the investor and commercial loss on the working partner
 
 ## The accounts
 
-| Account | Peril | Commercial loss | Sources |
-|---|---|---|---|
-| Survival | He carries it where he can survive it, so less often where total loss is likely | No claim yet: it has to come from a model run | the models here, with the calibration sources |
+| Account     | Peril                                                                                                                                                                                                | Commercial loss                                                                                                                              | Sources                                                                                                             |
+|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| Survival    | He carries it where he can survive it, so less often where total loss is likely                                                                                                                      | No claim yet: it has to come from a model run                                                                                                | the models here, with the calibration sources                                                                       |
 | Information | It lies with the investor wherever it can be proved, whatever the terrain. This is González de Lara's claim; Williamson assumes that the investor bears peril and does not explain it (1999, 10, 21) | It falls on the working partner, by a fixed repayment, where the investor cannot check his report; otherwise the investor bears or shares it | Williamson 1999, 50, 55; 2002, 4–6, 15; 2019, 176–178, 197, 200; González de Lara 2000, 101–108; 2011, 111–112, 117 |
-| Genre | The clause belongs to a drafting formula, and terrain matters only through the formula | The same | the formularies and the notary's own practice |
-| Open | No claim: every rate is equally likely in every cell | The same | none |
+| Genre       | The clause belongs to a drafting formula, and terrain matters only through the formula                                                                                                               | The same                                                                                                                                     | the formularies and the notary's own practice                                                                       |
+| Open        | No claim: every rate is equally likely in every cell                                                                                                                                                 | The same                                                                                                                                     | none                                                                                                                |
 
 An account enters the test of a clause only if it makes a claim about that clause. At sea, survival and information both expect peril to fall on the investor, so sea deeds alone cannot separate them on that clause.
 
@@ -71,21 +71,21 @@ An account enters a test only when its rates are derived from its own literature
 Suppose that, among deeds that state who bears the loss, one account expects it to fall on the working partner in 2% of sea deeds and 30% of land deeds, and another expects 10% in both. Each belief is worth 20 deeds. The deeds then show 1 in 60 at sea and 9 in 30 on land.
 
 | Beliefs worth | K, first against second | K, first against open |
-|---|---|---|
-| 5 deeds | 1,078 | 7.7 |
-| 20 deeds | 2,190 | 32 |
-| 80 deeds | 2,936 | 71 |
+|---------------|-------------------------|-----------------------|
+| 5 deeds       | 1,078                   | 7.7                   |
+| 20 deeds      | 2,190                   | 32                    |
+| 80 deeds      | 2,936                   | 71                    |
 
 The first account beats the second in every version. Against the open account it has K = 32 with its beliefs as stated, so under these rules **the deeds decide for the first account**, and it is well supported.
 
 The same two accounts show what step 3 is for:
 
-| Deeds planned | Found right if the first is true | Found right if the second is true |
-|---|---|---|
-| 10 sea, 10 land | 48% | 0% |
-| 50 sea, 20 land | 74% | 37% |
-| 100 sea, 30 land | 85% | 61% |
-| 200 sea, 100 land | 93% | 81% |
+| Deeds planned     | Found right if the first is true | Found right if the second is true |
+|-------------------|----------------------------------|-----------------------------------|
+| 10 sea, 10 land   | 48%                              | 0%                                |
+| 50 sea, 20 land   | 74%                              | 37%                               |
+| 100 sea, 30 land  | 85%                              | 61%                               |
+| 200 sea, 100 land | 93%                              | 81%                               |
 
 Only the last corpus is large enough.
 

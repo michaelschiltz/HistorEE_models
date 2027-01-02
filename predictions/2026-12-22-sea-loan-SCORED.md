@@ -54,22 +54,22 @@ All with one ship, λ = 0.03 and nothing recovered. Survival is the traveller's,
 
 ## Tally
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Brier |
-|---|---|---|---|---|---|---|---|---|
-| Outcome | 0 | 1 | 0 | 1 | 0 | 1 | 1 | |
-| ai (code) | 0.02 | 0.50 | 0.55 | 0.40 | 0.50 | 0.80 | 0.93 | **0.173** |
+|             | Q1   | Q2   | Q3   | Q4   | Q5   | Q6   | Q7   | Brier     |
+|-------------|------|------|------|------|------|------|------|-----------|
+| Outcome     | 0    | 1    | 0    | 1    | 0    | 1    | 1    |           |
+| ai (code)   | 0.02 | 0.50 | 0.55 | 0.40 | 0.50 | 0.80 | 0.93 | **0.173** |
 | MS (record) | 0.40 | 0.50 | 0.60 | 0.75 | 0.40 | 0.60 | 0.65 | **0.182** |
 
 Answering 0.5 throughout scores 0.25. With MS's first answers to Q1 and Q2 (0.60 and 0.40) his score would be 0.226. With seven items, and Q4 decided by a hair, the two scores cannot be told apart: had Q4 gone the other way, ai would have 0.144 and MS 0.254.
 
 ## Read by the four-case table
 
-| Case | Items | Reading |
-|---|---|---|
-| Both right | Q1, Q6, Q7 | Q1 is model-only and says nothing about the record. |
-| Record right, code wrong | Q4 | Too close to the line to read. |
-| Both wrong | Q3 | Both expected the historical loan to be safe. The verdict depends on how the lender behaves (below). |
-| A forecast of exactly 0.5 | Q2 (both), Q5 (ai; MS right) | Not placed. |
+| Case                      | Items                        | Reading                                                                                              |
+|---------------------------|------------------------------|------------------------------------------------------------------------------------------------------|
+| Both right                | Q1, Q6, Q7                   | Q1 is model-only and says nothing about the record.                                                  |
+| Record right, code wrong  | Q4                           | Too close to the line to read.                                                                       |
+| Both wrong                | Q3                           | Both expected the historical loan to be safe. The verdict depends on how the lender behaves (below). |
+| A forecast of exactly 0.5 | Q2 (both), Q5 (ai; MS right) | Not placed.                                                                                          |
 
 ## What the run shows
 
@@ -84,16 +84,16 @@ Answering 0.5 throughout scores 0.25. With MS's first answers to Q1 and Q2 (0.60
 
 **Not pre-registered, and not scored.** The last point made ai ask how much depends on the lender always lending all he has, which the predictions file fixes so that L and K employ the same sum. The predicted cells were rerun with `MaritimeLoan(π, R)` in place of λ = 10⁶, same seeds: the lender never lends more than R times what the traveller owns at that moment.
 
-| Cell | Lends all he has | Lends in proportion |
-|---|---|---|
-| Q1, 5% growth | 0.505 | 0.711 |
-| Q1, 10% growth | 0.439 | 0.711 |
-| Q2 | 0.911 | 1.000 |
-| Q3 | 0.881 | **0.985** |
-| Q4 | 0.665 | 0.658 |
-| Q5 | 0.327 | 0.380 |
-| Q3 at 33% | 0.411 | 0.844 |
-| Q3 at mean 30% | 0.150 | 0.429 |
+| Cell           | Lends all he has | Lends in proportion |
+|----------------|------------------|---------------------|
+| Q1, 5% growth  | 0.505            | 0.711               |
+| Q1, 10% growth | 0.439            | 0.711               |
+| Q2             | 0.911            | 1.000               |
+| Q3             | 0.881            | **0.985**           |
+| Q4             | 0.665            | 0.658               |
+| Q5             | 0.327            | 0.380               |
+| Q3 at 33%      | 0.411            | 0.844               |
+| Q3 at mean 30% | 0.150            | 0.429               |
 
 - **Q3 turns round.** With a lender who keeps the loan in proportion, the historical loan at 25% is safe for the ordinary traveller. The scored outcome stands; the reading "the historical sea loan was unsafe" does not.
 - Q1, Q4 and Q5 keep their verdicts, and so does the main result: at equal return the loan ruins about three travellers in ten, and the *comanda* none.

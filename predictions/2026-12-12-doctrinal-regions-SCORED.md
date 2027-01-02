@@ -10,13 +10,13 @@ The ʿisqa rows used in P4 and P5 are inactive in `doctrine/regions.csv` (second
 
 > Zero agent loss (s = 0; the Consolat comanda and the muḍāraba). φA\* rises with σ and falls with nv, at every grid point. At σ = 0.3: nv = 1 gives φA\* > 0.9 (*seen*), and nv = 2 gives φA\* between 0.65 and 0.75 (*seen*). Not seen: nv = 4 gives φA\* < 0.6, and at σ = 0.2 with nv = 2, φA\* < 0.5.
 
-| σ | nv = 1 | nv = 2 | nv = 4 |
-|---|---|---|---|
-| 0.1 | 0.31 | 0.18 | 0.08 |
-| 0.2 | 0.66 | 0.47 | 0.31 |
-| 0.3 | 0.99 | 0.71 | 0.51 |
-| 0.4 | none | 0.95 | 0.68 |
-| 0.5 | none | none | 0.85 |
+| σ   | nv = 1 | nv = 2 | nv = 4 |
+|-----|--------|--------|--------|
+| 0.1 | 0.31   | 0.18   | 0.08   |
+| 0.2 | 0.66   | 0.47   | 0.31   |
+| 0.3 | 0.99   | 0.71   | 0.51   |
+| 0.4 | none   | 0.95   | 0.68   |
+| 0.5 | none   | none   | 0.85   |
 
 "None" means no φA ≤ 1 brings A's median growth to 0. It is read as above every number, so it is consistent with rising.
 - **Monotonicity:** holds at every comparison that can be made. Two can't be made, because both values are "none": σ = 0.4 against 0.5 at nv = 1, and nv = 1 against nv = 2 at σ = 0.5. These are not scorable.
@@ -27,13 +27,13 @@ The ʿisqa rows used in P4 and P5 are inactive in `doctrine/regions.csv` (second
 
 > Agent loss in proportion to profit (s = φB, liability estate; the Castilian pact and the comanda ad societatem). With φB = 0.25 and nv = 2: B's survival is at least 0.9 at σ ≤ 0.2; B's survival is at most 0.5 at σ ≥ 0.4.
 
-| σ | B's survival | s.e. |
-|---|---|---|
-| 0.1 | 1.0000 | 0.0000 |
-| 0.2 | 0.9722 | 0.0016 |
-| 0.3 | 0.5101 | 0.0050 |
-| 0.4 | 0.1405 | 0.0035 |
-| 0.5 | 0.0411 | 0.0020 |
+| σ   | B's survival | s.e.   |
+|-----|--------------|--------|
+| 0.1 | 1.0000       | 0.0000 |
+| 0.2 | 0.9722       | 0.0016 |
+| 0.3 | 0.5101       | 0.0050 |
+| 0.4 | 0.1405       | 0.0035 |
+| 0.5 | 0.0411       | 0.0020 |
 
 ### P3 — hit as specified, but uninformative in a third of the cells
 
@@ -41,13 +41,13 @@ The ʿisqa rows used in P4 and P5 are inactive in `doctrine/regions.csv` (second
 
 "At every σ" is read strictly, as every (σ, nv) cell. φA\* under s = φB:
 
-| σ | nv = 1 | nv = 2 | nv = 4 |
-|---|---|---|---|
-| 0.1 | 0.00 | 0.00 | 0.00 |
-| 0.2 | 0.00 | 0.00 | 0.00 |
-| 0.3 | 0.75 | 0.22 | 0.00 |
-| 0.4 | none | 0.69 | 0.21 |
-| 0.5 | none | 0.83 | 0.56 |
+| σ   | nv = 1 | nv = 2 | nv = 4 |
+|-----|--------|--------|--------|
+| 0.1 | 0.00   | 0.00   | 0.00   |
+| 0.2 | 0.00   | 0.00   | 0.00   |
+| 0.3 | 0.75   | 0.22   | 0.00   |
+| 0.4 | none   | 0.69   | 0.21   |
+| 0.5 | none   | 0.83   | 0.56   |
 
 - **The comparison:** it holds in every cell where it can be made. The two cells where both regions give "none" (σ = 0.4 and 0.5, nv = 1) are not scorable. At σ = 0.3, nv = 2, the difference is 0.71 − 0.22 = 0.49, against the predicted 0.05.
 - **A defect in the specification:** in the five cells where φA\* = 0.00, the investor reaches his outside option by taking no share at all. B then takes every gain and bears every loss up to his estate, is ruined quickly, and A's capital sits idle. A median growth of 0 there is "breaking even" only by not taking part. The specification should have required φA\* > 0, or B's survival as a condition. Counting only the cells where both values are positive numbers (σ = 0.3, nv = 1 and 2; σ = 0.4, nv = 2 and 4; σ = 0.5, nv = 4), P3 holds in all of them.
@@ -56,11 +56,11 @@ The ʿisqa rows used in P4 and P5 are inactive in `doctrine/regions.csv` (second
 
 > ʿIsqa defaults, B's side (liability estate, nv = 1, σ = 0.3). B's survival ranks: Maimonides (φB 2/3, s 1/3), then Halakhot Gedolot and Saʿadya (φB 1/2, s 1/3), then Rashi (φB 2/3, s 1/2).
 
-| Default | B's survival | s.e. |
-|---|---|---|
-| Maimonides | 0.8240 | 0.0038 |
-| Halakhot Gedolot and Saʿadya | 0.7179 | 0.0045 |
-| Rashi | 0.4864 | 0.0050 |
+| Default                      | B's survival | s.e.   |
+|------------------------------|--------------|--------|
+| Maimonides                   | 0.8240       | 0.0038 |
+| Halakhot Gedolot and Saʿadya | 0.7179       | 0.0045 |
+| Rashi                        | 0.4864       | 0.0050 |
 
 ### P5 — hit
 
@@ -74,13 +74,13 @@ A's median growth: Rashi −0.0036, Halakhot Gedolot and Saʿadya −0.0057, Mai
 
 Survival-compatible contracts at nv = 2:
 
-| σ | zero agent loss: compatible φA | s = φB: compatible φB in [0.1, 0.5] |
-|---|---|---|
-| 0.1 | 0.18–1.00 | 0.10–0.50 |
-| 0.2 | 0.47–1.00 | 0.10–0.41 |
-| 0.3 | 0.71–1.00 | none |
-| 0.4 | 0.95–1.00 | none |
-| 0.5 | none | none |
+| σ   | zero agent loss: compatible φA | s = φB: compatible φB in [0.1, 0.5] |
+|-----|--------------------------------|-------------------------------------|
+| 0.1 | 0.18–1.00                      | 0.10–0.50                           |
+| 0.2 | 0.47–1.00                      | 0.10–0.41                           |
+| 0.3 | 0.71–1.00                      | none                                |
+| 0.4 | 0.95–1.00                      | none                                |
+| 0.5 | none                           | none                                |
 
 - **Part 1** holds at σ = 0.4 and vacuously at σ = 0.5, where no zero-loss contract is compatible at all.
 - **Part 2** holds at all four σ it names. The prediction said nothing about σ = 0.3, where the agent-loss region also has no compatible contract.
@@ -96,10 +96,10 @@ B's survival is 0.0000 at φB = 0 and 0.0000 at φB = 0.1. In the context sweep,
 - **P1–P7 (ai):** all seven hit. Two of P1's clauses were seen and are not counted.
 - **MS:**
 
-| | P1 | P2 | P3 | P4 | P5 | P6 | P7 |
-|---|---|---|---|---|---|---|---|
+|                  | P1   | P2   | P3   | P4   | P5   | P6   | P7   |
+|------------------|------|------|------|------|------|------|------|
 | MS's probability | 0.80 | 0.60 | 0.50 | 0.50 | 0.30 | 0.80 | 0.90 |
-| Outcome | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Outcome          | 1    | 1    | 1    | 1    | 1    | 1    | 1    |
 
 MS's Brier score over P1–P7 is 0.177. Answering 0.5 throughout would have scored 0.25; lower is better.
 

@@ -64,10 +64,10 @@ What produced the miss: spreading by capital wins back 87 % of what keeping his 
 
 ## Tally
 
-| | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 |
-|---|---|---|---|---|---|---|---|
-| Outcome | 1 | 0 | 0 | 1 | 1 | 1 | 0 |
-| ai (code) | 0.75 | 0.85 | 0.40 | 0.60 | 0.55 | 0.80 | 0.55 |
+|             | Q1   | Q2   | Q3   | Q4   | Q5   | Q6   | Q7   |
+|-------------|------|------|------|------|------|------|------|
+| Outcome     | 1    | 0    | 0    | 1    | 1    | 1    | 0    |
+| ai (code)   | 0.75 | 0.85 | 0.40 | 0.60 | 0.55 | 0.80 | 0.55 |
 | MS (record) | 0.80 | 0.80 | 0.65 | 0.80 | 0.45 | 0.80 | 0.65 |
 
 Four of seven hit. Brier scores over Q1–Q7 (lower is better; 0.25 for answering 0.5 throughout):
@@ -79,23 +79,23 @@ Four of seven hit. Brier scores over Q1–Q7 (lower is better; 0.25 for answerin
 
 The table is in the vault note "A forecast from the record pitted against a forecast from the code locates where model and history part". The forecasts are probabilities, so the reading is by direction.
 
-| Case | Items | Reading |
-|---|---|---|
-| Both right | Q1, Q4, Q6 | Q1: with his savings safe, a share of loss is survivable at sea, as the record of loss-sharing comandas by sea implies. Q4: the record forecast was the more confident. |
+| Case                     | Items             | Reading                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|--------------------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Both right               | Q1, Q4, Q6        | Q1: with his savings safe, a share of loss is survivable at sea, as the record of loss-sharing comandas by sea implies. Q4: the record forecast was the more confident.                                                                                                                                                                                                                                                                                         |
 | Record wrong, code right | Q3, and weakly Q5 | Q3: the model puts Maimonides' default just under the line at the largest swing. The departure is narrow (0.89 against 0.90) and vanishes at σ ≤ 0.15. Q5: netting rules are widespread in the record, but the model gives them little survival value once the partner's savings are safe. This is the one place where model and record part in substance. Either the model lacks what netting protects against, or netting answered something other than ruin. |
-| Record right, code wrong | none | |
-| Both wrong | Q2, Q7 | Neither forecast anticipated that the investor's ruin would pass to the partner (Q2). Neither anticipated how much of his ruin the one-ship rule explains (Q7). |
+| Record right, code wrong | none              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Both wrong               | Q2, Q7            | Neither forecast anticipated that the investor's ruin would pass to the partner (Q2). Neither anticipated how much of his ruin the one-ship rule explains (Q7).                                                                                                                                                                                                                                                                                                 |
 
 ## What the run shows
 
 - **Outright loss narrows the share of loss a working partner can survive; it does not close it.** This replaces the withdrawn finding of the second round. With his savings safe and nothing salvaged, the survivable share (loss in proportion to profit) is:
 
-  | | σ = 0.10 | σ = 0.15 | σ = 0.20 |
-  |---|---|---|---|
+  |              | σ = 0.10   | σ = 0.15   | σ = 0.20   |
+  |--------------|------------|------------|------------|
   | Land (λ = 0) | up to 0.50 | up to 0.50 | up to 0.45 |
-  | λ = 0.01 | up to 0.50 | up to 0.39 | up to 0.29 |
-  | λ = 0.03 | up to 0.25 | up to 0.22 | up to 0.19 |
-  | λ = 0.05 | up to 0.18 | up to 0.17 | up to 0.16 |
+  | λ = 0.01     | up to 0.50 | up to 0.39 | up to 0.29 |
+  | λ = 0.03     | up to 0.25 | up to 0.22 | up to 0.19 |
+  | λ = 0.05     | up to 0.18 | up to 0.17 | up to 0.16 |
 
   With half salvaged, the upper end at λ = 0.03 is 0.50, 0.50 and 0.35.
 - **The Roman equal default stays far below Maimonides' default at sea.** At λ = 0.03, σ = 0.20, the partner's survival is 0.63 under the Roman default against 0.89 under Maimonides'. Servius' displacement of the equal default fits that ordering. That is a reading of the record beside the model, not a test of it.
