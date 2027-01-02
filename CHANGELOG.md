@@ -10,6 +10,8 @@ Nothing yet.
 
 ## 0.3.0 — 2027-01-02
 
+Zenodo: [10.5281/zenodo.25900754](https://doi.org/10.5281/zenodo.25900754).
+
 Adds eight pre-registered analyses (the third to the tenth, the seventh and eighth being the first tests against deeds), the shared-disaster round, two rounds on company accounts, and a method for comparing rival accounts. A round on the Burgos insurance judgments (`predictions/2026-12-29-burgos-shared-losses.md`) is sealed and not yet scored. **No reference result of 0.2.0 moves:** with every new option at its default, each 0.2.0 reference file reproduces byte for byte, and the thirteen reference files added are new. A JavaScript port that reproduces 0.2.0 needs no change; the new files need the new settings, `MaritimeLoan` and the two new model files.
 
 **Core and models**
