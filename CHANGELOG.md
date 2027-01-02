@@ -6,10 +6,9 @@ Each release has a DOI of its own, given under its heading. The concept DOI [10.
 
 ## Unreleased
 
-- Markdown tables in `README.md`, `predictions/METHOD-comparing-accounts.md` and the twelve scoring files (`-SCORED.md`) are padded to equal column widths, as in HistorEE_codebooks: 47 tables, in the layout that repository's `scripts/check_tables.py` enforces, with the indent of a table inside a list item kept. Only spacing changed; no word, figure or score did. The sealed predictions files, their amendments and the trial files keep their bytes, ragged tables included. No reference file moves.
-- `scripts/check_tables.py` and `.github/workflows/style.yml`: the table check of HistorEE_codebooks, run by CI on every push. It leaves out everything in `predictions/` except the method and the scoring files; a new predictions file is aligned once, before its first commit (`--new-record`). Rules in `AGENTS.md`. No reference file moves.
+Nothing yet.
 
-## 0.3.0 — 2026-12-31
+## 0.3.0 — 2027-01-02
 
 Adds eight pre-registered analyses (the third to the tenth, the seventh and eighth being the first tests against deeds), the shared-disaster round, two rounds on company accounts, and a method for comparing rival accounts. A round on the Burgos insurance judgments (`predictions/2026-12-29-burgos-shared-losses.md`) is sealed and not yet scored. **No reference result of 0.2.0 moves:** with every new option at its default, each 0.2.0 reference file reproduces byte for byte, and the thirteen reference files added are new. A JavaScript port that reproduces 0.2.0 needs no change; the new files need the new settings, `MaritimeLoan` and the two new model files.
 
@@ -128,6 +127,8 @@ Adds eight pre-registered analyses (the third to the tenth, the seventh and eigh
 - `onboarding/models-2026-12-31.md`: a self-guided slide deck for newcomers, with three exercises, a self-check and facilitator notes. It opens by asking anyone who may soon code blind to stop, since it reports results.
   - It is a Marp deck that also reads on GitHub. The theme, `onboarding/marp/historee.css`, is a copy of the one in HistorEE_codebooks; `.vscode/settings.json` and `.marprc.yml` register it.
   - Its facilitator notes were revised with the README on 31 December. No code or reference file changes.
+- Markdown tables in `README.md`, `predictions/METHOD-comparing-accounts.md` and the twelve scoring files (`-SCORED.md`) are padded to equal column widths, as in HistorEE_codebooks: 47 tables, in the layout that repository's `scripts/check_tables.py` enforces, with the indent of a table inside a list item kept. Only spacing changed; no word, figure or score did. The sealed predictions files, their amendments and the trial files keep their bytes, ragged tables included. No reference file moves.
+- `scripts/check_tables.py` and `.github/workflows/style.yml`: the table check of HistorEE_codebooks, run by CI on every push. It leaves out everything in `predictions/` except the method and the scoring files; a new predictions file is aligned once, before its first commit (`--new-record`). Rules in `AGENTS.md`. No reference file moves.
 
 ## 0.2.0 — 2026-12-13
 

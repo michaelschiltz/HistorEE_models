@@ -12,7 +12,7 @@ doi: 10.5281/zenodo.25125926
 repository-code: "https://github.com/michaelschiltz/HistorEE_models"
 license: MIT
 version: 0.3.0
-date-released: 2026-12-31
+date-released: 2027-01-02
 abstract: >-
   Julia simulation models of cooperative pooling and loss sharing for the HistorEE
   project: how the terms of a partnership (pooling, profit shares, fixed claims, sea
